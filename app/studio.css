@@ -745,7 +745,7 @@ html.theme-light { background: #f4eee3; }
 .theme-studio.theme-light .interactive-card,
 .theme-studio.theme-light .venture-card { box-shadow: 0 6px 18px rgba(60, 45, 25, 0.08); }
 .theme-studio.theme-light .venture-lesson { background: rgba(42, 35, 28, 0.04); }
-.theme-studio.theme-light .modal-scrim { background: rgba(60, 50, 38, 0.45) !important; }
+.theme-studio.theme-light .modal-scrim { background: rgba(46, 38, 29, 0.68) !important; }
 .theme-studio.theme-light .blog-modal { background: rgba(244, 238, 227, 0.96); }
 .theme-studio.theme-light .project-terminal { background: #241f1a; color: #efe6d6; }
 html.theme-light { scrollbar-color: #cbbfa9 #f4eee3; }
@@ -869,3 +869,30 @@ html.theme-switching *::after {
 .theme-studio .subscribe-note a:hover { text-decoration: underline; }
 @media (max-width: 767px) { .theme-studio .subscribe-form { flex-wrap: nowrap; } .theme-studio .subscribe-form .ask-input { flex-basis: auto; } }
 @media print { .theme-studio .subscribe-box { display: none !important; } }
+
+/* The header K: a link home. Each click bounces the K and lets a little
+   paper crane loose, flapping up and away across the header. */
+.theme-studio .fancy-k { position: relative; display: inline-block; text-decoration: none; line-height: 1; }
+.theme-studio .fancy-k .k-letter { display: inline-block; transition: transform .25s ease; }
+.theme-studio .fancy-k .k-letter.k-pop { animation: k-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.theme-studio .fancy-k:hover .k-letter { transform: rotate(-8deg) scale(1.08); }
+@keyframes k-pop { 0% { transform: scale(1); } 30% { transform: scale(.78, .88) rotate(6deg); } 100% { transform: scale(1); } }
+.theme-studio .k-crane {
+  position: absolute; left: 50%; top: 50%; width: 42px; height: 28px; margin: -14px 0 0 -21px;
+  pointer-events: none; animation: k-crane-fly 1.8s cubic-bezier(.35, .1, .4, 1) forwards;
+}
+.theme-studio .k-crane svg { width: 100%; height: 100%; overflow: visible; fill: var(--ochre); }
+.theme-studio .k-crane path { stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.theme-studio .k-crane .k-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: k-flap .22s ease-in-out infinite alternate; fill: #e0b778; }
+.theme-studio .k-crane .k-wing-2 { animation-delay: .05s; }
+@keyframes k-flap { to { transform: scaleY(-.35); } }
+@keyframes k-crane-fly {
+  0% { transform: translate(0, 0) scale(.3) rotate(0); opacity: 0; }
+  12% { transform: translate(14px, -6px) scale(1) rotate(-12deg); opacity: 1; }
+  55% { transform: translate(140px, 4px) scale(1) rotate(-4deg); opacity: 1; }
+  100% { transform: translate(300px, -46px) scale(.7) rotate(-18deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-studio .fancy-k .k-letter.k-pop { animation: none; }
+  .theme-studio .k-crane { display: none; }
+}
