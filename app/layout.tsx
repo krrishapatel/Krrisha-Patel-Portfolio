@@ -1,27 +1,37 @@
 import './global.css'
 import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
-import { Navbar } from './components/nav'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
-import Footer from './components/footer'
-import { baseUrl } from './sitemap'
+import { META, OG_IMAGE, SITE_URL } from './sections'
 
+// Defaults for the whole site. Each section overrides title, description and
+// canonical in [section]/page.tsx; everything below is either shared or a
+// fallback, and About's copy is the default because / is About.
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: {
-    default: 'Next.js Portfolio Starter',
-    template: '%s | Next.js Portfolio Starter',
-  },
-  description: 'This is my portfolio.',
+  // Scrapers require absolute image URLs. metadataBase is what lets the
+  // relative '/og.png' below resolve to https://…/og.png in the rendered tag —
+  // without it Next warns and emits a relative URL that no scraper can fetch.
+  metadataBase: new URL(SITE_URL),
+  title: META.about.title,
+  description: META.about.description,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'My Portfolio',
-    description: 'This is my portfolio.',
-    url: baseUrl,
-    siteName: 'My Portfolio',
+    title: META.about.title,
+    description: META.about.description,
+    url: '/',
+    siteName: 'Krrisha Patel',
     locale: 'en_US',
     type: 'website',
+    // The preview card: the site's own three origami figures over the site's
+    // own palette and type, so a shared link looks like the page it opens.
+    // Without this every link rendered as a bare grey rectangle.
+    images: [OG_IMAGE],
+  },
+  // Twitter/X ignores og: tags in favour of its own. summary_large_image is
+  // what makes the card render full-width rather than as a thumbnail.
+  twitter: {
+    card: 'summary_large_image',
+    title: META.about.title,
+    description: META.about.description,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -36,30 +46,15 @@ export const metadata: Metadata = {
   },
 }
 
-const cx = (...classes) => classes.filter(Boolean).join(' ')
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html
-      lang="en"
-      className={cx(
-        'text-black bg-white dark:text-white dark:bg-black',
-        GeistSans.variable,
-        GeistMono.variable
-      )}
-    >
-      <body className="antialiased max-w-xl mx-4 mt-8 lg:mx-auto">
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
-          <Navbar />
-          {children}
-          <Footer />
-          <Analytics />
-          <SpeedInsights />
-        </main>
+    <html lang="en" className="text-slate-100 bg-slate-900">
+      <body className="antialiased" suppressHydrationWarning={true}>
+        {children}
       </body>
     </html>
   )
