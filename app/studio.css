@@ -800,3 +800,4 @@ html.theme-switching *::after {
 }
 .theme-studio .blog-art-why { font-size: 1.02rem; color: var(--chalk-2); }
 .theme-studio .blog-art-credit { font-style: italic; font-size: .82rem; color: var(--chalk-3); }
+.theme-studio .venture-lesson-label { font-size: 14px; }
