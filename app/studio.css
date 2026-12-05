@@ -555,6 +555,8 @@
   align-items: start;
 }
 .theme-studio .interactive-card.has-thumb > * { grid-column: 1; }
+.theme-studio .interactive-card.has-thumb > .card-more { grid-column:1 / -1; }
+.theme-studio .interactive-card.has-thumb { padding-bottom: calc(1.5rem - 6px); }
 .theme-studio .interactive-card.has-thumb > .project-thumb {
   grid-column: 2;
   grid-row: 1 / span 4;
