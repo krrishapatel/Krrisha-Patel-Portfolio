@@ -26,7 +26,7 @@ export async function generateMetadata({
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: `/${section}` },
+    alternates: { canonical: `/${section}`, types: { "application/rss+xml": "/feed.xml" } },
     openGraph: {
       title: meta.title,
       description: meta.description,

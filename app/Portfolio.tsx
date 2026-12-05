@@ -7,6 +7,7 @@ import FoldingCrane from './FoldingCrane';
 import Lotus from './Lotus';
 import Dragon from './Dragon';
 import FaqAsk from './FaqAsk';
+import Subscribe from './Subscribe';
 import { META, SECTIONS } from './sections';
 import './studio.css';
 
@@ -315,6 +316,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [activeSection, setActiveSection] = useState(section);
   const [activeWorkTab, setActiveWorkTab] = useState('tech');
   const [selectedBlog, setSelectedBlog] = useState<string | null>(null);
+  // /blog?post=<slug> (the links in the RSS feed) opens that post on load.
+  useEffect(() => {
+    const post = new URLSearchParams(window.location.search).get('post');
+    if (section === 'blog' && post) setSelectedBlog(post);
+  }, [section]);
   const [cardFlipped, setCardFlipped] = useState(false);
   // Coming back to the tab shows the photo again, not the card back.
   useEffect(() => {
@@ -1958,6 +1964,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             <header className="section-head">
               <h2 className="section-heading section-head-title text-5xl">BLOG</h2>
               <p className="body-text section-head-sub">random thoughts &amp; insights</p>
+              <Subscribe />
             </header>
             
             {/* Blog Modal */}
