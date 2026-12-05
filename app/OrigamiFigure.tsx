@@ -152,7 +152,7 @@ export default function OrigamiFigure({ spec, hold = false }: { spec: Spec; hold
         // read. On the cream light theme that brightening washes them into the
         // paper, so there the range tops out near the base colour and the
         // shadowed side goes deeper, which keeps the folds legible.
-        const lum = lightTheme ? 0.5 + 0.48 * wrap * wrap : 0.52 + 0.66 * wrap * wrap;
+        const lum = lightTheme ? 0.68 + 0.58 * wrap * wrap : 0.52 + 0.66 * wrap * wrap;
         const [r, g, bl] = face.rgb;
         drawable.push({
           depth: centroid[2],

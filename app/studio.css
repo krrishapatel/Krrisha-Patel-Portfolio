@@ -465,7 +465,7 @@
   position: relative;
   display: block;
   transform-style: preserve-3d;
-  transition: transform .8s cubic-bezier(.2, .75, .2, 1);
+  transition: transform .9s cubic-bezier(.5, 0, .3, 1.25);
 }
 .studio-flip:hover .studio-flip-inner:not(.is-flipped) { transform: rotateY(-10deg); }
 .studio-flip-inner.is-flipped { transform: rotateY(180deg); }
@@ -589,20 +589,28 @@
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  transition: transform .9s cubic-bezier(.5, 0, .3, 1.25);
 }
 .studio-print .art-turn { transform: perspective(1000px) rotateY(0deg); }
 .studio-print.is-turned .art-turn { transform: perspective(1000px) rotateY(180deg); }
 .studio-print .art-front,
 .studio-print .art-back {
   display: block;
-  transition: visibility 0s .3s;
+  /* No inherited "transition: all": it held the words on screen for .3s
+     after the swap, over the painting. */
+  transition: none;
 }
 /* Each face swaps at the halfway point of the turn. Visibility rather than
    backface-visibility, which blanked the images inside the tilted prints. */
 .studio-print .art-back { visibility: hidden; }
-.studio-print.is-turned .art-back { visibility: visible; }
-.studio-print.is-turned .art-front { visibility: hidden; }
+/* Which face shows is set from script (.show-back) at the moment the print is
+   edge-on, so the words never appear over the painting before it turns. */
+.studio-print.show-back .art-back { visibility: visible; }
+.studio-print.show-back .art-front { visibility: hidden; }
+/* The words leave the instant you flip back, before the turn starts, and only
+   fade in once the print has turned over. */
+.studio-print .art-back > span { opacity: 0; transition: opacity .3s ease-in .07s; }
+.studio-print.is-turned.show-back .art-back > span { opacity: 1; transition: opacity .3s ease-in .05s; }
 .studio-print .art-front { height: 100%; }
 .studio-print .art-back {
   position: absolute;
@@ -646,6 +654,9 @@
    scrollbar belongs to the document, not to .theme-studio, so it is set here
    globally; the light theme overrides it below. */
 html { scrollbar-color: #4a4239 #1b1815; }
+/* The page edge you see when scrolling past the top or bottom: studio, not navy. */
+html, body { background: #1b1815; }
+html.theme-light { background: #f4eee3; }
 ::-webkit-scrollbar-track { background: #1b1815; }
 ::-webkit-scrollbar-thumb { background: #4a4239; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #d4a25a; }
@@ -669,7 +680,7 @@ html { scrollbar-color: #4a4239 #1b1815; }
    follows from this one block; the rest are the few hard-coded spots. */
 .theme-studio.theme-light {
   --paper: #f4eee3;
-  --paper-2: #fbf8f2;
+  --paper-2: #f8f2e8;
   --chalk: #2a231c;
   --chalk-2: #4f4537;
   --chalk-3: #7d715f;
@@ -717,3 +728,35 @@ html.theme-switching *::after {
     box-shadow .5s ease, fill .5s ease, stroke .5s ease, -webkit-text-fill-color .5s ease !important;
 }
 .theme-studio.theme-light .ask-input { background: var(--paper-2) !important; }
+
+/* Stat boxes: a warm paper fill in light mode, not grey. */
+.theme-studio.theme-light .venture-stat { background: var(--paper-2); box-shadow: 0 4px 12px rgba(60, 45, 25, 0.06); }
+.theme-studio.theme-light .venture-stat-label { color: var(--chalk-3); }
+
+/* ---- A public-domain artwork that closes each blog post ---- */
+.theme-studio .blog-art {
+  margin: 2.75rem auto 0;
+  padding-top: 2rem;
+  max-width: 40rem;
+  text-align: center;
+}
+.theme-studio .blog-art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 30rem;
+  margin: 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+.theme-studio.theme-light .blog-art img { box-shadow: 0 14px 30px rgba(60, 45, 25, .18); }
+.theme-studio .blog-art figcaption {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-family: 'Newsreader', Georgia, serif;
+}
+.theme-studio .blog-art-why { font-size: 1.02rem; color: var(--chalk-2); }
+.theme-studio .blog-art-credit { font-style: italic; font-size: .82rem; color: var(--chalk-3); }

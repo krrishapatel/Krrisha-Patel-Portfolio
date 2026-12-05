@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import BlogArt from './BlogArt';
 import Crane from './Crane';
 import FoldingCrane from './FoldingCrane';
 import Lotus from './Lotus';
@@ -334,6 +335,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   // can measure the one that was actually clicked.
   const artworkRefs = useRef<Record<string, HTMLElement | null>>({});
   const [flippedArt, setFlippedArt] = useState<string | null>(null);
+  // The face swaps a beat after the turn starts, when the print is edge-on
+  // (about 40% into the .9s turn), not when the click lands.
+  const [artFace, setArtFace] = useState<string | null>(null);
+  useEffect(() => {
+    const t = window.setTimeout(() => setArtFace(flippedArt), 360);
+    return () => window.clearTimeout(t);
+  }, [flippedArt]);
   // Intro overlay: starts hidden so a returning visitor never sees a flash of
   // it before sessionStorage is read. The effect below decides whether to play.
   const [introState, setIntroState] = useState<'pending' | 'typing' | 'leaving' | 'done'>('pending');
@@ -406,6 +414,47 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     }, 320);
     return () => clearTimeout(timer);
   }, [selectedArtwork]);
+
+  // Animate the wall when a print grows or shrinks, instead of letting the
+  // grid snap. Each print's last spot (relative to the wall) is remembered;
+  // after the re-layout it starts from there and eases into its new place.
+  const artSpots = useRef<Record<string, { x: number; y: number; w: number }>>({});
+  useLayoutEffect(() => {
+    const els = Object.entries(artworkRefs.current).filter(([, el]) => el) as [string, HTMLElement][];
+    const wall = els[0]?.[1].parentElement;
+    if (!wall) return;
+    const origin = wall.getBoundingClientRect();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    els.forEach(([id, el]) => {
+      const r = el.getBoundingClientRect();
+      const now = { x: r.left - origin.left + r.width / 2, y: r.top - origin.top + r.height / 2, w: r.width };
+      const was = artSpots.current[id];
+      artSpots.current[id] = now;
+      if (!was || still || typeof el.animate !== 'function') return;
+      const dx = was.x - now.x;
+      const dy = was.y - now.y;
+      const k = was.w / now.w;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(k - 1) < 0.01) return;
+      el.animate(
+        [
+          { translate: `${dx}px ${dy}px`, scale: `${k}` },
+          { translate: '0 0', scale: `${1 + (1 - k) * -0.015}`, offset: 0.8 },
+          { translate: '0 0', scale: '1' },
+        ],
+        { duration: 620, easing: 'cubic-bezier(.22,.9,.3,1)' },
+      );
+    });
+  }, [selectedArtwork]);
+
+  // A small lift while something turns over, like picking a card up to flip it.
+  const lift = (el: Element | null) => {
+    if (!el || typeof (el as HTMLElement).animate !== 'function') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    (el as HTMLElement).animate(
+      [{ scale: '1' }, { scale: '1.045', offset: 0.4 }, { scale: '1' }],
+      { duration: 900, easing: 'ease-in-out' },
+    );
+  };
 
   // Put an expanded artwork back in the grid once you scroll away from it.
   //
@@ -830,7 +879,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <button
                 type="button"
                 className="studio-flip hidden md:block"
-                onClick={() => setCardFlipped((f) => !f)}
+                onClick={(e) => { lift(e.currentTarget); setCardFlipped((f) => !f); }}
                 aria-pressed={cardFlipped}
                 aria-label={cardFlipped ? 'Flip back to my photo' : 'Flip my photo over'}
               >
@@ -911,7 +960,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   aria-expanded={selectedArtwork === id}
                   aria-label={selectedArtwork === id ? 'Shrink artwork' : 'Enlarge artwork'}
                   onClick={() => {
-                    if (flippedArt === id) setFlippedArt(null);
+                    if (flippedArt === id) { lift(artworkRefs.current[id]); setFlippedArt(null); }
                     else setSelectedArtwork(selectedArtwork === id ? null : id);
                   }}
                   onKeyDown={(e) => {
@@ -920,7 +969,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       setSelectedArtwork(selectedArtwork === id ? null : id);
                     }
                   }}
-                  className={`studio-print ${selectedArtwork === id ? 'is-open' : ''} ${flippedArt === id ? 'is-turned' : ''}`}
+                  className={`studio-print ${selectedArtwork === id ? 'is-open' : ''} ${flippedArt === id ? 'is-turned' : ''} ${artFace === id ? 'show-back' : ''}`}
                   style={{ ['--tilt' as string]: `${[-2.5, 1.8, -1.2, 2.6][i]}deg` }}
                 >
                   <span className="art-turn">
@@ -943,6 +992,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       aria-label={flippedArt === id ? 'Show the artwork' : 'Read about this artwork'}
                       onClick={(e) => {
                         e.stopPropagation();
+                        lift(artworkRefs.current[id]);
                         setFlippedArt(flippedArt === id ? null : id);
                       }}
                     >
@@ -1929,18 +1979,47 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   
                   
+                  {selectedBlog === 'start-over' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">i don&apos;t update things, i start over</h2>
+                      <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 3 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don&apos;t fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you&apos;re reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says &quot;portfolio complete revamp,&quot; which might be the most honest sentence i&apos;ve ever typed.</p>
+                        <p>for a long time i assumed this was just impatience. my mom has watched me delete a version of something that worked perfectly fine and asked, very calmly, if something broke. nothing broke. then i found out most people have the opposite problem. in a 2021 study, researchers asked people to fix a little lego structure so a roof could sit safely over a figure. every brick they added cost them money, and the easiest fix was to take one brick away. most people added bricks anyway. across a whole set of puzzles, the pattern held: when we try to make something better, our brains reach for adding, and taking things away barely crosses our minds. i read that and felt weirdly proud. my instinct is to take away everything.</p>
+                        <p>which is basically what updating is. a patch on a patch on a patch. and there&apos;s a reason it&apos;s so hard to see past the patches. it&apos;s called the einstellung effect. in a classic experiment from the 1940s, people solved a run of water jar puzzles with one long formula. then they got puzzles that had a two-step shortcut, and most of them kept using the long formula anyway. some couldn&apos;t solve a puzzle at all when only the simple answer worked. once your brain has a way of doing something, it quietly stops looking for other ways.</p>
+                        <p>the part that gets me is a chess study that tracked experts&apos; eyes. the players said they were searching for a better move than the one they already knew. their eyes said otherwise: they kept drifting back to the familiar move, over and over, while they were convinced they were looking elsewhere. origami taught me a version of this when i was eight. once you crease a sheet, you can flatten it all you want, but the paper remembers. the old line is always there, quietly pulling every new fold back toward it. you don&apos;t fix a bad crease. you grab a new square.</p>
+                        <p>that&apos;s exactly what happens when i try to update this site. i open the old code and all i can see is the old layout. every idea i have comes out shaped like what&apos;s already there. a blank file is the only way i&apos;ve found to stop staring at the move i already know.</p>
+                        <p>is it efficient? absolutely not. i&apos;ve thrown away hours of perfectly fine work late at night for the crime of not being exciting anymore. but every rebuild has been better than the patch i would&apos;ve made, and somehow it&apos;s still the version of me that actually finishes things. so if this site looks completely different the next time you visit, nothing broke. i just had a random night.</p>
+                      </div>
+                    </div>
+                  )}
+                  {selectedBlog === 'night-before' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">i like the night before more than the actual thing</h2>
+                      <div className="text-sm text-slate-400 mb-6">November 14, 2026 • 4 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
+                        <p>this started way before i had words for it. swim meets were the first version. i swam from elementary all the way through high school, and i honestly couldn&apos;t tell you how most of those races went. what i remember is the night before: bag packed by the door, goggles checked twice, lying in bed replaying the start until i&apos;d already won it a few times. the race itself was over in about a minute. the night before lasted hours, and it was always the better event.</p>
+                        <p>turns out my brain is doing exactly what it was built to do. in the 1990s, a neuroscientist named wolfram schultz recorded dopamine neurons in monkeys while they learned that a light meant juice was coming. at first, the neurons fired when the juice arrived. but once the monkeys learned the pattern, the spike moved to the light. by the time the juice actually showed up, the neurons barely reacted. the excitement had already happened. the juice was just confirmation. i have never felt so personally seen by a monkey. i am the monkey. the light is the confirmation email, and by the time the juice shows up, i&apos;ve already had my moment.</p>
+                        <p>it&apos;s not just me and the monkey. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
+                        <p>my favourite version of this is from 1987. an economist asked people how much they&apos;d pay for a kiss from their favourite movie star, right now, in a few hours, in a day, in three days, in a year. people would pay the most for the kiss three days from now. not right now. they wanted the kiss, but they wanted three days of thinking about it even more. i&apos;d take the three days every time. i&apos;d probably pay extra for them.</p>
+                        <p>so here&apos;s my theory. the night before isn&apos;t a waiting room for the real thing. it&apos;s a separate event, and honestly the better-produced one. in my head, the dessert is never sold out, the flight is never delayed, and i never get the bad table. the real version has to deal with weather and lines and the fact that i&apos;m a real person who gets tired.</p>
+                        <p>i used to feel a little cheated by that, like the real thing kept letting me down. now i think i just get two of everything: the one i make up at 1am and the one that actually happens. the first one is mine to direct. the second one is the one i get to keep. so i&apos;ve stopped rushing through the night before. it was never the waiting part. it was the first half.</p>
+                      </div>
+                    </div>
+                  )}
                   {selectedBlog === 'rewiring-notes' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the gap between deciding and doing</h2>
-                      <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">October 19, 2026 • 4 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.</p>
                         <p>psychologists have a name for the space between deciding and doing: the intention-action gap. the more i read about it, the more i realized it explains way more of my life than running. waking up at 8. starting the thing instead of planning the thing. that delay between ambition and the first boring step is where most of my plans quietly go to die.</p>
                         <p>the running part, at least, has a name too. it&apos;s called the spotlight effect. in one study, college students had to walk into a room wearing a barry manilow t-shirt (deeply embarrassing, apparently) and guess how many people noticed. they guessed about half. the real number was closer to a quarter. we all walk around like we&apos;re center stage, when everyone else is busy starring in their own thing. nobody on the sidewalk is thinking about my running form. they&apos;re thinking about their own.</p>
                         <p>the part that actually scared me was a line i typed into my notes app at 1am: every time you say you&apos;ll do something and don&apos;t, you&apos;re teaching yourself that your own word is cheap. there&apos;s research behind that one too. self-perception theory says we figure out who we are partly by watching what we do, the same way we&apos;d size up a stranger. so if i keep watching myself not go on the run, my brain doesn&apos;t conclude &quot;she&apos;s busy.&quot; it concludes &quot;she doesn&apos;t actually do the things she says.&quot; eventually your plans stop motivating you, because some part of you knows they aren&apos;t real.</p>
                         <p>the fix isn&apos;t more motivation. the brain rewards repetition, not intention, so wanting an outcome means nothing until you repeat the behavior attached to it. one trick that actually holds up in studies is an implementation intention: instead of &quot;i&apos;ll run more,&quot; you decide &quot;when my alarm goes off at 8, i put on my shoes.&quot; an if-then rule, specific enough that future me doesn&apos;t have to make a decision, just follow it. so that&apos;s the experiment. up at 8 every day for one week. not 5am, not a whole new personality, just 8. if it doesn&apos;t work after that, fine. but i do the week.</p>
-                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
-                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
+                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about, partly because i play and i&apos;ve felt it from the wrong side of the net. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. i am not there yet. i&apos;m still the one watching the ball go past me, mid-thought. but that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
+                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. that one&apos;s going to be the hardest for me. my phone has never once let me be bored. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
                         <p>week one of 8am starts now. if you see someone jogging slowly and trying very hard to look casual, no you didn&apos;t.</p>
                       </div>
                     </div>
@@ -1949,7 +2028,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'music-hard-drive' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">my brain has a separate hard drive for music</h2>
-                      <div className="text-sm text-slate-400 mb-6">November 9, 2026 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">September 12, 2026 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits, including the parts in hindi i definitely could not translate for you. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.</p>
                         <p>for a long time i thought that was just me being weird. it&apos;s not. music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
@@ -2065,8 +2144,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       </div>
                     </div>
                   )}
-                  
-                  
+
+                  <BlogArt id={selectedBlog} />
                 </div>
               </div>
             )}
@@ -2076,13 +2155,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
 
 
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('rewiring-notes')}>
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('start-over')}>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">the gap between deciding and doing</h3>
-                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">December 4, 2026</span>
+                  <h3 className="section-heading text-2xl">i don&apos;t update things, i start over</h3>
+                  <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">December 4, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.
+                  updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don&apos;t fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you&apos;re reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says &quot;portfolio complete revamp,&quot; which might be the most honest sentence i&apos;ve ever typed.
                 </p>
                 <div className="card-foot">
                   <span>3 min read</span>
@@ -2090,10 +2169,38 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
 
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('night-before')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">i like the night before more than the actual thing</h3>
+                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">November 14, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.
+                </p>
+                <div className="card-foot">
+                  <span>4 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('rewiring-notes')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">the gap between deciding and doing</h3>
+                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">October 19, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.
+                </p>
+                <div className="card-foot">
+                  <span>4 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('music-hard-drive')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">my brain has a separate hard drive for music</h3>
-                  <span className="text-sm text-slate-400 bg-cyan-900/50 px-3 py-1 rounded-full">November 9, 2026</span>
+                  <span className="text-sm text-slate-400 bg-cyan-900/50 px-3 py-1 rounded-full">September 12, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.
