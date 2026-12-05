@@ -5,6 +5,7 @@ import Crane from './Crane';
 import FoldingCrane from './FoldingCrane';
 import Lotus from './Lotus';
 import Dragon from './Dragon';
+import FaqAsk from './FaqAsk';
 import { META, SECTIONS } from './sections';
 
 // The boot line typed out before the page renders.
@@ -300,6 +301,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   // Drag origin is only ever read inside event handlers, never rendered, so it
   // lives in refs. As state it forced a re-render per mousemove.
   const [selectedArtwork, setSelectedArtwork] = useState<string | null>(null);
+  // Keyed by artwork id, so the effect that scrolls an expanded tile into view
+  // can measure the one that was actually clicked.
+  const artworkRefs = useRef<Record<string, HTMLDivElement | null>>({});
   // Intro overlay: starts hidden so a returning visitor never sees a flash of
   // it before sessionStorage is read. The effect below decides whether to play.
   const [introState, setIntroState] = useState<'pending' | 'typing' | 'leaving' | 'done'>('pending');
@@ -320,7 +324,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     const target = document.getElementById('artworks-heading');
     if (!target) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setShowScrollCue(!entry.isIntersecting),
+      // Out of view is not enough on its own: scrolling PAST the artworks also
+      // stops the heading intersecting, and the cue came back pointing down at
+      // the footer. top > 0 means the heading is still below the fold and there
+      // is genuinely something down there to go to.
+      ([entry]) => setShowScrollCue(!entry.isIntersecting && entry.boundingClientRect.top > 0),
       // The bottom ~110px are covered by the fixed footer and the cue itself,
       // so a heading that far down is on screen but not actually readable.
       { threshold: 0.15, rootMargin: '0px 0px -110px 0px' }
@@ -328,6 +336,78 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     observer.observe(target);
     return () => observer.disconnect();
   }, [activeSection]);
+
+  // Bring a just-expanded artwork fully into view.
+  //
+  // Clicking one grows it from the 192px tile to 28rem, and on most windows that
+  // puts the bottom half of it under the fixed footer -- you clicked a painting
+  // and then had to scroll yourself to see the rest of it.
+  //
+  // Measured after the img's 300ms height transition rather than on the state
+  // change: any earlier and the tile is still mid-grow, so the scroll lands short
+  // and you are back to scrolling by hand.
+  //
+  // The nav and footer are both fixed, so the usable band is between them, and
+  // their heights are read off the DOM rather than hardcoded -- the footer is
+  // 65px today and that is not a number worth pinning here.
+  useEffect(() => {
+    if (!selectedArtwork) return;
+    const timer = setTimeout(() => {
+      const el = artworkRefs.current[selectedArtwork];
+      if (!el) return;
+      const navHeight = document.querySelector('nav')?.getBoundingClientRect().height ?? 0;
+      const footerHeight = document.querySelector('footer')?.getBoundingClientRect().height ?? 0;
+      const gap = 16;
+      const bandTop = navHeight + gap;
+      const bandBottom = window.innerHeight - footerHeight - gap;
+      const box = el.getBoundingClientRect();
+
+      // Taller than the band, or hanging off the top: line its top up, which is
+      // the most of it that can be shown at once. Hanging off the bottom only:
+      // scroll the minimum that brings the bottom edge up. Already inside the
+      // band: leave the page alone, since a click that jumps the view for no
+      // reason is worse than the problem.
+      let delta = 0;
+      if (box.height > bandBottom - bandTop || box.top < bandTop) delta = box.top - bandTop;
+      else if (box.bottom > bandBottom) delta = box.bottom - bandBottom;
+      if (delta !== 0) {
+        window.scrollTo({ top: window.scrollY + delta, behavior: 'smooth' });
+      }
+    }, 320);
+    return () => clearTimeout(timer);
+  }, [selectedArtwork]);
+
+  // Put an expanded artwork back in the grid once you scroll away from it.
+  //
+  // Leaving it enlarged meant coming back up to a broken-looking grid: one tile
+  // taking a 2x2 hole and the other three shoved out of their row, with nothing
+  // on screen to explain why. Collapsing it restores the four-in-a-row.
+  //
+  // Attached a second late, well clear of the 320ms measure and the smooth
+  // scroll it starts, so the observer is not reacting to our own scrolling. The
+  // callback fires once on attach with the tile in view, which is a no-op.
+  //
+  // threshold 0, so this waits until the painting is genuinely all the way gone
+  // rather than closing while a sliver of it is still showing.
+  useEffect(() => {
+    if (!selectedArtwork) return;
+    const el = artworkRefs.current[selectedArtwork];
+    if (!el) return;
+    let observer: IntersectionObserver | null = null;
+    const timer = setTimeout(() => {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) setSelectedArtwork(null);
+        },
+        { threshold: 0 }
+      );
+      observer.observe(el);
+    }, 1000);
+    return () => {
+      clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, [selectedArtwork]);
 
   // Scroll restoration has to be taken over for a reload to land sensibly.
   // It defaults to 'auto', so the browser put back the offset from before the
@@ -762,6 +842,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     {ARTWORKS.map(({ id, file, border }) => (
                       <div
                         key={id}
+                        ref={(el) => {
+                          artworkRefs.current[id] = el;
+                        }}
                         className={`group cursor-pointer overflow-hidden rounded-lg border ${border} hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 h-48 ${
                           selectedArtwork === id ? 'col-span-2 row-span-2 artwork-expanded' : ''
                         }`}
@@ -1011,6 +1094,25 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </div>
                   <div className="card-more" aria-hidden="true">→</div>
                 </div>
+
+                <div className="interactive-card p-6" onClick={() => setSelectedWork('richmond-quant')}>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="section-heading text-2xl">Richmond Quantitative Advisors</h3>
+                    <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">Jun 2025 - Aug 2025</span>
+                  </div>
+                  <p className="role-line body-text text-sm mb-3">Quantitative Research Intern</p>
+                  <p className="body-text mb-3">
+                    a reinforcement learning trading system across asset classes, on 1M+ data points. backtested alpha
+                    strategies on global equities and ETFs, and the AI signal filters moved the Sharpe ratio 18% over baseline.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Reinforcement Learning</span>
+                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Python</span>
+                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">SQL</span>
+                    <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Snowflake</span>
+                  </div>
+                  <div className="card-more" aria-hidden="true">→</div>
+                </div>
               </div>
             )}
 
@@ -1186,6 +1288,28 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     we shipped worked unless a student asked for it first, and the fifty in
                     one-on-one mentorship got more out of it than the other 4,450 combined.
                   </p>
+                  {/* Same treatment as the repo link at the foot of a project card:
+                      hairline rule, small blue text, bare URL. Inside the lesson
+                      footer rather than after it, because that block carries the
+                      card's rounded bottom corners. */}
+                  <div className="venture-links">
+                    <a
+                      href="https://linktr.ee/Passion4Med"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      linktr.ee/Passion4Med ↗
+                    </a>
+                    <a
+                      href="https://passion4medoffical.wixsite.com/website"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      passion4medoffical.wixsite.com ↗
+                    </a>
+                  </div>
                 </footer>
               </article>
 
@@ -1265,6 +1389,16 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     not because the content was good. Health tech is a trust problem before it is
                     ever a data problem.
                   </p>
+                  <div className="venture-links">
+                    <a
+                      href="https://linktr.ee/meta.health"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      linktr.ee/meta.health ↗
+                    </a>
+                  </div>
                 </footer>
               </article>
             </div>
@@ -2024,12 +2158,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             </div>
 
+            <FaqAsk />
+
             {/* Contact Statement */}
             <div className="text-center mt-12 px-8 pt-8">
-              <p className="body-text text-lg text-slate-300">
-                have unanswered questions? feel free to reach out at{' '}
-                <a href="mailto:krrishapatel26@gmail.com" className="text-blue-400 hover:text-blue-300 transition-colors">
-                  krrishapatel26@gmail.com
+              {/* Two lines rather than one wrapped paragraph, so the break lands
+                  in the same place on every width. The invitation is a step up in
+                  size from the address under it. */}
+              {/* Purple via .contact-invite, not a Tailwind text-* class:
+                  .body-text sets the color and wins from here. */}
+              <p className="body-text text-xl contact-invite">
+                want to make something great together?
+              </p>
+              <p className="body-text text-lg text-slate-300 mt-2">
+                i&apos;m always up to chat:{' '}
+                <a href="https://calendly.com/krrishapatel/15min" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
+                  grab some time
                 </a>
               </p>
             </div>
@@ -2358,6 +2502,36 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     </div>
                     <div className="detail-row detail-teal">
                       <p>Developing leadership skills for financial services industry</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {selectedWork === 'richmond-quant' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-1">Richmond Quantitative Advisors</h2>
+                <p className="role-line body-text mb-3">Quantitative Research Intern</p>
+                <div className="text-sm text-slate-400 mb-6">Jun 2025 - Aug 2025</div>
+                <div className="body-text leading-relaxed space-y-4">
+
+                  <div className="detail-list">
+                    <div className="detail-row detail-blue">
+                      <p>Designed an RL-based multi-asset quantitative trading system in Python, SQL and Snowflake</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Evaluated 1M+ data points across asset classes to train and validate the strategy</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Backtested alpha strategies on global equities and ETFs</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Built AI signal filters that improved the Sharpe ratio by 18% over baseline</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Tuned position sizing and risk limits to keep drawdowns inside the mandate</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Presented results to the research team to guide which signals moved forward</p>
                     </div>
                   </div>
                 </div>
