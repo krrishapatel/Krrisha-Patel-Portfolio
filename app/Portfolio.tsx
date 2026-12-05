@@ -1040,7 +1040,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="space-y-8">
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('aws')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Amazon Web Services</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aws.png" alt="" width={22} height={22} loading="lazy" />Amazon Web Services</h3>
                     <span className="text-sm text-slate-400 bg-orange-900/50 px-3 py-1 rounded-full">Jun 2026 - Aug 2026</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Development Engineer Intern</p>
@@ -1060,7 +1060,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('very-good-ventures')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Very Good Ventures</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo on-dark" src="/logos/vgv.png" alt="" width={22} height={22} loading="lazy" />Very Good Ventures</h3>
                     <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">Jun 2025 - Aug 2025</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
@@ -1079,7 +1079,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('aha')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Advanced Health Academy (AHA)</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aha.png" alt="" width={22} height={22} loading="lazy" />Advanced Health Academy (AHA)</h3>
                     <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Nov 2024 - Dec 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
@@ -1097,7 +1097,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('jane-street')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Jane Street Capital</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/janestreet.svg" alt="" width={22} height={22} loading="lazy" />Jane Street Capital</h3>
                     <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">Jun 2024 - Aug 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Academy of Math and Programming Intern</p>
@@ -1116,7 +1116,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('ipmd')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">IPMD Inc.</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/ipmd.png" alt="" width={22} height={22} loading="lazy" />IPMD Inc.</h3>
                     <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">Jun 2021 - Jul 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">AI and Machine Learning Developer Intern</p>
@@ -1135,7 +1135,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('prosthetix')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">ProsthetiX</h3>
+                    <h3 className="section-heading text-2xl org-title"><span className="org-logo org-mono" aria-hidden="true">P</span>ProsthetiX</h3>
                     <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">Feb 2023 - Jun 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Lead Researcher, Design and Developer</p>
@@ -1159,7 +1159,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="space-y-8">
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('phelps-forward')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Phelps Forward</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo on-dark" src="/logos/phelps.png" alt="" width={22} height={22} loading="lazy" />Phelps Forward</h3>
                     <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">Jan 2025 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Program Scholar and Summer Investing Program</p>
@@ -1178,7 +1178,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('richmond-quant')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Richmond Quantitative Advisors</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo on-dark" src="/logos/rqa.png" alt="" width={22} height={22} loading="lazy" />Richmond Quantitative Advisors</h3>
                     <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">Jun 2025 - Aug 2025</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Quantitative Research Intern</p>
@@ -1197,7 +1197,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('goahead-ventures')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">GoAhead Ventures</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/goahead.png" alt="" width={22} height={22} loading="lazy" />GoAhead Ventures</h3>
                     <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">Sep 2024 - Dec 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Venture Capital Analyst</p>
@@ -1221,12 +1221,12 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="space-y-8">
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Claude Builder Club @ Penn</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/cbc.png" alt="" width={22} height={22} loading="lazy" />Claude Builder Club @ Penn</h3>
                     <span className="text-sm text-slate-400 bg-orange-900/50 px-3 py-1 rounded-full">Sep 2026 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Exec Board, Events Lead</p>
                   <p className="body-text mb-3">
-                    i run the events: hackathons with Anthropic, AI talks, and build nights with Claude.
+                    i run the events: our kickoff, plus workshops on building your first agent and job hunting with Claude.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">AI</span>
@@ -1237,7 +1237,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Girls Into VC Penn Chapter</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/givc.png" alt="" width={22} height={22} loading="lazy" />Girls Into VC Penn Chapter</h3>
                     <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Co-Founder</p>
@@ -1254,7 +1254,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Wharton Undergraduate Healthcare Club</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/wuhc.png" alt="" width={22} height={22} loading="lazy" />Wharton Undergraduate Healthcare Club</h3>
                     <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Incubator Team</p>
@@ -1271,7 +1271,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Wharton Undergraduate Entrepreneurship Club</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo on-dark" src="/logos/wuec.png" alt="" width={22} height={22} loading="lazy" />Wharton Undergraduate Entrepreneurship Club</h3>
                     <span className="text-sm text-slate-400 bg-yellow-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Pitch Team</p>
@@ -1303,7 +1303,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <article className="venture-card">
                 <header className="venture-head">
                   <div className="venture-head-main">
-                    <h3 className="section-heading text-2xl">Passion4Med</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/p4m.png" alt="" width={22} height={22} loading="lazy" />Passion4Med</h3>
                     <p className="body-text text-slate-300 mt-2">Founder &amp; CEO</p>
                   </div>
                   <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full whitespace-nowrap">5.5+ years</span>
@@ -1416,7 +1416,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <article className="venture-card">
                 <header className="venture-head">
                   <div className="venture-head-main">
-                    <h3 className="section-heading text-2xl">MetaHealth</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/metahealth.png" alt="" width={22} height={22} loading="lazy" />MetaHealth</h3>
                     <p className="body-text text-slate-300 mt-2">Founder &amp; CEO</p>
                   </div>
                   <span className="text-sm text-slate-400 bg-indigo-900/50 px-3 py-1 rounded-full whitespace-nowrap">2+ years</span>

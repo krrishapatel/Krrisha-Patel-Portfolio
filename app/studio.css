@@ -801,3 +801,10 @@ html.theme-switching *::after {
 .theme-studio .blog-art-why { font-size: 1.02rem; color: var(--chalk-2); }
 .theme-studio .blog-art-credit { font-style: italic; font-size: .82rem; color: var(--chalk-3); }
 .theme-studio .venture-lesson-label { font-size: 14px; }
+/* Tiny organisation marks beside work, school and venture titles. */
+.theme-studio .org-title { display: flex; align-items: center; gap: 10px; }
+.theme-studio .org-logo { flex: none; width: 22px; height: 22px; border-radius: 5px; object-fit: contain; background: transparent; }
+.theme-studio .org-mono { display: inline-flex; align-items: center; justify-content: center; background: rgba(212,162,90,.16); color: var(--ochre); font: 500 13px/1 'Newsreader', Georgia, serif; }
+@media (max-width: 767px) { .theme-studio .org-logo { width: 20px; height: 20px; } }
+/* Cream marks need a dark tile in the light theme. */
+.theme-studio.theme-light .org-logo.on-dark { background: #23201c; padding: 3px; }
