@@ -18,6 +18,7 @@ import { ART } from '../../BlogArt';
   /api/notify?dry=1 (with the same secret) lists what would go out, sending nothing.
   /api/notify?draft=<slug> saves that post's email as a "[test]" draft in
   Buttondown, sending nothing, to preview it there.
+  /api/notify?icon=1 sets the newsletter's icon to the site icon (/icon-512.png).
 */
 
 // Posts from before the newsletter existed are never emailed.
@@ -31,7 +32,7 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // The email for a post: the painting that closes it on the site, the title,
-// the opening paragraph and a button to the rest. Inline styles only, since
+// the opening paragraph and a link to the rest. Inline styles only, since
 // mail clients drop most stylesheets.
 function emailFor(post: (typeof BLOG_POSTS)[number]) {
   const url = `${SITE_URL}/blog?post=${post.slug}`;
@@ -45,7 +46,9 @@ function emailFor(post: (typeof BLOG_POSTS)[number]) {
       : '',
     `<h1 style="margin:28px 0 14px;font:400 30px/1.15 ${serif};color:#2a231c;">${esc(post.title)}</h1>`,
     `<p style="margin:0 0 26px;font:17px/1.65 ${serif};color:#3b3329;">${esc(post.excerpt)}</p>`,
-    `<p style="margin:0 0 30px;"><a href="${url}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#1d4ed8;color:#ffffff;font:16px/1 ${serif};text-decoration:none;">read the rest →</a></p>`,
+    // A plain link: Buttondown recolours all link text to its accent colour, so
+    // a filled button would end up as blue text on a blue button.
+    `<p style="margin:0 0 30px;font:17px/1.5 ${serif};"><a href="${url}" style="color:#1d4ed8;font-weight:bold;text-decoration:underline;">read the rest →</a></p>`,
     `<p style="margin:0;font:italic 16px/1.5 ${serif};color:#7d715f;">— krrisha</p>`,
   ].join('\n');
   return { subject: post.title, canonical_url: url, body };
@@ -70,6 +73,18 @@ async function run(req: Request) {
   const params = new URL(req.url).searchParams;
   const dry = params.has('dry');
   const headers = { Authorization: `Token ${key}`, 'Content-Type': 'application/json' };
+
+  if (params.has('icon')) {
+    const list = await fetch(`${API}/newsletters`, { headers });
+    const id = list.ok ? (await list.json()).results?.[0]?.id : undefined;
+    if (!id) return Response.json({ error: `couldn't find the newsletter (${list.status})` }, { status: 500 });
+    const res = await fetch(`${API}/newsletters/${id}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ icon: `${SITE_URL}/icon-512.png` }),
+    });
+    return Response.json({ icon: res.ok ? 'set' : `error ${res.status}: ${(await res.text()).slice(0, 300)}` });
+  }
 
   const draftSlug = params.get('draft');
   if (draftSlug) {

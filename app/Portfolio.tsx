@@ -290,6 +290,8 @@ const ARTWORKS = [
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Each click on the K sends off a paper crane; the ids key them until they fly away.
+  const [cranes, setCranes] = useState<number[]>([]);
   // Dark is the default. A visitor who prefers light can switch, and the
   // choice is remembered on this device. The class also goes on <html> so the
   // page scrollbar follows.
@@ -780,9 +782,41 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 w-full bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-700">
         <div className="max-w-6xl mx-auto flex justify-between items-center px-5 md:px-8 py-2">
-          <div className="fancy-k">
-            K
-          </div>
+          {/* The K goes home, letting a paper crane fly off on the way. */}
+          <a
+            href="/"
+            aria-label="Krrisha Patel, home"
+            className="fancy-k"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              const id = Date.now();
+              setCranes((c) => [...c.slice(-4), id]);
+              goToSection('about');
+              closeMenu();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            <span className={`k-letter${cranes.length ? " k-pop" : ""}`} key={cranes[cranes.length - 1] ?? 0}>K</span>
+            {cranes.map((id) => (
+              <span
+                key={id}
+                className="k-crane"
+                aria-hidden="true"
+                onAnimationEnd={(e) => {
+                  if (e.animationName === 'k-crane-fly') setCranes((c) => c.filter((x) => x !== id));
+                }}
+              >
+                <svg viewBox="0 0 240 160">
+                  <path className="k-wing" d="M100 102 L72 20 L132 100 Z" />
+                  <path d="M90 106 L38 46 L28 58 L42 54 L102 100 Z" />
+                  <path d="M138 100 L212 44 L150 108 Z" />
+                  <path d="M84 106 L120 90 L156 106 L120 124 Z" />
+                  <path className="k-wing k-wing-2" d="M112 98 L150 14 L140 100 Z" />
+                </svg>
+              </span>
+            ))}
+          </a>
           
           {/* Desktop Menu — mapped over SECTIONS rather than six near-identical
               blocks, so a section can't end up in one menu and not the other. */}
