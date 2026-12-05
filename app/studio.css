@@ -1,0 +1,640 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Caveat:wght@400..700&display=swap');
+
+/* Studio theme (mockup). Warm charcoal like a toned drawing sheet, cream like
+   chalk, and two accents lifted from the paintings: the ochre of the faces and
+   the teal-green of the leaves. Scoped to .theme-studio so the rest of the site
+   is untouched while this is being tried. */
+.theme-studio {
+  --paper: #1b1815;
+  --paper-2: #24201c;
+  --chalk: #efe6d6;
+  --chalk-2: #c9bfae;
+  --chalk-3: #8f8676;
+  --ochre: #d4a25a;
+  --leaf: #7fae9c;
+  --rule: rgba(239, 230, 214, 0.14);
+  background: var(--paper) !important;
+  color: var(--chalk) !important;
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+/* Paper grain instead of the glowing dot grid. */
+.theme-studio .bg-pattern {
+  opacity: 0.09;
+  animation: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+.theme-studio .city-bg { display: none; }
+.theme-studio .sticker { color: var(--chalk-3); opacity: 0.35; }
+
+/* Nav and footer: quiet, lowercase, serif. */
+.theme-studio nav,
+.theme-studio footer {
+  background: color-mix(in srgb, var(--paper) 88%, transparent) !important;
+  border-color: var(--rule) !important;
+}
+.theme-studio .nav-link {
+  font-family: 'Newsreader', Georgia, serif;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--chalk-2);
+}
+.theme-studio .nav-link:hover { transform: none; color: var(--chalk); }
+.theme-studio .nav-link::after {
+  height: 1px;
+  bottom: -2px;
+  background: var(--ochre);
+}
+.theme-studio .nav-link.active { color: var(--chalk); font-style: italic; }
+.theme-studio .fancy-k {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: 2.2rem;
+  background: none;
+  -webkit-text-fill-color: var(--ochre);
+  color: var(--ochre);
+  text-shadow: none;
+  animation: none;
+  filter: none;
+}
+.theme-studio footer .body-text { font-family: 'Newsreader', Georgia, serif; color: var(--chalk-3); font-style: italic; }
+.theme-studio .custom-cursor {
+  border-color: var(--ochre);
+  box-shadow: none;
+}
+.theme-studio .custom-cursor.hover { border-color: var(--leaf); box-shadow: none; }
+.theme-studio .custom-cursor.hover::after { border-color: var(--leaf); }
+.theme-studio .scroll-cue { color: var(--chalk-2); border-color: var(--rule); }
+.theme-studio .folding-crane-svg:hover { filter: none; }
+
+/* ---- About ---- */
+.studio-hand {
+  font-family: 'Caveat', cursive;
+  color: var(--ochre);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.studio-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .studio-hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; max-width: 64rem; }
+}
+
+.studio-name {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 9vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--chalk);
+}
+.studio-name em { font-style: italic; color: var(--chalk-2); }
+
+.studio-hi {
+  display: inline-block;
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  transform: rotate(-8deg) translateY(-1.6rem);
+  margin-left: 0.6rem;
+}
+
+.studio-lede {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--chalk-2);
+  max-width: 40rem;
+}
+.studio-lede strong { color: var(--chalk); font-weight: 400; }
+.studio-lede .u {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--ochre) 38%, transparent) 62%, color-mix(in srgb, var(--ochre) 38%, transparent) 92%, transparent 92%);
+  color: var(--chalk);
+}
+
+/* A print pinned to the wall: off-white mount, a strip of tape, a slight tilt. */
+.studio-print {
+  position: relative;
+  background: #f3ece0;
+  padding: 10px 10px 34px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 12px 28px rgba(0,0,0,.35);
+  transform: rotate(var(--tilt, 2deg));
+  transition: transform .35s ease;
+}
+.studio-print:hover { transform: rotate(0deg) scale(1.02); }
+.studio-print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.studio-print::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(230, 214, 170, 0.55);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+.studio-print figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 4px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  color: #5b4f40;
+}
+
+.studio-notes {
+  margin-top: 5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.5rem;
+}
+@media (min-width: 768px) {
+  .studio-notes { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+.studio-notes h3 { font-size: 1.9rem; margin-bottom: 0.6rem; }
+.studio-notes p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--chalk-2);
+  font-weight: 300;
+}
+
+.studio-wall-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 6rem 0 2.5rem;
+}
+.studio-wall-head h3 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  color: var(--chalk);
+}
+.studio-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  padding: 0 0.5rem;
+}
+@media (min-width: 1024px) {
+  .studio-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.studio-wall .studio-print { aspect-ratio: 4 / 5; }
+.studio-wall .studio-print:nth-child(2) { margin-top: 2.5rem; }
+.studio-wall .studio-print:nth-child(4) { margin-top: 1.5rem; }
+
+.studio-crane { margin-left: auto; align-items: center; gap: 0.25rem; }
+.studio-crane .origami-svg { width: 96px; height: 96px; }
+.studio-crane .studio-hand { color: var(--chalk-3); transform: rotate(-4deg); }
+
+/* ---- Every other page: same structure, studio palette and type ---- */
+.theme-studio {
+  /* The site's accents remapped onto colours from the paintings, so every
+     component that reads these vars follows without being touched. */
+  --accent-blue: #d4a25a;   /* ochre */
+  --accent-purple: #7fae9c; /* leaf */
+  --accent-pink: #c98a7a;   /* terracotta */
+  --accent-green: #9db37a;  /* sage */
+  --accent-orange: #d99a5b; /* amber */
+  --navy-dark: #1b1815;
+  --navy-medium: #24201c;
+  --navy-light: #3a342d;
+  --text-primary: #efe6d6;
+  --text-secondary: #c9bfae;
+  --text-muted: #8f8676;
+}
+
+.theme-studio .section-heading {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--chalk);
+}
+.theme-studio .section-head-title {
+  text-transform: lowercase;
+  font-size: clamp(3.4rem, 7vw, 5.5rem) !important;
+  line-height: 0.95;
+}
+.theme-studio .section-head-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--ochre);
+  letter-spacing: 0;
+}
+.theme-studio .body-text {
+  font-family: 'Newsreader', Georgia, serif;
+  color: var(--chalk-2);
+}
+
+/* Cards keep their shape, lose the glow. */
+.theme-studio .interactive-card,
+.theme-studio .venture-card,
+.theme-studio .ask-answer {
+  background:
+    linear-gradient(180deg, var(--section-accent, var(--ochre)), var(--section-accent, var(--ochre))) left / 2px 100% no-repeat,
+    var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.theme-studio .interactive-card::before,
+.theme-studio .venture-card::before { display: none; }
+.theme-studio .interactive-card:hover,
+.theme-studio .venture-card:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px color-mix(in srgb, var(--section-accent, var(--ochre)) 60%, transparent);
+}
+.theme-studio .interactive-card h3,
+.theme-studio .venture-card h3 { font-size: 1.85rem; }
+
+/* Tech tags: one quiet style instead of a colour per tag. */
+.theme-studio .flex-wrap span[class*="-900/50"],
+.theme-studio span[class*="bg-"][class*="-900/50"] {
+  background: rgba(239, 230, 214, 0.06) !important;
+  color: var(--chalk-2) !important;
+  border: 1px solid var(--rule);
+  font-family: 'Newsreader', Georgia, serif;
+}
+.theme-studio .text-blue-300,
+.theme-studio .text-blue-400 { color: var(--ochre); }
+.theme-studio .hover\:text-blue-200:hover,
+.theme-studio .hover\:text-blue-300:hover,
+.theme-studio .hover\:text-blue-400:hover { color: var(--chalk); }
+.theme-studio .text-slate-400,
+.theme-studio .text-slate-500 { color: var(--chalk-3); }
+.theme-studio .text-slate-200,
+.theme-studio .text-slate-300 { color: var(--chalk-2); }
+.theme-studio .border-slate-700 { border-color: var(--rule); }
+
+.theme-studio .work-tab {
+  font-family: 'Newsreader', Georgia, serif;
+  text-transform: lowercase;
+}
+.theme-studio .venture-stat,
+.theme-studio .venture-lesson { background: rgba(0, 0, 0, 0.18); border-color: var(--rule); }
+.theme-studio .venture-stat-num {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--chalk);
+}
+.theme-studio .venture-stat-label,
+.theme-studio .venture-lesson-label,
+.theme-studio .role-line { font-family: 'Newsreader', Georgia, serif; font-style: italic; letter-spacing: 0; text-transform: lowercase; }
+.theme-studio .venture-head,
+.theme-studio .venture-links { border-color: var(--rule); }
+
+.theme-studio .modal-panel,
+.theme-studio .blog-content {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.theme-studio .blog-modal { background: rgba(20, 17, 14, 0.94); }
+.theme-studio .modal-close { background: var(--paper); border-color: var(--rule); }
+.theme-studio .detail-row::before { background: var(--paper-2); }
+.theme-studio .detail-row:hover::before { box-shadow: none; }
+
+.theme-studio .ask-input { font-family: 'Newsreader', Georgia, serif; font-size: 1.1rem; }
+.theme-studio .ask-input:focus { box-shadow: 0 0 0 3px rgba(212, 162, 90, 0.18); }
+.theme-studio .ask-send { background: var(--ochre); color: var(--paper); }
+.theme-studio .ask-chip { font-family: 'Newsreader', Georgia, serif; }
+.theme-studio .ask-echo,
+.theme-studio .ask-thinking { font-family: 'Caveat', cursive; font-size: 1.3rem; }
+
+.theme-studio .intro-line {
+  font-family: 'Caveat', cursive;
+  background: none;
+  -webkit-text-fill-color: var(--ochre);
+}
+.theme-studio .intro-caret { background: var(--ochre); box-shadow: none; }
+
+/* Rotating word, in handwriting and the painting colours. */
+.theme-studio .rotating-word { min-width: 0; transform: none; }
+.theme-studio .rotating-word::after {
+  position: static;
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+}
+.studio-hi .rotating-word { display: inline-block; min-width: 4.6em; }
+
+/* Click a print to enlarge it in place; click again to put it back. */
+.studio-print { cursor: zoom-in; }
+.studio-print:focus-visible { outline: 2px solid var(--ochre); outline-offset: 4px; }
+.studio-wall .studio-print.is-open {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  margin-top: 0;
+  transform: rotate(0deg);
+  cursor: zoom-out;
+  z-index: 5;
+}
+.studio-wall .studio-print.is-open { align-self: start; }
+.studio-wall .studio-print.is-open img { height: auto; max-height: 34rem; object-fit: contain; }
+
+/* Leftover accents in the detail lists. */
+.theme-studio .detail-orange,
+.theme-studio .detail-amber { --detail-accent: var(--ochre); }
+.theme-studio .detail-blue,
+.theme-studio .detail-teal,
+.theme-studio .detail-green { --detail-accent: var(--leaf); }
+.theme-studio .detail-purple,
+.theme-studio .detail-pink { --detail-accent: var(--accent-pink); }
+.theme-studio .scroll-cue { background: var(--paper-2); border: 1px solid var(--rule); color: var(--ochre); box-shadow: none; }
+.theme-studio .scroll-cue.is-shown:hover { color: var(--chalk); border-color: var(--ochre); }
+
+/* Keep the rotating word on the same line as the name, right after "patel". */
+@media (min-width: 900px) {
+  .studio-name { white-space: nowrap; }
+}
+
+/* ---- Popups: a sheet pinned up, not a floating dashboard panel ---- */
+.theme-studio .modal-scrim { background: rgba(14, 12, 10, 0.72) !important; }
+.theme-studio .modal-panel {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px !important;
+  box-shadow: 0 2px 2px rgba(0,0,0,.25), 0 30px 70px rgba(0,0,0,.55);
+  padding: 2.75rem 3rem 3rem !important;
+}
+@media (max-width: 767px) {
+  .theme-studio .modal-panel { padding: 2.25rem 1.5rem 2rem !important; }
+}
+.theme-studio .modal-panel > div > h2.section-heading {
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem) !important;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.theme-studio .modal-panel .role-line {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  text-transform: lowercase;
+  font-size: 1.6rem !important;
+  color: var(--ochre);
+  margin-bottom: 0.15rem;
+}
+.theme-studio .modal-panel .role-line + .text-sm,
+.theme-studio .modal-panel h2 + .text-sm {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem !important;
+  color: var(--chalk-3);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem !important;
+}
+.theme-studio .modal-close {
+  background: none;
+  border: none;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--chalk-3);
+}
+.theme-studio .modal-close:hover { background: none; color: var(--ochre); transform: rotate(90deg); }
+
+/* The timeline becomes a plain handwritten list: no rail, no circles. */
+.theme-studio .detail-list { padding-left: 1.75rem; }
+.theme-studio .detail-list::before { display: none; }
+.theme-studio .detail-row { padding: 0.45rem 0; }
+.theme-studio .detail-row::before {
+  content: '—';
+  top: 0.45rem;
+  left: -1.75rem;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ochre);
+  font-family: 'Newsreader', Georgia, serif;
+}
+.theme-studio .detail-row:hover::before { background: none; box-shadow: none; }
+.theme-studio .detail-row p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--chalk-2);
+}
+.theme-studio .detail-row:hover p { color: var(--chalk); }
+.theme-studio .modal-panel .body-text p { font-size: 1.12rem; line-height: 1.7; }
+
+/* Phone menu and any other leftover navy surfaces. */
+.theme-studio .bg-slate-900,
+.theme-studio .bg-slate-900\/80,
+.theme-studio .bg-slate-900\/95 { background-color: var(--paper) !important; }
+.theme-studio nav .md\:hidden.absolute { border-color: var(--rule) !important; }
+.theme-studio .ask-rule { background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent); }
+
+/* ---- Flip card: the taped photo turns over into a handwritten trading card ---- */
+.studio-flip {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1400px;
+  transform: rotate(3deg);
+  transition: transform .35s ease;
+}
+.studio-flip:hover { transform: rotate(1deg); }
+.studio-flip:focus-visible { outline: 2px solid var(--ochre); outline-offset: 8px; }
+.studio-flip-inner {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.2, .75, .2, 1);
+}
+.studio-flip:hover .studio-flip-inner:not(.is-flipped) { transform: rotateY(-10deg); }
+.studio-flip-inner.is-flipped { transform: rotateY(180deg); }
+.studio-flip .studio-print,
+.studio-flip .studio-print:hover { transform: none; cursor: pointer; }
+.studio-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.studio-card-back {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotateY(180deg);
+  padding: 10px;
+}
+.studio-card-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 16px 14px;
+  border: 1.5px solid #5b4f40;
+  outline: 1px solid #5b4f40;
+  outline-offset: -6px;
+  border-radius: 6px;
+  text-align: left;
+  color: #3b3127;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(212, 162, 90, .18), transparent 60%),
+    #f3ece0;
+}
+.studio-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: .8rem;
+  color: #8a7a64;
+}
+.studio-card-name {
+  margin-top: .9rem;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 2.1rem;
+  line-height: .95;
+  color: #2a231c;
+}
+.studio-card-type {
+  margin-top: .35rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px dashed rgba(91, 79, 64, .5);
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #a8742f;
+}
+.studio-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  margin-top: .8rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1.05;
+}
+.studio-card-stats b {
+  display: block;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: .72rem;
+  letter-spacing: .02em;
+  color: #8a7a64;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-flip-inner { transition: none; }
+}
+/* The back keeps its half-turn; the reset above would otherwise flatten it. */
+.studio-flip .studio-card-back,
+.studio-flip .studio-card-back:hover { transform: rotateY(180deg); }
+.studio-card-frame { padding: 12px 14px 10px; }
+.studio-card-name { margin-top: .6rem; font-size: 1.85rem; }
+.studio-card-type { font-size: 1.15rem; padding-bottom: .5rem; }
+.studio-card-stats { gap: .4rem; margin-top: .6rem; font-size: 1.12rem; }
+.studio-card-stats b { font-size: .68rem; }
+
+/* Project screenshots inside popups: a taped print, like the wall. */
+.theme-studio .project-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25rem 0 1.25rem;
+  padding: 0;
+  border: 1px solid rgba(239, 230, 214, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.theme-studio .project-shot-tall { max-height: 440px; object-fit: cover; object-position: top; }
+.theme-studio .project-terminal {
+  margin: 0.25rem 0 1.25rem;
+  padding: 1rem 1.1rem;
+  background: #14110f;
+  border: 1px solid rgba(239, 230, 214, 0.12);
+  border-radius: 6px;
+  color: var(--chalk-2);
+  font: 0.78rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* Skills: each group gets one quiet tint from the studio palette. */
+.theme-studio .skill-ochre { --tone: 212, 162, 90; }
+.theme-studio .skill-leaf  { --tone: 127, 174, 156; }
+.theme-studio .skill-clay  { --tone: 201, 138, 107; }
+.theme-studio .skill-sand  { --tone: 214, 190, 120; }
+.theme-studio .skill-sage  { --tone: 176, 160, 200; }
+.theme-studio .skill-tone span[class*="-900/50"] {
+  background: rgba(var(--tone), 0.08) !important;
+  border-color: rgba(var(--tone), 0.28) !important;
+  color: color-mix(in srgb, rgb(var(--tone)) 35%, var(--chalk-2)) !important;
+}
+
+/* Turn a print over to read what it is. */
+.studio-print .art-turn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.studio-print .art-turn { transform: perspective(1000px) rotateY(0deg); }
+.studio-print.is-turned .art-turn { transform: perspective(1000px) rotateY(180deg); }
+.studio-print .art-front,
+.studio-print .art-back {
+  display: block;
+  transition: visibility 0s .3s;
+}
+/* Each face swaps at the halfway point of the turn. Visibility rather than
+   backface-visibility, which blanked the images inside the tilted prints. */
+.studio-print .art-back { visibility: hidden; }
+.studio-print.is-turned .art-back { visibility: visible; }
+.studio-print.is-turned .art-front { visibility: hidden; }
+.studio-print .art-front { height: 100%; }
+.studio-print .art-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4rem;
+  padding: clamp(.6rem, 1.6vw, 1.1rem);
+  overflow: hidden;
+  background: #ebe2d2;
+  border: 1px solid rgba(91, 79, 64, .18);
+  color: #3f362b;
+  text-align: left;
+}
+.art-back-title { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1rem, 1.9vw, 1.45rem); line-height: 1.1; }
+.art-back-medium { font-family: 'Caveat', cursive; font-size: clamp(.95rem, 1.5vw, 1.15rem); color: #9a6f2f; }
+.art-back-note { font-family: 'Newsreader', Georgia, serif; font-size: clamp(.74rem, 1.15vw, .92rem); line-height: 1.4; color: #5b4f40; }
+.studio-print figcaption { pointer-events: none; }
+.art-flip-btn {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 .4rem;
+  cursor: pointer;
+}
+.art-flip-btn span { font-size: .95rem; opacity: .55; transition: opacity .2s; }
+.art-flip-btn:hover span { opacity: 1; }
+.studio-print.is-turned { cursor: default; }
+@media (max-width: 767px) {
+  .studio-print .art-back-note { display: none; }
+  .studio-print .art-back { justify-content: flex-start; gap: .25rem; padding: .55rem; }
+  .studio-print .art-back-title { font-size: .92rem; }
+  .studio-print .art-back-medium { font-size: .9rem; }
+}
