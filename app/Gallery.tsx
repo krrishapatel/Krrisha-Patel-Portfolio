@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import CityMap, { cityAnchor } from './CityMap';
 import { CITIES, GALLERY, LAYOUTS, ONE_ROW, TRAILS } from './gallery-photos';
 
 // Laid out city by city, in CITIES order (newest first within each, hikes last), and
@@ -132,8 +133,9 @@ export default function Gallery() {
 
   return (
     <>
+      <CityMap />
       {CITIES.map((city) => (
-        <section key={city} className="lens-city" aria-label={city}>
+        <section key={city} id={cityAnchor(city)} className="lens-city" aria-label={city}>
           <h3 className="lens-city-name">{city}</h3>
             <div className={`lens-grid${wideCity(city) ? ' is-wide' : ''}`}>
               {columnsFor(city).map((col, c) => (
