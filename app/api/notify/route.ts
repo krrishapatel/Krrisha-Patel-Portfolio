@@ -4,7 +4,7 @@ import { SITE_URL } from '../../sections';
 /*
   Emails each new blog post to the Buttondown subscribers, once.
 
-  Vercel runs this daily (see vercel.json). Buttondown's own RSS-to-email is a
+  Vercel runs this weekly, Sundays (see vercel.json). Buttondown's own RSS-to-email is a
   paid feature, but its API is free, so the site does the watching itself: any
   post in blog-posts.ts dated on or after SEND_FROM that Buttondown doesn't
   already have gets sent. The email's slug is the post's slug, which is what
@@ -15,6 +15,8 @@ import { SITE_URL } from '../../sections';
     CRON_SECRET         any long random string; Vercel sends it with the cron call
 
   /api/notify?dry=1 (with the same secret) lists what would go out, sending nothing.
+  /api/notify?draft=<slug> saves that post's email as a "[test]" draft in
+  Buttondown, sending nothing, to preview it there.
 */
 
 // Posts from before the newsletter existed are never emailed.
@@ -24,6 +26,12 @@ export const dynamic = 'force-dynamic';
 
 const API = 'https://api.buttondown.com/v1';
 
+// The email for a post: its opening paragraph and a link to the rest.
+function emailFor(post: (typeof BLOG_POSTS)[number]) {
+  const url = `${SITE_URL}/blog?post=${post.slug}`;
+  return { subject: post.title, canonical_url: url, body: `${post.excerpt}\n\n[read the rest →](${url})` };
+}
+
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -31,11 +39,25 @@ export async function GET(req: Request) {
   }
   const key = process.env.BUTTONDOWN_API_KEY;
   if (!key) return Response.json({ error: 'BUTTONDOWN_API_KEY is not set' }, { status: 500 });
-  const dry = new URL(req.url).searchParams.has('dry');
+  const params = new URL(req.url).searchParams;
+  const dry = params.has('dry');
+  const headers = { Authorization: `Token ${key}`, 'Content-Type': 'application/json' };
+
+  const draftSlug = params.get('draft');
+  if (draftSlug) {
+    const post = BLOG_POSTS.find((p) => p.slug === draftSlug);
+    if (!post) return Response.json({ error: `no post with slug ${draftSlug}` }, { status: 404 });
+    const email = emailFor(post);
+    const res = await fetch(`${API}/emails`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ ...email, subject: `[test] ${email.subject}`, status: 'draft' }),
+    });
+    return Response.json({ draft: post.slug, result: res.ok ? 'draft saved' : `error ${res.status}: ${(await res.text()).slice(0, 300)}` });
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   const due = BLOG_POSTS.filter((p) => p.date >= SEND_FROM && p.date <= today);
-  const headers = { Authorization: `Token ${key}`, 'Content-Type': 'application/json' };
   const results: { slug: string; result: string }[] = [];
 
   for (const post of due) {
@@ -55,17 +77,10 @@ export async function GET(req: Request) {
       continue;
     }
 
-    const url = `${SITE_URL}/blog?post=${post.slug}`;
     const res = await fetch(`${API}/emails`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({
-        subject: post.title,
-        slug: post.slug,
-        canonical_url: url,
-        status: 'about_to_send',
-        body: `${post.excerpt}\n\n[read the rest →](${url})`,
-      }),
+      body: JSON.stringify({ ...emailFor(post), slug: post.slug, status: 'about_to_send' }),
     });
     results.push({ slug: post.slug, result: res.ok ? 'sent' : `error ${res.status}: ${(await res.text()).slice(0, 300)}` });
   }

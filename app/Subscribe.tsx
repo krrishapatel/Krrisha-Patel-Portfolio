@@ -57,14 +57,7 @@ export default function Subscribe() {
             </button>
           </form>
           <p className="subscribe-note" aria-live="polite">
-            {state === 'error'
-              ? 'that didn’t go through. try again in a sec.'
-              : 'one email when i post, nothing else. or follow by '}
-            {state !== 'error' && (
-              <a href="/feed.xml" target="_blank" rel="noopener">
-                rss ↗
-              </a>
-            )}
+            {state === 'error' ? 'that didn’t go through. try again in a sec.' : ''}
           </p>
         </>
       )}
