@@ -1802,7 +1802,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <h3 id="awards-heading" className="section-heading text-2xl mb-8 text-center">Awards &amp; Recognition</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="interactive-card p-6">
-                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Academic Excellence</h4>
+                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Academic</h4>
                   <div className="detail-list detail-list-static text-sm">
                     <div className="detail-row detail-amber">
                       <p>FS-ISAC Women in Cybersecurity Scholarship ($10,000)</p>
@@ -1829,7 +1829,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>3rd Place - National Science League Physics</p>
                     </div>
                     <div className="detail-row detail-amber">
-                      <p>2nd Place - Andrushkiw Math Competition</p>
+                      <p>2nd Place - Andrushkiw NJ State Math Competition</p>
                     </div>
                   </div>
                 </div>
@@ -2874,7 +2874,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
                 <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head with lyric, description and hum search, and Bollywood results" width={960} height={600} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head finding a song by lyric, by description and by singing a line, with preview playback" width={960} height={600} loading="lazy" />
                   <p>
                     For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
                   </p>
