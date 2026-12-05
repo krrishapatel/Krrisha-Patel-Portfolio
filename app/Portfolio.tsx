@@ -828,7 +828,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <source srcSet="/headshot.webp" type="image/webp" />
                       <img src="/headshot.jpeg" alt="Krrisha Patel" width={240} height={290} style={{ aspectRatio: '4 / 5' }} />
                     </picture>
-                    <figcaption>that&apos;s me · flip me</figcaption>
+                    <figcaption>that&apos;s me <span aria-hidden="true">↻</span></figcaption>
                   </figure>
                   <span className="studio-print studio-flip-face studio-card-back" aria-hidden={!cardFlipped}>
                     <span className="studio-card-frame">
