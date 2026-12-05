@@ -966,7 +966,25 @@ html.theme-switching *::after {
 }
 
 /* ---- Photos page: prints taped up city by city, opened large on click ---- */
+.lens-map { display: block; width: 62%; max-width: 17rem; height: auto; margin: 0 0 .5rem auto; overflow: visible; }
+/* On wider screens the map tucks into the top-right corner, beside the page title. */
+.section-scope-photos { position: relative; }
+@media (min-width: 768px) { .lens-map { position: absolute; top: 1.5rem; right: 2rem; width: 17rem; margin: 0; } }
+.lens-map-land { fill: var(--paper-2); stroke: var(--chalk-2); stroke-width: 4; stroke-linejoin: round; }
+.lens-map-sketch { fill: none; stroke: var(--chalk-3); stroke-width: 1.2; opacity: .55; }
+.lens-been { outline: none; }
+.lens-been circle { fill: var(--leaf); stroke: var(--paper); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+.lens-been:hover circle, .lens-been:focus-visible circle { transform: scale(1.4); }
+.lens-been text { font-family: 'Caveat', cursive; font-size: 52px; fill: var(--leaf); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.lens-been:hover text, .lens-been:focus-visible text { opacity: 1; }
+.lens-pin { cursor: pointer; outline: none; }
+.lens-pin circle { fill: var(--ochre); stroke: var(--paper); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+.lens-pin text { font-family: 'Caveat', cursive; font-size: 64px; fill: var(--chalk); transition: fill .2s ease; }
+.lens-pin-line { stroke: var(--chalk-2); stroke-width: 3; stroke-dasharray: 3 4; }
+.lens-pin:hover circle, .lens-pin:focus-visible circle { transform: scale(1.35); }
+.lens-pin:hover text, .lens-pin:focus-visible text { fill: var(--ochre); }
 .lens-city { margin-top: 3.5rem; }
+.lens-city { scroll-margin-top: 5rem; }
 .lens-city:first-of-type { margin-top: 1rem; }
 .lens-city-name {
   font-family: 'Caveat', cursive;
