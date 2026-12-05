@@ -641,3 +641,62 @@
   .studio-print .art-back-title { font-size: .92rem; }
   .studio-print .art-back-medium { font-size: .9rem; }
 }
+
+/* Scrollbar in the studio colours instead of the old navy and blue. The
+   scrollbar belongs to the document, not to .theme-studio, so it is set here
+   globally; the light theme overrides it below. */
+html { scrollbar-color: #4a4239 #1b1815; }
+::-webkit-scrollbar-track { background: #1b1815; }
+::-webkit-scrollbar-thumb { background: #4a4239; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4a25a; }
+
+/* ---- Theme toggle (sits after faq in the nav) ---- */
+.theme-studio .theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 999px;
+  color: var(--chalk-3); background: none; border: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+  align-self: center;
+}
+.theme-studio .theme-toggle:hover { color: var(--ochre); border-color: var(--rule); }
+.theme-studio .theme-toggle svg { transition: transform .4s ease; }
+.theme-studio.theme-light .theme-toggle svg { transform: rotate(180deg); }
+
+/* ---- Light theme: the same studio, on cream paper with ink ----
+   Every studio colour reads from these variables, so most of the site
+   follows from this one block; the rest are the few hard-coded spots. */
+.theme-studio.theme-light {
+  --paper: #f4eee3;
+  --paper-2: #ebe3d4;
+  --chalk: #2a231c;
+  --chalk-2: #4f4537;
+  --chalk-3: #7d715f;
+  --ochre: #a8742f;
+  --leaf: #4f7f6d;
+  --rule: rgba(42, 35, 28, 0.16);
+  --accent-blue: #a8742f;
+  --accent-purple: #4f7f6d;
+  --accent-pink: #a8604f;
+  --accent-green: #6b8448;
+  --accent-orange: #b0702f;
+  --navy-dark: #f4eee3;
+  --navy-medium: #ebe3d4;
+  --navy-light: #d8cdb9;
+  --text-primary: #2a231c;
+  --text-secondary: #4f4537;
+  --text-muted: #7d715f;
+}
+.theme-studio.theme-light .bg-pattern { opacity: 0.05; filter: invert(1); }
+.theme-studio.theme-light .flex-wrap span[class*="-900/50"],
+.theme-studio.theme-light span[class*="bg-"][class*="-900/50"] { background: rgba(42, 35, 28, 0.04) !important; }
+.theme-studio.theme-light .interactive-card,
+.theme-studio.theme-light .venture-card { box-shadow: 0 6px 18px rgba(60, 45, 25, 0.08); }
+.theme-studio.theme-light .venture-lesson { background: rgba(42, 35, 28, 0.04); }
+.theme-studio.theme-light .modal-scrim { background: rgba(60, 50, 38, 0.45) !important; }
+.theme-studio.theme-light .blog-modal { background: rgba(244, 238, 227, 0.96); }
+.theme-studio.theme-light .project-terminal { background: #241f1a; color: #efe6d6; }
+html.theme-light { scrollbar-color: #cbbfa9 #f4eee3; }
+html.theme-light ::-webkit-scrollbar-track { background: #f4eee3; }
+html.theme-light ::-webkit-scrollbar-thumb { background: #cbbfa9; }
+html.theme-light ::-webkit-scrollbar-thumb:hover { background: #a8742f; }
+html.theme-light body { background: #f4eee3; }
