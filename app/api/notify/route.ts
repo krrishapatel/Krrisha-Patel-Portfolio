@@ -1,5 +1,6 @@
 import { BLOG_POSTS } from '../../blog-posts';
 import { SITE_URL } from '../../sections';
+import { ART } from '../../BlogArt';
 
 /*
   Emails each new blog post to the Buttondown subscribers, once.
@@ -26,10 +27,28 @@ export const dynamic = 'force-dynamic';
 
 const API = 'https://api.buttondown.com/v1';
 
-// The email for a post: its opening paragraph and a link to the rest.
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// The email for a post: the painting that closes it on the site, the title,
+// the opening paragraph and a button to the rest. Inline styles only, since
+// mail clients drop most stylesheets.
 function emailFor(post: (typeof BLOG_POSTS)[number]) {
   const url = `${SITE_URL}/blog?post=${post.slug}`;
-  return { subject: post.title, canonical_url: url, body: `${post.excerpt}\n\n[read the rest →](${url})` };
+  const art = ART[post.slug];
+  const serif = "Georgia, 'Times New Roman', serif";
+  const body = [
+    '<!-- buttondown-editor-mode: fancy -->',
+    art
+      ? `<a href="${url}"><img src="${SITE_URL}/blog/${post.slug}.webp" alt="${esc(art.alt)}" width="600" style="display:block;width:100%;max-width:600px;height:auto;border-radius:10px;border:0;" /></a>` +
+        `<p style="margin:8px 0 0;font:italic 13px/1.4 ${serif};color:#8f8676;">${esc(art.cap)}</p>`
+      : '',
+    `<h1 style="margin:28px 0 14px;font:400 30px/1.15 ${serif};color:#2a231c;">${esc(post.title)}</h1>`,
+    `<p style="margin:0 0 26px;font:17px/1.65 ${serif};color:#3b3329;">${esc(post.excerpt)}</p>`,
+    `<p style="margin:0 0 30px;"><a href="${url}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#a8742f;color:#fffaf2;font:16px/1 ${serif};text-decoration:none;">read the rest →</a></p>`,
+    `<p style="margin:0;font:italic 16px/1.5 ${serif};color:#7d715f;">— krrisha</p>`,
+  ].join('\n');
+  return { subject: post.title, canonical_url: url, body };
 }
 
 export async function GET(req: Request) {

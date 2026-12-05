@@ -4,7 +4,7 @@ import React from 'react';
 // the post rather than to illustrate it. All from the Art Institute of
 // Chicago's open-access collection (CC0).
 
-const ART: Record<string, { alt: string; cap: string; why: string; w: number; h: number }> = {
+export const ART: Record<string, { alt: string; cap: string; why: string; w: number; h: number }> = {
   'start-over': { why: 'everything a little loose, and somehow it still holds.', cap: 'fishing in spring — van gogh, 1887', alt: 'Vincent van Gogh, Fishing in Spring, the Pont de Clichy (Asnières), 1887', w: 1164, h: 972 },
   'night-before': { why: 'the lamps aren\u2019t on yet, and everything\u2019s waiting for them.', cap: 'terrace at montmartre — van gogh, 1887', alt: 'Vincent van Gogh, Terrace and Observation Deck at the Moulin de Blute-Fin, Montmartre, 1887', w: 1062, h: 1400 },
   'rewiring-notes': { why: 'everything half there, still coming out of the fog.', cap: 'morning mist — hiroshige, c. 1833', alt: 'Utagawa Hiroshige, Mishima: Morning Mist, c. 1833', w: 1200, h: 769 },
