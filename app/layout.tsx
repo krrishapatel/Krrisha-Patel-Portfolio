@@ -47,6 +47,20 @@ export const metadata: Metadata = {
   },
 }
 
+// Tells search engines who the site is about, so a search for her name can
+// tie this site to her LinkedIn and GitHub.
+const PERSON = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Krrisha Patel',
+  url: SITE_URL,
+  image: `${SITE_URL}/og.png`,
+  jobTitle: 'Student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Pennsylvania' },
+  knowsAbout: ['Artificial intelligence', 'Machine learning', 'Healthcare technology', 'Finance', 'Origami', 'Oil painting'],
+  sameAs: ['https://linkedin.com/in/krrishapatel', 'https://github.com/krrishapatel'],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -55,6 +69,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="text-slate-100 bg-slate-900">
       <body className="antialiased" suppressHydrationWarning={true}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }}
+        />
         {children}
       </body>
     </html>

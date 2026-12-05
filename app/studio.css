@@ -896,3 +896,21 @@ html.theme-switching *::after {
   .theme-studio .fancy-k .k-letter.k-pop { animation: none; }
   .theme-studio .k-crane { display: none; }
 }
+
+/* Phones: a card's name and its date pill share one row on wider screens, but
+   at phone width both get squeezed into two lines, so the date goes underneath. */
+@media (max-width: 639px) {
+  .theme-studio .interactive-card > .flex.justify-between:first-child { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .theme-studio .interactive-card > .flex.justify-between:first-child > span.rounded-full { white-space: nowrap; }
+}
+
+/* Phones: the photo card would otherwise fill the whole screen width. */
+@media (max-width: 767px) {
+  .theme-studio .studio-flip { width: 66%; max-width: 250px; margin: 0.5rem auto 0; }
+  .studio-card-frame { padding: 9px 11px 8px; }
+  .studio-card-top { font-size: .72rem; }
+  .studio-card-name { margin-top: .3rem; font-size: 1.45rem; }
+  .studio-card-type { font-size: .95rem; padding-bottom: .35rem; }
+  .studio-card-stats { gap: .2rem; margin-top: .4rem; font-size: .92rem; line-height: 1.15; }
+  .studio-card-stats b { font-size: .6rem; }
+}
