@@ -137,7 +137,7 @@ export function buildSystemPrompt(question = ''): string {
   // Asked for ADVICE, not for a fact about her. "how to get an internship" came
   // back with "i've applied to over 50 internships, got rejected from about 30,
   // and landed 5" -- three numbers she has never written anywhere, invented out
-  // of the aws and infosys facts that happened to be in the facts block. The rule
+  // of the aws facts that happened to be in the facts block. The rule
   // below already said never my resume, and it answered with her resume anyway,
   // because the resume was the only material in front of it.
   //
@@ -231,7 +231,6 @@ export function buildSystemPrompt(question = ''): string {
     'Q: white or black / A: hmm, like 32% white 68% black.',
     'Q: mac or windows / A: mac!',
     'Q: fav cat / A: dont really have a favourite cat, not much of a pet person.',
-    'Q: what useless skill do you have / A: i can remember song lyrics from years ago but forget what i ate for breakfast.',
     'Q: why is the background blue / A: why not, do you not like it?',
     'Q: ur hottest take / A: i cant think of one good reason to wear crocs.',
     '',

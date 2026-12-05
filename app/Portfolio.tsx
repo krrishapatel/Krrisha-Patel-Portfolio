@@ -7,6 +7,7 @@ import Lotus from './Lotus';
 import Dragon from './Dragon';
 import FaqAsk from './FaqAsk';
 import { META, SECTIONS } from './sections';
+import './studio.css';
 
 // The boot line typed out before the page renders.
 const INTRO_TEXT = '<hello world... :) />';
@@ -277,11 +278,12 @@ const sectionFromPath = (path: string): string => {
 // lines differing only in a filename. The border on painting2 really is a
 // lighter shade than the other three, so it's carried as data rather than
 // quietly normalised away.
+// The back of each print: what it is and what it was for. Short on purpose.
 const ARTWORKS = [
-  { id: 'drawing1', file: 'drawing1', border: 'border-slate-700 hover:border-slate-500' },
-  { id: 'drawing2', file: 'drawing2', border: 'border-slate-700 hover:border-slate-500' },
-  { id: 'painting1', file: 'painting1', border: 'border-slate-700 hover:border-slate-500' },
-  { id: 'painting2', file: 'painting2', border: 'border-slate-500 hover:border-slate-400' },
+  { id: 'drawing1', file: 'drawing1', title: "after michelangelo's pietà", medium: 'drawing on toned paper', note: 'a study in making marble look soft: folds of stone that read as fabric.' },
+  { id: 'drawing2', file: 'drawing2', title: 'portrait study', medium: 'graphite', note: 'all about values. get the darks right and the face shows up on its own.' },
+  { id: 'painting1', file: 'painting1', title: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
+  { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
@@ -292,6 +294,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [activeSection, setActiveSection] = useState(section);
   const [activeWorkTab, setActiveWorkTab] = useState('tech');
   const [selectedBlog, setSelectedBlog] = useState<string | null>(null);
+  const [cardFlipped, setCardFlipped] = useState(false);
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [isHovering, setIsHovering] = useState(false);
@@ -303,7 +306,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [selectedArtwork, setSelectedArtwork] = useState<string | null>(null);
   // Keyed by artwork id, so the effect that scrolls an expanded tile into view
   // can measure the one that was actually clicked.
-  const artworkRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const artworkRefs = useRef<Record<string, HTMLElement | null>>({});
+  const [flippedArt, setFlippedArt] = useState<string | null>(null);
   // Intro overlay: starts hidden so a returning visitor never sees a flash of
   // it before sessionStorage is read. The effect below decides whether to play.
   const [introState, setIntroState] = useState<'pending' | 'typing' | 'leaving' | 'done'>('pending');
@@ -633,7 +637,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white relative">
+    <div className={`min-h-screen bg-slate-900 text-white relative theme-studio`}>
       {/* Background pattern */}
       <div className="bg-pattern"></div>
       
@@ -753,136 +757,147 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
       {/* Main Content */}
               <main className="pt-32 md:pt-48 pb-32 md:pb-24">
-        {/* About Section */}
+        {/* About Section (studio mockup) */}
         {activeSection === 'about' && (
           <div className="max-w-6xl mx-auto px-5 md:px-8">
-            <div className="flex flex-col md:flex-row items-start gap-6 md:gap-8 mb-10 md:mb-12">
-              <div className="headshot shrink-0">
-                {/* No lazy here: this one is the first thing on the page, so
-                    deferring it would only delay what the visitor came to see.
-                    The 1226x1469 original was being downloaded to fill a 90px
-                    circle — a megabyte for nine thousand pixels. */}
-                <picture className="contents">
-                  <source srcSet="/headshot.webp" type="image/webp" />
-                  <img
-                    src="/headshot.jpeg"
-                    alt="Krrisha Patel"
-                    width={90}
-                    height={90}
-                    className="w-full h-full rounded-full object-cover"
-                  />
-                </picture>
+            <div className="studio-hero">
+              <div>
+                <h1 className="studio-name">
+                  krrisha <em>patel</em>
+                  <span className="studio-hand studio-hi"><span className="rotating-word" data-words="dreamer,doer,innovator"></span></span>
+                </h1>
+                <p className="studio-lede mt-8">
+                  <strong>cs, finance &amp; stats @ upenn m&amp;t</strong>, focused on ai, ml, and healthcare tech.
+                  building tools to solve real-world problems. outside of class, i&apos;m into{' '}
+                  <span className="u">origami engineering</span>, <span className="u">oil painting</span>, tennis,
+                  swimming, exploring new dessert spots &amp; always looking for creative side projects.
+                </p>
               </div>
-              <div className="flex-1">
-                <div className="main-name relative text-5xl sm:text-6xl lg:text-[5rem] tracking-tighter leading-none mb-6 md:mb-8 flex flex-col md:flex-row md:items-center gap-0 md:gap-10">
-                  Krrisha Patel
-                  <span className="text-2xl lg:text-4xl font-medium">
-                    <span className="rotating-word" data-words="dreamer,doer,innovator"></span>
+              <button
+                type="button"
+                className="studio-flip hidden md:block"
+                onClick={() => setCardFlipped((f) => !f)}
+                aria-pressed={cardFlipped}
+                aria-label={cardFlipped ? 'Flip back to my photo' : 'Flip my photo over'}
+              >
+                <span className={`studio-flip-inner ${cardFlipped ? 'is-flipped' : ''}`}>
+                  <figure className="studio-print studio-flip-face">
+                    <picture className="contents">
+                      <source srcSet="/headshot.webp" type="image/webp" />
+                      <img src="/headshot.jpeg" alt="Krrisha Patel" width={240} height={290} style={{ aspectRatio: '4 / 5' }} />
+                    </picture>
+                    <figcaption>that&apos;s me · flip me</figcaption>
+                  </figure>
+                  <span className="studio-print studio-flip-face studio-card-back" aria-hidden={!cardFlipped}>
+                    <span className="studio-card-frame">
+                      <span className="studio-card-top"><span>no. 001</span><span>☾ night owl</span></span>
+                      <span className="studio-card-name">krrisha patel</span>
+                      <span className="studio-card-type">painter · folder · builder</span>
+                      <span className="studio-card-stats">
+                        <span><b>special move</b>incubating</span>
+                        <span><b>superpower</b>art brain, engineer hands</span>
+                        <span><b>weakness</b>8am</span>
+                        <span><b>runs on</b>chai &amp; bollywood</span>
+                      </span>
+                    </span>
                   </span>
-                  {/* Positioned rather than in the flow, and deliberately: as a
-                      flex child it made the name row as tall as itself and pushed
-                      the description down a line, and as a third column it took
-                      width off the description and stretched it to five. Out of the
-                      flow it cannot do either — the layout is exactly what it was
-                      before the crane existed, with the crane in the empty space to
-                      the right of the name. */}
-                  <span className="folding-crane hidden md:block">
-                    <FoldingCrane hold={introState !== 'done'} />
-                  </span>
-                </div>
-                <div className="body-text text-xl md:text-2xl leading-relaxed max-w-4xl">
-                  cs, finance & stats @ upenn m&t, focused on ai, ml, and healthcare tech. building tools
-                  to solve real-world problems. outside of class, i'm into origami engineering, oil painting,
-                  tennis, swimming, exploring new dessert spots &amp; always looking for creative side projects.
-                </div>
-              </div>
+                </span>
+              </button>
             </div>
-            
-            {/* Current focus section */}
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">currently obsessed with</h3>
-                <p className="body-text">
-                  building AI that understands context well enough to hold a real conversation. 
+
+            <button
+              onClick={() => {
+                const element = document.getElementById('artworks-heading');
+                if (element) {
+                  window.scrollTo({ top: element.offsetTop - 100, behavior: 'smooth' });
+                }
+              }}
+              className={`scroll-cue ${showScrollCue ? 'is-shown' : ''}`}
+              aria-label="Scroll to artworks"
+            >
+              ↓
+            </button>
+
+            <div className="studio-notes">
+              <div>
+                <h3 className="studio-hand">currently obsessed with</h3>
+                <p>
+                  building AI that understands context well enough to hold a real conversation.
                   exploring edge computing and low-latency optimization for transformer models.
                   obsessed with making technology feel more human and intuitive.
                 </p>
               </div>
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">what i'm up to</h3>
-                <p className="body-text">
-                  building tooling for AWS data center procurement, exploring the intersection of 
+              <div>
+                <h3 className="studio-hand">what i&apos;m up to</h3>
+                <p>
+                  building tooling for AWS data center procurement, exploring the intersection of
                   healthcare and technology, and building things people keep using after the novelty wears off.
                   always learning, always building, always curious.
                 </p>
               </div>
             </div>
-            
 
-
-                {/* Scroll cue. The artworks sit below the fold on a short window,
-                    so this is the only thing signalling they exist. */}
-                <button
+            <div className="studio-wall-head">
+              <h3 id="artworks-heading">from my sketchbook</h3>
+              <span className="studio-hand text-2xl">some of my latest artworks</span>
+              <span className="studio-crane hidden md:flex">
+                <span className="studio-hand text-xl">& i fold these</span>
+                <FoldingCrane hold={introState !== 'done'} />
+              </span>
+            </div>
+            <div className="studio-wall">
+              {ARTWORKS.map(({ id, file, title, medium, note }, i) => (
+                <figure
+                  key={id}
+                  ref={(el) => {
+                    artworkRefs.current[id] = el;
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={selectedArtwork === id}
+                  aria-label={selectedArtwork === id ? 'Shrink artwork' : 'Enlarge artwork'}
                   onClick={() => {
-                    const element = document.getElementById('artworks-heading');
-                    if (element) {
-                      window.scrollTo({ top: element.offsetTop - 100, behavior: 'smooth' });
+                    if (flippedArt === id) setFlippedArt(null);
+                    else setSelectedArtwork(selectedArtwork === id ? null : id);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedArtwork(selectedArtwork === id ? null : id);
                     }
                   }}
-                  className={`scroll-cue ${showScrollCue ? 'is-shown' : ''}`}
-                  aria-label="Scroll to artworks"
+                  className={`studio-print ${selectedArtwork === id ? 'is-open' : ''} ${flippedArt === id ? 'is-turned' : ''}`}
+                  style={{ ['--tilt' as string]: `${[-2.5, 1.8, -1.2, 2.6][i]}deg` }}
                 >
-                  ↓
-                </button>
-
-                {/* Your Latest Works */}
-                <div className="mt-24">
-                  <h3 id="artworks-heading" className="section-heading text-2xl mb-8 text-center">some of my latest artworks</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {ARTWORKS.map(({ id, file, border }) => (
-                      <div
-                        key={id}
-                        ref={(el) => {
-                          artworkRefs.current[id] = el;
-                        }}
-                        className={`group cursor-pointer overflow-hidden rounded-lg border ${border} hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 h-48 ${
-                          selectedArtwork === id ? 'col-span-2 row-span-2 artwork-expanded' : ''
-                        }`}
-                        onClick={() => setSelectedArtwork(selectedArtwork === id ? null : id)}
-                      >
-                        {/* WebP with the JPEG as fallback: the source is preferred
-                            by every current browser, and anything that doesn't
-                            understand it ignores the <source> and loads the img.
-                            The originals were camera resolution — a 1917x1536
-                            scan shown in a 348x190 tile — which is why the page
-                            was sending 3.7MB to draw a few hundred pixels.
-
-                            lazy because all four sit below the fold: they used to
-                            download before first paint even though nobody had
-                            scrolled to them yet. Explicit width/height on the img
-                            reserve the tile's aspect so lazy loading doesn't
-                            shift the layout as each one arrives. */}
-                        {/* display:contents so the <picture> box doesn't become
-                            what w-full/h-full measures against — the img needs
-                            to fill the tile, not a wrapper sized to the img. */}
-                        <picture className="contents">
-                          <source srcSet={`/${file}.webp`} type="image/webp" />
-                          <img
-                            src={`/${file}.jpg`}
-                            alt="Latest work"
-                            loading="lazy"
-                            decoding="async"
-                            width={348}
-                            height={190}
-                            className="w-full h-full object-cover transition-all duration-300"
-                          />
-                        </picture>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-
+                  <span className="art-turn">
+                    <span className="art-front">
+                      <picture className="contents">
+                        <source srcSet={`/${file}.webp`} type="image/webp" />
+                        <img src={`/${file}.jpg`} alt={title} loading="lazy" decoding="async" width={300} height={375} />
+                      </picture>
+                    </span>
+                    <span className="art-back" aria-hidden={flippedArt !== id}>
+                      <span className="art-back-title">{title}</span>
+                      <span className="art-back-medium">{medium}</span>
+                      <span className="art-back-note">{note}</span>
+                    </span>
+                  </span>
+                  <figcaption>
+                    <button
+                      type="button"
+                      className="art-flip-btn"
+                      aria-label={flippedArt === id ? 'Show the artwork' : 'Read about this artwork'}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFlippedArt(flippedArt === id ? null : id);
+                      }}
+                    >
+                      {file.startsWith('painting') ? 'oil' : 'drawing'} <span aria-hidden="true">↻</span>
+                    </button>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         )}
 
@@ -991,25 +1006,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Computer Vision</span>
                     <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">PyTorch</span>
                     <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Telemedicine</span>
-                  </div>
-                  <div className="card-more" aria-hidden="true">→</div>
-                </div>
-
-                <div className="interactive-card p-6" onClick={() => setSelectedWork('infosys')}>
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Infosys</h3>
-                    <span className="text-sm text-slate-400 bg-orange-900/50 px-3 py-1 rounded-full">Sep 2024 - Dec 2024</span>
-                  </div>
-                  <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
-                  <p className="body-text mb-3">
-                    a customer analytics platform on AWS Bedrock and Azure OpenAI. sharper segmentation, up 25%, surfaced $5M+ in
-                    revenue the client wasn't targeting, and the RPA work sped their rollout up by 30%.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">Cloud Computing</span>
-                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">AWS</span>
-                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">RPA</span>
-                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Analytics</span>
                   </div>
                   <div className="card-more" aria-hidden="true">→</div>
                 </div>
@@ -1461,7 +1457,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <p className="body-text mb-3">
                   A drug-gene interaction checker built on CPIC guidelines that refuses to guess. Its core rule: never let
                   &ldquo;no known interaction&rdquo; and &ldquo;cannot assess this gene&rdquo; collapse into the same answer,
-                  because absence of data is not absence of risk. 452 tests.
+                  because absence of data is not absence of risk. 455 tests.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1512,8 +1508,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Doc To Api</h3>
                 </div>
                 <p className="body-text mb-3">
-                  Upload any document, get a typed REST API. Infers a schema from the PDF itself instead of making you
-                  configure templates or regexes up front, so it keeps working when the document format shifts.
+                  Upload any document, get a typed REST API. Infers the schema from a sample PDF instead of making you
+                  hand-write templates or regex parsers, the kind that break the moment a layout changes.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1528,8 +1524,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
                 <p className="body-text mb-3">
-                  Open pull requests under review on Starlette, OpenTelemetry Python, and Supervisor: an IPv6 host
-                  header parsing bug, a multi-byte decode crash, and missing real-time signals. Mostly an exercise in
+                  A merged fix in OpenTelemetry Python, open pull requests in Supervisor for a multi-byte decode crash and
+                  missing real-time signals, and an IPv6 host header fix sent to Starlette. Mostly an exercise in
                   reading large unfamiliar codebases well enough to fix something narrow without breaking anything.
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -1540,103 +1536,144 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                                                             <div className="interactive-card p-6" onClick={() => setSelectedProject('llm-optimizer')}>
+              <div className="interactive-card p-6" onClick={() => setSelectedProject('arraydiff')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">LLM-Aware Runtime Optimizer</h3>
+                  <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an MLIR-based optimizer for quantized transformer LLMs, aimed at edge deployment where you can't just reach
-                  for a bigger GPU. TensorRT and ONNX rewriting took 48% off latency on NVIDIA hardware.
+                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports filed against pytorch, mlx and jax.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">CUDA</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">MLIR</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">TensorRT</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">NumPy</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">PyTorch</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">JAX</span>
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">MLX</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
+                                                             <div className="interactive-card p-6" onClick={() => setSelectedProject('llm-optimizer')}>
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">LLM Runtime Optimizer</h3>
+                </div>
+                <p className="body-text mb-3">
+                  quantizes a pytorch transformer, then checks whether it actually got faster. on distilbert, int8 made the model 48% smaller but ran slower at 128 tokens, and the tool says so instead of hiding it.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">PyTorch</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">ONNX</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">SageMaker</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
                                                              <div className="interactive-card p-6" onClick={() => setSelectedProject('trading-simulator')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Real-Time AI Trading Simulator</h3>
+                  <h3 className="section-heading text-2xl">Algorithmic Trading Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a multithreaded engine handling 1,000+ datapoints/sec off live feeds, event-driven so strategy logic reacts
-                  to the market instead of polling a timer. VWAP execution and limit orders, benchmarked against the S&P and sector indices.
+                  a multi-asset trading simulator in plain python: ten simulated assets, vwap, momentum and mean-reversion strategies, and hard risk limits, with a live dashboard tracking p&l, sharpe and drawdown.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">WebSockets</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">SQL</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Multithreading</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Chart.js</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Multithreading</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
                               <div className="interactive-card p-6" onClick={() => setSelectedProject('medical-llm')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Distributed Inference Pipeline for Medical LLMs</h3>
+                  <h3 className="section-heading text-2xl">Ragchat</h3>
                 </div>
                 <p className="body-text mb-3">
-                  async LLM inference on serverless Lambda, where cold starts are the entire problem. caching plus streaming
-                  and rate-limiting layers cut response time 30%, at 98.4% interpretation accuracy.
+                  chat with your pdfs and get answers that cite where they came from. everything runs locally, ollama for the model and chromadb for storage, so your documents never leave your machine.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
                   <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">FastAPI</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">AWS Lambda</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">MongoDB</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">ChromaDB</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Ollama</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
                               <div className="interactive-card p-6" onClick={() => setSelectedProject('equity-forecaster')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Equity Price Forecaster</h3>
+                  <h3 className="section-heading text-2xl">Order Book Market Impact</h3>
                 </div>
                 <p className="body-text mb-3">
-                  forecasts S&P 500 movement over 30-day windows from macro and firm-level data, ~92% accurate. Snowflake and
-                  Airflow run the daily ETL, Tableau renders the output.
+                  modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then i set up the math for splitting a big order across a trading day.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">SQL</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Tableau</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Scikit-learn</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">pandas</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">SciPy</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Matplotlib</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
                               <div className="interactive-card p-6" onClick={() => setSelectedProject('trading-bot')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Algorithmic Trading Bot</h3>
+                  <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
                 </div>
                 <p className="body-text mb-3">
-                  predictive models running over real-time market data pipelines, projecting ~$150 PnL/min at 95% accuracy.
+                  trading algorithms for imc&apos;s prosperity challenge, iterated round by round against the competition data, with a test suite that checks every trader against the upload contract before it goes in.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">TensorFlow</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">APIs</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Scikit-learn</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">pytest</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Backtesting</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
                               <div className="interactive-card p-6" onClick={() => setSelectedProject('healthcare-analytics')}>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Healthcare Analytics Platform</h3>
+                  <h3 className="section-heading text-2xl">Heart Disease AI Platform</h3>
                 </div>
                 <p className="body-text mb-3">
-                  pulls scattered patient data sources into one place and runs predictive analytics for early disease
-                  detection, with real-time dashboards on top.
+                  cardiac risk prediction on 899 patients from four hospitals, with shap and lime showing what drove each prediction. the ensemble reaches ~82% accuracy, and the raw uci files needed their own parser because they aren&apos;t even csv.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">React</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">PostgreSQL</span>
-                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">D3.js</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">scikit-learn</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">SHAP</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">LIME</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
+              <div className="interactive-card p-6" onClick={() => setSelectedProject('blobby')}>
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">Blobby</h3>
+                </div>
+                <p className="body-text mb-3">
+                  a jelly blob that lives in the corner of my mac and keeps me locked in. tell it what you&apos;re working on, and it warns you, then walks over and closes the off-task tab. it grows a bow, a flower, a grad cap and a crown the more hours you lock in.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Swift</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">SwiftUI</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">macOS</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">AppleScript</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
+              <div className="interactive-card p-6" onClick={() => setSelectedProject('music-finder')}>
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
+                </div>
+                <p className="body-text mb-3">
+                  a small site for finding the song you can&apos;t name. search by a line of lyrics or just describe it (mood, era, genre) across 170 songs, bollywood included. hum mode records you, though real audio matching is still next on the list.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">HTML/CSS</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Web Audio API</span>
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
@@ -1703,7 +1740,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   <div>
                     <h4 className="font-semibold text-lg mb-3 text-slate-200">Languages</h4>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 skill-tone skill-ochre">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">Python</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Java</span>
                       <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">C/C++</span>
@@ -1720,7 +1757,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-3 text-slate-200">Frameworks & Tools</h4>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 skill-tone skill-leaf">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">React</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Node.js</span>
                       <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Docker</span>
@@ -1741,7 +1778,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-3 text-slate-200">Databases & Storage</h4>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 skill-tone skill-clay">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">MongoDB</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">PostgreSQL</span>
                       <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">MySQL</span>
@@ -1760,7 +1797,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:w-auto">
                       <div>
                         <h4 className="font-semibold text-lg mb-3 text-slate-200">Data Science & ML</h4>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-2 skill-tone skill-sand">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">NumPy</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Pandas</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Hugging Face</span>
@@ -1781,7 +1818,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       </div>
                       <div>
                         <h4 className="font-semibold text-lg mb-3 text-slate-200">Cloud & Concepts</h4>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-2 skill-tone skill-sage">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">AWS</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Azure</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">GCP</span>
@@ -1838,16 +1875,50 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   
                   
+                  {selectedBlog === 'rewiring-notes' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">the gap between deciding and doing</h2>
+                      <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 3 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.</p>
+                        <p>psychologists have a name for the space between deciding and doing: the intention-action gap. the more i read about it, the more i realized it explains way more of my life than running. waking up at 8. starting the thing instead of planning the thing. that delay between ambition and the first boring step is where most of my plans quietly go to die.</p>
+                        <p>the running part, at least, has a name too. it&apos;s called the spotlight effect. in one study, college students had to walk into a room wearing a barry manilow t-shirt (deeply embarrassing, apparently) and guess how many people noticed. they guessed about half. the real number was closer to a quarter. we all walk around like we&apos;re center stage, when everyone else is busy starring in their own thing. nobody on the sidewalk is thinking about my running form. they&apos;re thinking about their own.</p>
+                        <p>the part that actually scared me was a line i typed into my notes app at 1am: every time you say you&apos;ll do something and don&apos;t, you&apos;re teaching yourself that your own word is cheap. there&apos;s research behind that one too. self-perception theory says we figure out who we are partly by watching what we do, the same way we&apos;d size up a stranger. so if i keep watching myself not go on the run, my brain doesn&apos;t conclude &quot;she&apos;s busy.&quot; it concludes &quot;she doesn&apos;t actually do the things she says.&quot; eventually your plans stop motivating you, because some part of you knows they aren&apos;t real.</p>
+                        <p>the fix isn&apos;t more motivation. the brain rewards repetition, not intention, so wanting an outcome means nothing until you repeat the behavior attached to it. one trick that actually holds up in studies is an implementation intention: instead of &quot;i&apos;ll run more,&quot; you decide &quot;when my alarm goes off at 8, i put on my shoes.&quot; an if-then rule, specific enough that future me doesn&apos;t have to make a decision, just follow it. so that&apos;s the experiment. up at 8 every day for one week. not 5am, not a whole new personality, just 8. if it doesn&apos;t work after that, fine. but i do the week.</p>
+                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
+                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
+                        <p>week one of 8am starts now. if you see someone jogging slowly and trying very hard to look casual, no you didn&apos;t.</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedBlog === 'music-hard-drive' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">my brain has a separate hard drive for music</h2>
+                      <div className="text-sm text-slate-400 mb-6">November 9, 2026 • 3 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits, including the parts in hindi i definitely could not translate for you. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.</p>
+                        <p>for a long time i thought that was just me being weird. it&apos;s not. music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
+                        <p>it goes deeper than that, too. researchers found that the parts of the brain that hold onto long-known music are some of the last to be damaged in alzheimer&apos;s, which is why people who barely recognize their own family can still sing along to songs from their childhood. music isn&apos;t stored like a fact. it&apos;s stored like something your body knows. i felt this on the swim team. i swam from elementary all the way through high school, and the thing i remember most isn&apos;t a single race. it&apos;s having one song stuck on loop for an entire practice, lap after lap, the rhythm basically doing my counting for me.</p>
+                        <p>breakfast, on the other hand, never stood a chance. i eat some version of the same thing most mornings, usually half asleep, because i am a huge night owl and morning me is barely a person. brains are terrible at keeping near-identical moments apart. they blur into one generic &quot;breakfast happened&quot; memory and get quietly thrown out. no melody, no rhythm, nothing to hook onto. it&apos;s not that i forgot breakfast. it&apos;s that my brain looked at it and said, we&apos;ve seen this one.</p>
+                        <p>then there&apos;s my party trick: airpods in, shuffle on, and i&apos;ll call the next song before it starts. my brother thinks this is the most annoying thing i do, which honestly makes it better. part of it is just pattern matching, but part of it, i found out, is that shuffle isn&apos;t really random. spotify once explained that when shuffle was truly random, people complained, because real randomness clumps. you&apos;d get three songs from the same artist in a row and assume the algorithm was broken. so they changed it to spread artists out evenly, which makes it feel more random and, conveniently, a lot easier for someone like me to guess.</p>
+                        <p>and honestly, i think the prediction part is why i love music in the first place. one of my favorite studies scanned people&apos;s brains while they listened to songs that gave them chills, and found dopamine releasing not just at the peak moment, but in the seconds before it, while their brain was anticipating it. the pleasure is in the guessing. it&apos;s the same reason the best part of a bollywood song is the half second before the drop, and the same reason typos jump out at me from a mile away. my brain is always predicting the next word, and a typo is just the moment the page breaks the prediction.</p>
+                        <p>so no, i can&apos;t tell you what i had for breakfast. but my brain is running a tiny prediction engine at all times, and it has very clearly picked its priorities. if you need the second verse of a song from 2017, i&apos;m your girl. if you need someone to remember where they put their keys, keep looking.</p>
+                      </div>
+                    </div>
+                  )}
+
                   {selectedBlog === 'origami-obsession' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the origami obsession that started with a paper tractor</h2>
-                      <div className="text-sm text-slate-400 mb-6">July 20, 2025 • 4 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">July 20, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.</p>
-                        <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was completely hooked. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents started buying me actual origami paper because i was destroying every piece of paper in the house.</p>
-                        <p>what got me wasn&apos;t just that it looked cool. it was the math hiding inside it. every fold had to be precise or the whole structure fell apart. i didn&apos;t have language for it back then, but i was basically doing geometry for fun, angles and symmetry and structural integrity, except it felt like play instead of a worksheet.</p>
-                        <p>years later i found an article about how NASA uses origami folding patterns to fit massive structures into tiny rocket compartments, unfolding them perfectly once in space. my brain kind of short circuited. the same folds i&apos;d learned to make a paper tractor were the same principles behind spacecraft engineering. that&apos;s when origami stopped being a hobby and started feeling like an actual gateway into how i think about problems, taking something complex and finding the fold, the exact right sequence of steps that makes it collapse into something simple and functional.</p>
-                        <p>i still fold when i&apos;m stuck on a hard problem. something about the repetitive, precise motion helps me think.</p>
+                        <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was gone. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents eventually started buying me actual origami paper, mostly in self defense.</p>
+                        <p>what got me wasn&apos;t just that it looked cool. it was the math hiding inside it. every fold had to be precise or the whole thing fell apart. i didn&apos;t have the words for it back then, but i was basically doing geometry for fun, angles and symmetry and structural integrity, except it felt like play instead of a worksheet.</p>
+                        <p>years later i found out that engineers use origami to fit massive structures into tiny rocket compartments and unfold them once they&apos;re in space. there&apos;s a pattern called the miura fold, invented by a japanese astrophysicist, that lets a whole sheet open and close in one smooth pull, and it&apos;s been used for solar panels on a satellite. my brain kind of short circuited. the same moves i&apos;d learned to make a paper tractor were showing up in spacecraft. that&apos;s when origami stopped being a hobby and became the way i think about problems: take something complicated and look for the fold, the exact sequence of steps that makes it collapse into something simple.</p>
+                        <p>i still fold when i&apos;m stuck on a hard problem, and for years i assumed that was just a weird habit. turns out it has a name: incubation. when you step away from a problem, your brain keeps chewing on it in the background, and one study found the break works best when you fill it with something easy and undemanding. people who did a simple task during their break came back noticeably more creative than people who did something hard, sat and rested, or never took a break at all. their minds were free to wander back to the problem on their own.</p>
+                        <p>which is exactly what folding is for me. it&apos;s precise enough to keep my hands busy, easy enough that my mind can drift, and somewhere around the fortieth crease the answer i was forcing for an hour just shows up. so if you ever catch me folding during a hard problem set, i&apos;m not procrastinating. i&apos;m incubating. that&apos;s my story and i&apos;m sticking to it.</p>
                       </div>
                     </div>
                   )}
@@ -1855,12 +1926,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'three-businesses' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">what i learned from building 3 businesses before 18</h2>
-                      <div className="text-sm text-slate-400 mb-6">July 8, 2025 • 6 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">July 8, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>started my first &quot;business&quot; in elementary school selling mini origami school supplies. tiny paper pencil holders, folded boxes, little origami bookmarks shaped like animals, eventually even small folded organizers with compartments for pens. classmates would request custom designs, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends prototyping folds that could actually hold weight without collapsing, which turned out to be way harder than making something that just looked nice sitting still. sold everything for five dollars a piece to kids who thought i was some kind of paper wizard. it wasn&apos;t really a business, i just liked folding things and my classmates liked buying weird stuff, but it taught me something i didn&apos;t appreciate until later: people will pay for things that feel handmade and specific, not just useful.</p>
-                        <p>the second thing was in middle school. i built a platform trying to connect high schoolers with university professors for research opportunities. i was convinced this was genius, students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors actually are and how intimidating it feels for a fourteen year old to cold email a phd asking for their time. maybe three professors responded out of five hundred emails. the platform mostly just sat there.</p>
-                        <p>the third one actually made real money, weirdly. i used to build elaborate escape rooms in my backyard out of cardboard boxes, yarn, and whatever toys i could sacrifice for the cause, hiding clues under flowerpots and inside shoeboxes. what started as something i did for fun with neighborhood kids eventually turned into an actual thing people paid for. i started charging a couple dollars admission per kid, redesigning the puzzles every few weeks so repeat customers had something new to solve. i had to think constantly about difficulty balance, too easy and kids blew through it and lost interest, too hard and they gave up and wandered off looking for snacks instead. i kept redesigning based on watching real people struggle in real time, which is a skill i didn&apos;t realize i was practicing until years later, debugging actual software and noticing the same instinct kick in: watch where people get stuck, then fix that exact spot, not the spot you assumed would be hard.</p>
-                        <p>three completely different scales of building things, but the same lesson kept showing up every time: understand what actually makes something valuable to someone else, not just what feels cool to you.</p>
+                        <p>my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just sits there looking cute. five dollars a piece, to kids who thought i was some kind of paper wizard. it wasn&apos;t really a business, but it taught me something i didn&apos;t appreciate until later: people will pay for things that feel made for them, not just useful.</p>
+                        <p>the second one was in middle school. i built a platform to connect high schoolers with university professors for research. i was convinced this was genius. students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors are and how terrifying it is for a fourteen year old to cold email a phd asking for their time. maybe three professors replied out of five hundred emails. the platform mostly just sat there.</p>
+                        <p>years later i learned the name for what killed it: the cold start problem. any marketplace with two sides has it. students only show up if there are professors, and professors only bother if there are students worth their time, so on day one, with zero of either, nobody has a reason to go first. apps like uber famously paid drivers to sit around before there were riders, just to fake that first side into existing. i was a fourteen year old with a gmail account trying to will both sides into existence at once. three out of five hundred was honestly generous.</p>
+                        <p>the third one actually made real money, weirdly. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
+                        <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix that spot for the next round, not the spot i&apos;d assumed would be hard. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
+                        <p>three completely different scales, and the same lesson every time. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
                       </div>
                     </div>
                   )}
@@ -1868,16 +1941,16 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'moms-coo' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the summer i became my mom&apos;s unofficial coo</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 30, 2025 • 5 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 30, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>in middle school i noticed my mom&apos;s salon losing regular customers to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, along with all her inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.</p>
-                        <p>so i appointed myself unofficial coo of a one woman salon, despite not knowing a single line of code or having any real business background.</p>
-                        <p>the tech side started first. i spent weeks on youtube tutorials, breaking my laptop&apos;s browser more times than i&apos;d like to admit, until i had something resembling a booking system. but once i was actually looking at her business up close, i couldn&apos;t unsee the other problems.</p>
-                        <p>she was reordering hair products whenever she ran out instead of tracking usage, which meant she&apos;d either overbuy and waste money or run out mid appointment and have to reschedule a client. i built a simple inventory tracker so she could see what was actually moving fast versus sitting on a shelf for months.</p>
-                        <p>i also sat in when her landlord tried to raise her rent, going through her actual monthly numbers with her beforehand so she&apos;d walk in prepared instead of just accepting whatever he threw out. we ended up negotiating it down.</p>
-                        <p>showed her the booking system first, expecting applause. instead she squinted at the screen and asked how her clients, half of whom barely typed in english, were supposed to use it. i&apos;d built the entire thing assuming everyone would book like i did.</p>
-                        <p>so i ripped out the forms and rebuilt them bilingual, and did the same thing with the inventory tracker once i realized she needed to log things by product name in her own language, not some generic english label i&apos;d assumed made sense.</p>
-                        <p>watching her first online appointment come through, no phone call, no confusion, just a name appearing on the screen, felt disproportionately exciting for something so small. but honestly the inventory system and the rent negotiation taught me just as much. building something isn&apos;t only about writing code. sometimes it&apos;s just sitting with someone&apos;s actual numbers long enough to help them see what they&apos;re already dealing with more clearly.</p>
+                        <p>in middle school i noticed my mom&apos;s salon losing regulars to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, with inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.</p>
+                        <p>so i appointed myself unofficial coo of a one woman salon, despite not knowing a single line of code or having any business background whatsoever.</p>
+                        <p>the tech came first. i spent weeks on youtube tutorials, breaking my laptop&apos;s browser more times than i&apos;d like to admit, until i had something that resembled a booking system. but once i was looking at her business up close, i couldn&apos;t unsee the other problems.</p>
+                        <p>she was reordering hair products whenever she ran out instead of tracking usage, so she&apos;d either overbuy and waste money or run out mid appointment and have to reschedule someone. i built a simple inventory tracker so she could see what was actually moving and what had been sitting on a shelf for months.</p>
+                        <p>i also sat in when her landlord tried to raise her rent. the night before, we went through her actual monthly numbers together so she&apos;d walk in prepared instead of just reacting. later i learned why that mattered so much: anchoring. the first number put on the table in a negotiation drags everything after it toward itself, even when it&apos;s arbitrary. walking in with her own numbers meant his wasn&apos;t the only anchor in the room. we ended up talking it down.</p>
+                        <p>then i showed her the booking system, fully expecting applause. instead she squinted at the screen and asked how her clients, half of whom barely typed in english, were supposed to use it. i had built the entire thing assuming everyone books the way i do. psychologists call that the false consensus effect, the habit of assuming other people think and act like you. i just called it a very humbling afternoon.</p>
+                        <p>so i ripped out the forms and rebuilt them bilingual, and did the same with the inventory tracker once i realized she needed to log products by the names she actually used, not some generic english label i&apos;d decided made sense.</p>
+                        <p>watching her first online appointment come through, no phone call, no confusion, just a name appearing on the screen, felt disproportionately exciting for something so small. but the inventory tracker and the rent negotiation taught me just as much. building something isn&apos;t only writing code. sometimes it&apos;s sitting with someone&apos;s real numbers long enough to help them see what they&apos;re already dealing with.</p>
                       </div>
                     </div>
                   )}
@@ -1885,13 +1958,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'figure-drawing' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the figure drawing workshop that taught me more than any cs class</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 18, 2025 • 4 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 18, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>went to an art studio i&apos;d been attending for five years, but this particular workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.</p>
-                        <p>the instructor, an artist named mog, came around giving feedback. when he got to me, i&apos;d barely started, hesitant lines, unsure of myself. he studied it for a minute and said &quot;you have the foundation, but there&apos;s hesitancy in your strokes. art is about boldness, trusting your instincts.&quot; i felt even more insecure hearing that.</p>
-                        <p>he must&apos;ve seen it on my face because he told me about his own struggles, feeling unsure surrounded by talented artists early on. &quot;there&apos;s only one you,&quot; he said. that stuck with me more than any technical advice could have.</p>
-                        <p>i spent the rest of the workshop talking to other artists, asking how they got into it, experimenting with techniques i&apos;d never tried, pushing past feeling like i needed to draw like everyone else in the room. by the end i&apos;d captured the human form with actual confidence instead of copying someone else&apos;s style.</p>
-                        <p>what i took from that day wasn&apos;t really about art. it was about asking for help instead of quietly struggling, and understanding that the goal was never to be as good as the person next to me, it was to get better at being specifically myself. i think about that constantly now, especially in engineering, where it&apos;s so easy to compare your messy in-progress work to someone else&apos;s polished final product.</p>
+                        <p>i&apos;d been going to the same art studio for five years, but this workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.</p>
+                        <p>the instructor, an artist named mog, came around giving feedback. when he got to me, i&apos;d barely started, a page of hesitant, unsure lines. he studied it for a minute and said &quot;you have the foundation, but there&apos;s hesitancy in your strokes. art is about boldness, trusting your instincts.&quot; i felt even more insecure hearing that.</p>
+                        <p>years later i found out there&apos;s real science behind what he saw. the psychologist sian beilock studies choking under pressure, and one of her findings is that experienced people often do worse when they focus too hard on the mechanics of a skill they already have. skilled golfers told to pay attention to every part of their swing putt worse than when they&apos;re distracted. my hand knew how to draw. i was just supervising it so closely that it couldn&apos;t.</p>
+                        <p>he must&apos;ve seen it on my face, because he told me about his own early days, feeling unsure surrounded by talented artists. &quot;there&apos;s only one you,&quot; he said. that stuck with me more than any technical advice could have.</p>
+                        <p>i spent the rest of the workshop talking to the other artists, asking how they got into it, trying techniques i&apos;d never touched, and slowly letting go of the idea that i needed to draw like everyone else in the room. by the end i&apos;d drawn the figure with actual confidence instead of borrowing someone else&apos;s style.</p>
+                        <p>what i took from that day wasn&apos;t really about art. it was about asking for help instead of quietly struggling, and realizing the goal was never to be as good as the person next to me. it was to get better at being specifically myself. there&apos;s a name for the trap i was in, too: social comparison, the instinct to figure out how we&apos;re doing by measuring ourselves against whoever&apos;s nearby. it&apos;s useful sometimes. it&apos;s brutal when you&apos;re comparing your messy first draft to someone else&apos;s finished piece, which is exactly what i catch myself doing in engineering all the time.</p>
                       </div>
                     </div>
                   )}
@@ -1899,12 +1973,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'head-vs-feet' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the four hour debate about whether our head grows faster than our feet</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 5, 2025 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 5, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>my brother and i have this ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.</p>
-                        <p>i took the biology angle, citing how bone and muscle development rates change throughout childhood. my brother went full physics, something about center of gravity and relativity that honestly still doesn&apos;t fully make sense to me. we pulled up actual studies. we brought our parents in as judges. nobody won, technically, but we both walked away slightly more informed and significantly more stubborn.</p>
-                        <p>this happens constantly in my house. we&apos;ve debated whether cereal is a soup, whether a hot dog is a sandwich, whether time moves differently when you&apos;re bored versus having fun. every single one starts as a joke and somehow turns into an actual research session.</p>
-                        <p>i think what i love about it isn&apos;t winning, it&apos;s watching two completely different approaches to the same problem collide. i default to data and studies. my brother defaults to first principles and theory. neither of us is more right, we&apos;re just built to solve problems differently, and honestly some of my favorite ideas have come from these ridiculous late night arguments about nothing that matters at all.</p>
+                        <p>my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.</p>
+                        <p>i took the biology angle, citing how bone and muscle development change through childhood. my brother went full physics, something about center of gravity and relativity that honestly still doesn&apos;t make sense to me. we pulled up actual studies. we brought in our parents as judges. nobody technically won, but we both walked away slightly more informed and significantly more stubborn.</p>
+                        <p>for the record, there is an answer, and it&apos;s kind of beautiful. babies grow head first. at birth your head is about a quarter of your whole body length, and by adulthood it&apos;s closer to an eighth, because everything below it spends years catching up. feet, on the other hand, sprint ahead and hit close to adult size early, which is why kids look like they&apos;re wearing clown shoes for a while. so after birth, feet win. i&apos;m choosing to count that as a victory.</p>
+                        <p>this happens constantly in my house. we&apos;ve debated whether cereal is a soup, whether a hot dog is a sandwich, and whether time moves differently when you&apos;re bored versus having fun. that last one turns out to be a real research area. time drags while you&apos;re bored but flies when you&apos;re having fun, and then it flips in memory: a packed, fun week feels long when you look back on it, and a boring one shrinks to almost nothing. one writer calls it the holiday paradox. we argued about it for an hour, which, according to the research, felt like ten minutes.</p>
+                        <p>what i love about it isn&apos;t winning. it&apos;s watching two completely different approaches to the same problem collide. i default to data and studies. my brother defaults to first principles and theory. neither of us is more right, we&apos;re just wired to solve problems differently, and some of my favorite ideas have come out of these ridiculous late night arguments about things that don&apos;t matter at all.</p>
                       </div>
                     </div>
                   )}
@@ -1912,12 +1987,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'bead-collection' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">why i collect beads off the floor at every cultural event</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 22, 2025 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">May 22, 2025 • 1 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>i have this habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for loose beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.</p>
-                        <p>it started when i was five, mesmerized by how they caught the light under the party lighting. i started collecting them, just tiny handfuls at a time, and stashing them in an old phone pouch my mom gave me. i have hundreds now, sorted loosely by color, no real system beyond &quot;this one is pretty.&quot;</p>
-                        <p>i use them for everything. i&apos;ve glued them onto homemade circuit bracelets, added them to a 3d printed coral reef project, scattered them across a mini wind powered car i built for a physics assignment just because plain metal looked boring. every random engineering project i make somehow ends up slightly more sparkly than it needs to be.</p>
-                        <p>my family thinks it&apos;s a little strange that i still do this in college. honestly, i think it&apos;s less about the beads themselves and more about refusing to let any project be purely functional. if i&apos;m going to build something, it might as well also be a little bit beautiful, even if nobody else notices the tiny crystal glued to the corner of a breadboard.</p>
+                        <p>i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.</p>
+                        <p>it started when i was five, mesmerized by how they caught the light under the party lights. i started collecting them, tiny handfuls at a time, and stashing them in an old phone pouch my mom gave me. i have hundreds now, sorted loosely by color, with no real system beyond &quot;this one is pretty.&quot;</p>
+                        <p>i use them for everything. i&apos;ve glued them onto homemade circuit bracelets, added them to a 3d printed coral reef project, and scattered them across a mini wind powered car i built for a physics assignment, purely because plain metal looked boring. every random engineering project i make ends up slightly more sparkly than it needs to be.</p>
+                        <p>it turns out there&apos;s an argument that this isn&apos;t just vanity. designers talk about the aesthetic-usability effect: people consistently rate good looking things as easier to use, even when they work exactly the same. in one early study with atm screens, the layouts people found prettier were also the ones they judged more usable. we trust things more when someone obviously cared about them.</p>
+                        <p>my family thinks it&apos;s a little strange that i still do this in college. i think it&apos;s less about the beads and more about refusing to let any project be purely functional. if i&apos;m going to build something, it might as well also be a little bit beautiful, even if nobody ever notices the tiny crystal glued to the corner of a breadboard.</p>
                       </div>
                     </div>
                   )}
@@ -1925,12 +2001,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'linear-b' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the summer i tried to decode a language nobody speaks anymore</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 9, 2025 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">May 9, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>got weirdly obsessed with linear b for a few weeks last year, which is this ancient script used in bronze age greece that took decades for actual linguists to decipher. i have no formal training in linguistics whatsoever, i just found it fascinating that people used to communicate in symbols we forgot how to read for thousands of years.</p>
-                        <p>spent way too many nights trying to understand the syllabic structure, comparing it to how modern languages encode meaning, basically treating it like a puzzle instead of an academic subject. i wasn&apos;t trying to become an expert, i just liked the process of pattern matching against something genuinely ancient and mysterious.</p>
-                        <p>what got me hooked was realizing decipherment is essentially reverse engineering with zero documentation. no api reference, no comments in the code, just thousands of symbols and the assumption that whoever wrote them was trying to communicate something logical. michael ventris, the guy who actually cracked linear b in the 1950s, wasn&apos;t even a professional linguist, he was an architect who treated it like a hobby.</p>
-                        <p>i never got anywhere close to actually reading it fluently, but the process taught me something i didn&apos;t expect: sometimes the most interesting problems are the ones with absolutely no practical application, and you solve them purely because not knowing bothers you more than anything else could.</p>
+                        <p>i got weirdly obsessed with linear b for a few weeks last year. it&apos;s a script from bronze age greece, and it took decades for the people who study ancient languages to crack it. i have zero formal training in any of that. i just found it fascinating that people used to write in symbols everyone forgot how to read for thousands of years.</p>
+                        <p>i spent way too many nights trying to understand how its syllables worked, comparing it to how modern languages encode meaning, basically treating it like a puzzle instead of a school subject. i wasn&apos;t trying to become an expert. i just liked pattern matching against something genuinely ancient and mysterious.</p>
+                        <p>what hooked me was realizing decipherment is reverse engineering with zero documentation. no api reference, no comments in the code, just thousands of symbols and the assumption that whoever wrote them was trying to say something logical. michael ventris, who finally cracked it in the 1950s, wasn&apos;t even a professional linguist. he was an architect who&apos;d been obsessed with it since he was a teenager. and the twist made everyone&apos;s jaw drop: it was an early form of greek, which is the one thing most experts, including him, had assumed it wasn&apos;t.</p>
+                        <p>he also didn&apos;t do it alone. a classicist named alice kober spent years building the groundwork by hand, tracking how symbols changed at the ends of words on thousands of handmade index cards, some cut from the backs of old greeting cards because paper was scarce after the war. she died in 1950, two years before the breakthrough her work made possible. i think about her a lot more than i think about him.</p>
+                        <p>there&apos;s a psychology theory that explains why i couldn&apos;t put it down. george loewenstein calls it the information gap: curiosity spikes when you know just enough to notice exactly what you don&apos;t know, and that gap starts to feel like an itch. i never got close to reading linear b. but it taught me that some of the best problems have no practical use at all. you solve them because not knowing bothers you more than anything else could.</p>
                       </div>
                     </div>
                   )}
@@ -1945,6 +2022,34 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
 
 
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('rewiring-notes')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">the gap between deciding and doing</h3>
+                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">December 4, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.
+                </p>
+                <div className="card-foot">
+                  <span>3 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('music-hard-drive')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">my brain has a separate hard drive for music</h3>
+                  <span className="text-sm text-slate-400 bg-cyan-900/50 px-3 py-1 rounded-full">November 9, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.
+                </p>
+                <div className="card-foot">
+                  <span>3 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('origami-obsession')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the origami obsession that started with a paper tractor</h3>
@@ -1954,7 +2059,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.
                 </p>
                 <div className="card-foot">
-                  <span>4 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -1965,10 +2070,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">July 8, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  started my first &quot;business&quot; in elementary school selling mini origami school supplies. tiny paper pencil holders, folded boxes, little origami bookmarks shaped like animals, eventually even small folded organizers with compartments for pens. classmates would request custom designs, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends prototyping folds that could actually hold weight without...
+                  my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just...
                 </p>
                 <div className="card-foot">
-                  <span>6 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -1979,10 +2084,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">June 30, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  in middle school i noticed my mom&apos;s salon losing regular customers to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, along with all her inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.
+                  in middle school i noticed my mom&apos;s salon losing regulars to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, with inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.
                 </p>
                 <div className="card-foot">
-                  <span>5 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -1993,10 +2098,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">June 18, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  went to an art studio i&apos;d been attending for five years, but this particular workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.
+                  i&apos;d been going to the same art studio for five years, but this workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.
                 </p>
                 <div className="card-foot">
-                  <span>4 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2007,10 +2112,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">June 5, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  my brother and i have this ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.
+                  my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.
                 </p>
                 <div className="card-foot">
-                  <span>3 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2021,10 +2126,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">May 22, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  i have this habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for loose beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.
+                  i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.
                 </p>
                 <div className="card-foot">
-                  <span>3 min read</span>
+                  <span>1 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2035,10 +2140,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-indigo-900/50 px-3 py-1 rounded-full">May 9, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  got weirdly obsessed with linear b for a few weeks last year, which is this ancient script used in bronze age greece that took decades for actual linguists to decipher. i have no formal training in linguistics whatsoever, i just found it fascinating that people used to communicate in symbols we forgot how to read for thousands of years.
+                  i got weirdly obsessed with linear b for a few weeks last year. it&apos;s a script from bronze age greece, and it took decades for the people who study ancient languages to crack it. i have zero formal training in any of that. i just found it fascinating that people used to write in symbols everyone forgot how to read for thousands of years.
                 </p>
                 <div className="card-foot">
-                  <span>3 min read</span>
+                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2075,15 +2180,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   challenge both logic and creativity. i've designed several escape rooms for friends, and the best part is 
                   watching people's faces when they finally solve a particularly tricky puzzle. it's like watching someone 
                   discover a new superpower.
-                </p>
-              </div>
-
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">what's a useless skill you have that's actually kind of impressive?</h3>
-                <p className="body-text leading-relaxed">
-                  i can remember song lyrics from years ago but forget what i ate for breakfast. it's like my brain has 
-                  a separate hard drive just for music. also, i can spot typos from a mile away and predict what song 
-                  will play next on shuffle with scary accuracy. my brain is just weird about patterns and letters.
                 </p>
               </div>
 
@@ -2357,36 +2453,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedWork === 'infosys' && (
-              <div>
-                <h2 className="section-heading text-3xl mb-1">Infosys</h2>
-                <p className="role-line body-text mb-3">Software Engineering Intern</p>
-                <div className="text-sm text-slate-400 mb-6">Sep 2024 - Dec 2024</div>
-                <div className="body-text leading-relaxed space-y-4">
-                  
-                  <div className="detail-list">
-                    <div className="detail-row detail-orange">
-                      <p>Engineered cloud-based analytics platform with AWS Bedrock and Azure OpenAI</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Improved customer segmentation by 25% and uncovered $5M+ in revenue opportunities</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Expanded IPA solutions across 3 continents, boosting market reach by 40%</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Integrated RPA solutions, boosting client implementation by 30% and retention by 15%</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Evaluated RPA acquisitions projected to generate $20M+ annually</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Scaled Intelligent Process Automation solutions across multiple client portfolios</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
             {selectedWork === 'jane-street' && (
               <div>
                 <h2 className="section-heading text-3xl mb-1">Jane Street Capital</h2>
@@ -2561,11 +2627,101 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               ✕
             </button>
             
+            {selectedProject === 'arraydiff' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">ArrayDiff</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • NumPy • PyTorch • JAX • MLX</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <pre className="project-terminal">{`$ arraydiff --only tan
+[layout-invariance] tan float64: strided disagrees
+  with contiguous on 41/83 elements
+    got:    strided=0.8337300251311491
+    want:   contiguous=0.8337300251311493`}</pre>
+                  <p>
+                    Most numerical test suites compare a library against NumPy with a loose tolerance. ArrayDiff leans on a stronger kind of check that needs no reference at all: if the same operation on the same values gives a different answer depending on how the array is laid out in memory, how long it is, or which device it runs on, the library is disagreeing with itself, and that is a bug no matter what NumPy says.
+                  </p>
+                  <p>
+                    The rest is about not crying wolf. Accuracy budgets scale with how sensitive each function is, errors are measured in the precision actually being used, every special value is tried against every other, and known or deliberately-decided behavior is tracked so it never gets reported twice.
+                  </p>
+                  <p>
+                    It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. CI keeps re-running them, so the day one gets fixed upstream, the build goes red.
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://github.com/krrishapatel/ArrayDiff"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      github.com/krrishapatel/ArrayDiff ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+            {selectedProject === 'blobby' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">Blobby</h2>
+                <div className="text-sm text-slate-400 mb-6">Swift • SwiftUI • macOS • AppleScript</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/blobby.webp" alt="Blobby, a pink jelly blob wearing a flower, asking if a video is for the lab report, above its growth stages from plain to crown, next to its goals panel with a Today checklist" width={1600} height={911} loading="lazy" />
+                  <p>
+                    A macOS menu bar app that keeps you on task, built because a timer alone never stopped me from opening a new tab. You type what you are working on and for how long, and a jelly blob watches the front app and your browser tabs. Anything that mentions your task is allowed. Anything off-task gets a short warning, then the blob walks over and closes the tab or quits the app. Ending a session early means typing “i am choosing to stop.”
+                  </p>
+                  <p>
+                    It also keeps a small bar in the corner with Today, Later and long-term goals, plus a morning check-in and a night one around 9pm. It can pull unsubmitted Canvas assignments in as suggestions, and it can silence your phone while you are locked in.
+                  </p>
+                  <p>
+                    And the blob grows. Time locked in earns it a bow at 3 hours, a flower at 10, a graduation cap at 25 and a crown at 50.
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://github.com/krrishapatel/Blobby"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      github.com/krrishapatel/Blobby ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+            {selectedProject === 'music-finder' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
+                <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/music-finder.webp" alt="Song Stuck in My Head with lyric, description and hum search, and Bollywood results" width={1600} height={1254} loading="lazy" />
+                  <p>
+                    For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
+                  </p>
+                  <p>
+                    The library is 170 songs across pop, rock, Bollywood, K-pop and more, each tagged with its melody type, tempo and vocal style. Hum mode records from your microphone with the Web Audio API, but the match is simulated for now. Real audio fingerprinting is the next step, along with a React rewrite.
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://github.com/krrishapatel/Music-Finder-App"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      github.com/krrishapatel/Music-Finder-App ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {selectedProject === 'pgx-record' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Pharmacogenomic Record</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • SQLite • PharmCAT • 452 tests</div>
+                <div className="text-sm text-slate-400 mb-6">Python • SQLite • PharmCAT • 455 tests</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/pgx-record.webp" alt="Terminal where a clopidogrel query answers CANNOT ASSESS because no CYP2C19 record is stored, and exits with code 2" width={1480} height={640} loading="lazy" />
                   <p>
                     Your genes change how you metabolize certain drugs. CPIC publishes clinical guidelines for specific
                     drug-gene pairs, and consumer DNA kits technically contain some of the relevant markers. This tool
@@ -2612,6 +2768,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Exchange Simulator</h2>
                 <div className="text-sm text-slate-400 mb-6">C++ • pybind11 • Gymnasium • React</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/exchange-simulator.webp" alt="Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1600} height={1352} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
                     matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
@@ -2648,6 +2805,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Excel Workbook Diff</h2>
                 <div className="text-sm text-slate-400 mb-6">React • TypeScript • SpreadJS ExcelIO</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/excel-diff.webp" alt="Two workbooks side by side with changed cells highlighted, and a table of each change with its percent change" width={1600} height={979} loading="lazy" />
                   <p>
                     Two of the most tedious tasks in tax preparation are comparing this year&apos;s workpapers against last
                     year&apos;s, and verifying that the numbers on the filed return actually match the workbook that
@@ -2684,6 +2842,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Doc To Api</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • FastAPI • LLMs</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/doc-to-api.webp" alt="An uploaded invoice PDF turned into an inferred nine field schema and the extracted JSON, from a real call to the infer endpoint" width={1600} height={740} loading="lazy" />
                   <p>
                     Upload a document, get a typed REST API over the data inside it. The alternatives are all worse in a
                     specific way: manual entry is slow and error-prone, enterprise document AI is heavy to set up, and
@@ -2712,8 +2871,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             {selectedProject === 'open-source' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Open Source Contributions</h2>
-                <div className="text-sm text-slate-400 mb-6">Pull requests currently under review</div>
+                <div className="text-sm text-slate-400 mb-6">Merged and open pull requests</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/open-source-diff.webp" alt="Diff of the Starlette fix: the host header is split on a closing bracket for IPv6 addresses instead of on the first colon" width={1606} height={674} loading="lazy" />
                   <p>
                     Fixing narrow bugs in large codebases I didn&apos;t write. The work is mostly reading: finding
                     where a project&apos;s own conventions say the fix belongs, then making the smallest change that closes
@@ -2724,10 +2884,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p><strong>Starlette</strong>: TrustedHostMiddleware mis-parsed IPv6 host headers, since splitting on &ldquo;:&rdquo; to strip a port also splits an IPv6 address.</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>Supervisor</strong>: a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table.</p>
+                      <p><strong>Supervisor</strong> (under review): a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table.</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>OpenTelemetry Python</strong>: documentation named an environment variable that didn&apos;t match the one the code actually reads.</p>
+                      <p><strong>OpenTelemetry Python</strong> (merged): documentation named an environment variable that didn&apos;t match the one the code actually reads.</p>
                     </div>
                   </div>
                   <div className="mt-6 pt-4 border-t border-slate-700">
@@ -2747,17 +2907,15 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {selectedProject === 'medical-llm' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Distributed Inference Pipeline for Medical LLMs</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • FastAPI • AWS Lambda • MongoDB</div>
+                <h2 className="section-heading text-3xl mb-4">Ragchat</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • FastAPI • ChromaDB • Ollama</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/ragchat.webp" alt="Ragchat answering a question about an ingested PDF with an inline page citation and the three retrieved source passages" width={1600} height={660} loading="lazy" />
                   <p>
-                    Medical report interpretation is bursty. Nothing happens for hours, then a batch arrives and every request is urgent. Provisioning for the peak wastes money and provisioning for the average means the peak times out.
+                    Upload a PDF, ask it a question, and get an answer that cites the passages it came from. Each document is split into chunks, embedded and stored in ChromaDB. A question is embedded the same way, matched against the closest chunks, and handed to a local LLM to write a cited answer.
                   </p>
                   <p>
-                    Serverless fits that shape, so the pipeline runs async inference on AWS Lambda, with a caching layer for repeated queries and explicit cold-start mitigation, because the first request after a quiet period is exactly the one a clinician is waiting on. Streaming responses and a rate-limiting layer brought response time down 30%.
-                  </p>
-                  <p>
-                    It reached 98.4% interpretation accuracy on the report set, integrates with hospital EMR systems so data does not have to be moved by hand, and ships with monitoring, alerting, and a test pipeline at 95% coverage. In this domain the tests are not about code quality, they are about being able to prove what the system did.
+                    Everything runs locally through Ollama, with llama3.2 writing the answers and nomic-embed-text doing the embeddings, and nothing quietly falls back to a hosted model. There is a FastAPI server, a CLI for ingesting, querying and forgetting documents, and a Docker setup that runs Ollama alongside the API.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2775,17 +2933,18 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'equity-forecaster' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Equity Price Forecaster</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • SQL • Tableau • Scikit-learn</div>
+                <h2 className="section-heading text-3xl mb-4">Order Book Market Impact</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • pandas • SciPy • Matplotlib</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/blockhouse-impact.webp" alt="Slippage against order size for CRWV, with linear, power law and square root fits" width={1400} height={1109} loading="lazy" />
                   <p>
-                    Most equity models pick a lane: either macro indicators or company fundamentals. Using both is harder because the data arrives on completely different schedules, monthly releases against quarterly filings against daily prices.
+                    Built for the Blockhouse work trial. The question: if you send a market order of a given size, how much worse is your average fill than the best price? I simulated orders of 100 to 5,000 shares against 5,000 order book snapshots per ticker, walking the book level by level to measure the slippage.
                   </p>
                   <p>
-                    The model combines macro and firm-level features to forecast S&P 500 movement over 30-day windows, reaching roughly 92% directional accuracy in testing. Snowflake and Airflow handle the daily ETL, and an automated retraining pipeline keeps the model from slowly decaying as market conditions drift away from whatever it was fit on.
+                    Then I fit linear and power law models to slippage against order size. The power law won clearly for CRWV and FROG, which means impact grows sub-linearly: doubling the order less than doubles the slippage. SOUN came out close to linear.
                   </p>
                   <p>
-                    Every forecast carries a confidence score, which is the part I care about most. A prediction with no stated uncertainty invites people to act on the ones the model was least sure about. Output goes to Tableau so the result is something a person can read and decide from, rather than a number in a log file.
+                    The second half sets up the execution problem: split a large order across a trading day to minimize total impact. Linear impact has a closed form through Lagrange multipliers, power law impact needs numerical optimization, and impact that changes through the day calls for dynamic programming.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2803,17 +2962,15 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'trading-bot' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Algorithmic Trading Bot</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • TensorFlow • APIs • Scikit-learn</div>
+                <h2 className="section-heading text-3xl mb-4">IMC Prosperity 2026</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • pytest • Backtesting</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/imc-prosperity.webp" alt="Round 1 backtest over three days: pepper root price climbing from 10,000 to 13,000 and profit reaching about 236 thousand, with osmium slightly negative" width={1600} height={1027} loading="lazy" />
                   <p>
-                    This started as a question about whether short-horizon market movement has any learnable structure at all, and turned into a bot that trades on the answer.
+                    My work for IMC Prosperity 2026, a trading competition where each round adds new products and you upload a Python trader that runs against the exchange. The repo holds my trader versions, data and research scripts for rounds one and two.
                   </p>
                   <p>
-                    The predictive models hit 95% accuracy on the forecasting task and projected around $150 PnL per minute in testing. Real-time data pipelines feed market data in, and a small API layer sits between the models and execution so a strategy can be swapped without touching the plumbing. It connects to multiple exchanges, partly for diversification and partly because pricing disagreements between venues are their own opportunity.
-                  </p>
-                  <p>
-                    The backtesting framework and the position sizing rules are the parts that keep it honest. Accuracy on direction says nothing about whether you survive the trades you get wrong, so risk management and sizing came before any attempt to make the returns bigger.
+                    The upload only checks that a Trader class with a run method exists, so a file with a syntax error looked exactly like a working one until submission. Every trader in every round is now imported and checked in CI first. Backtests run on an open-source backtester, credited in the repo.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2831,17 +2988,18 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'healthcare-analytics' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Healthcare Analytics Platform</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • React • PostgreSQL • D3.js</div>
+                <h2 className="section-heading text-3xl mb-4">Heart Disease AI Platform</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • scikit-learn • SHAP • LIME</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/heart-disease.webp" alt="ROC curve on 180 held-out patients with AUC 0.872 and accuracy 0.817, beside the top eight SHAP feature importances led by chest pain type" width={1600} height={1000} loading="lazy" />
                   <p>
-                    Patient data is scattered across EMR systems, lab results, and now wearables, each with its own format and update cadence. The signal that would flag a problem early is usually present, just split across three places nobody looks at together.
+                    Predicts a patient&apos;s cardiac risk on a 0 to 1 scale and explains it. Every prediction comes with SHAP and LIME breakdowns of which features pushed the score up or down, and lands in one of five risk bands from Very Low to Critical.
                   </p>
                   <p>
-                    The platform consolidates those sources and puts real-time dashboards on top, with machine learning models for patient outcome prediction and early disease detection. Visualization is built with D3 rather than a chart library because clinical data needs views that off-the-shelf charts do not have.
+                    It trains five scikit-learn models (random forest, gradient boosting, a neural network, SVM and logistic regression), plus XGBoost when it is installed, and combines them into a soft-voting ensemble. On a held-out 20% split the ensemble reached 81.7% accuracy and 0.87 AUC, against a 55% baseline.
                   </p>
                   <p>
-                    Automated reporting closes the loop for providers who are not going to log into a dashboard between appointments. The whole design assumption is that an insight nobody sees is not an insight, so getting the result in front of the right person on time mattered more than adding another model.
+                    The data is the raw UCI heart disease files from four centers, 899 patients. They are not one row per patient: each patient is 76 fields wrapped over about ten lines, and one file carries corrupted bytes. Parsing them directly, instead of using the cleaned single-hospital version, is how it gets all four hospitals.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2859,17 +3017,18 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'llm-optimizer' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">LLM-Aware Runtime Optimizer</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • CUDA • MLIR • TensorRT</div>
+                <h2 className="section-heading text-3xl mb-4">LLM Runtime Optimizer</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • PyTorch • ONNX • SageMaker</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/llm-optimizer.webp" alt="DistilBERT shrinking 48 percent from 253 MB to 132 MB with dynamic int8, while median CPU latency doubles at 32 tokens and nearly triples at 128 tokens" width={1600} height={1000} loading="lazy" />
                   <p>
-                    Transformer models are trained in the cloud and then asked to run somewhere much smaller. The gap between those two environments is where most of the latency lives, and generic compiler passes do not know enough about attention to close it.
+                    Quantization is easy to apply and easy to report as a win, because the size drop is real and immediate. Whether latency improved is a separate question, and on a lot of hardware the answer is no. This tool prints both numbers and flags when a latency difference is inside the run-to-run noise.
                   </p>
                   <p>
-                    So the optimizer works at the MLIR level with custom passes written specifically for transformer structure, paired with a quantization-aware training pipeline that cuts model size by 75% without pushing the accuracy loss into the range where it matters. An ONNX rewriting engine reshapes the graph into something TensorRT will actually accept, which turned out to be most of the real work.
+                    It counts how much of a model is quantizable, applies dynamic int8, static int8 or fp16, measures size from the serialized weights rather than the parameter count, and times both models with warmup and device sync. It also exports to ONNX, reports what onnxruntime&apos;s graph optimizer changed, and writes a SageMaker deployment package.
                   </p>
                   <p>
-                    Net effect was 48% lower latency on NVIDIA GPUs. It deploys through SageMaker endpoints with auto-scaling and reads standard HuggingFace checkpoints, so a model does not need to be special to go through it. The benchmarking suite exists because a 48% claim is worthless if you cannot reproduce it on demand.
+                    On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. It also ran slower: about 2x slower at 32 tokens, and nearly 3x slower at 128 tokens (26 ms to 76 ms), flagged as a real difference in all five runs. That result is the point: smaller is not the same as faster.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2887,17 +3046,18 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'trading-simulator' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Real-Time AI Trading Simulator</h2>
-                <div className="text-sm text-slate-400 mb-6">Python • WebSockets • SQL • Multithreading</div>
+                <h2 className="section-heading text-3xl mb-4">Algorithmic Trading Simulator</h2>
+                <div className="text-sm text-slate-400 mb-6">Python • Chart.js • Multithreading</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <img className="project-shot" src="/projects/trading-dashboard.webp" alt="Trading simulator dashboard with portfolio value, performance metrics, asset prices and recent trades" width={1600} height={1000} loading="lazy" />
                   <p>
-                    Backtesting on daily bars tells you almost nothing about whether a strategy survives contact with a live market. The interesting failures happen at the resolution of individual ticks, in the gap between deciding to trade and the order actually resting.
+                    A trading simulator built entirely on the Python standard library, so there is nothing to install. Prices are simulated as random walks whose volatility depends on the asset type and on a market sentiment that shifts over time, with simulated news events feeding into it.
                   </p>
                   <p>
-                    This is a multithreaded engine that handles 1,000+ datapoints per second off live WebSocket feeds, with an event-driven core so the strategy logic reacts to market events rather than polling on a timer. It supports VWAP execution and limit orders, which is the minimum needed before any result is believable.
+                    Ten assets across stocks, crypto, forex, a commodity and an ETF trade against three strategies: VWAP plus momentum, mean reversion on Bollinger Bands and RSI, and a combined signal that also sets position size. Risk limits cap any one position at 15% of the portfolio and stop trading for the day after a 3% loss.
                   </p>
                   <p>
-                    Every run is benchmarked against the S&P and the relevant sector index, because a strategy that made money in a month when everything made money has not proven anything. The backtesting framework runs the same code path as live trading, so there is no separate simulation logic to quietly disagree with reality.
+                    The dashboard tracks portfolio value, daily and total P&L, Sharpe ratio, max drawdown and win rate, with the simulation running on a background thread so the page can poll for updates.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2927,7 +3087,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <a href="https://github.com/krrishapatel" target="_blank" rel="noopener noreferrer" className="nav-link hover:text-blue-400 transition-colors inline-block py-2 md:py-0">github</a>
             </div>
             <div className="body-text text-xs text-slate-500">
-              thanks for stopping by! last updated: august 2026
+              thanks for stopping by! last updated: december 2026
             </div>
           </div>
         </div>

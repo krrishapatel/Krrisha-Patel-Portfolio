@@ -11,10 +11,11 @@ export type RGB = [number, number, number];
 export type Face = { v: [Vec, Vec, Vec]; rgb: RGB };
 
 // The site palette, as numbers — shading has to multiply these per face.
-export const PURPLE: RGB = [167, 139, 250];
-export const BLUE: RGB = [96, 165, 250];
-export const PINK: RGB = [244, 114, 182];
-export const VIOLET: RGB = [141, 124, 233];
+// Studio palette: leaf, ochre, terracotta and a muted olive, from the paintings.
+export const PURPLE: RGB = [127, 174, 156];
+export const BLUE: RGB = [212, 162, 90];
+export const PINK: RGB = [201, 138, 122];
+export const VIOLET: RGB = [168, 150, 112];
 
 export const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];

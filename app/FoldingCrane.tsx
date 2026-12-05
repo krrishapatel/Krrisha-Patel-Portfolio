@@ -21,9 +21,9 @@ const NECK_TIP: Vec = [-A, 0, 0];
 const TAIL_TIP: Vec = [A, 0, 0];
 
 const FRONT: RGB = PURPLE;
-const BACK: RGB = [228, 222, 252];
-const WING_UP: RGB = [129, 155, 250];
-const WING_DOWN: RGB = [206, 205, 245];
+const BACK: RGB = [239, 230, 214];
+const WING_UP: RGB = [212, 162, 90];
+const WING_DOWN: RGB = [226, 212, 186];
 
 const KEEL = 52;
 const WING = 82;

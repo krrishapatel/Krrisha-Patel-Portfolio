@@ -607,7 +607,7 @@ function knownWord(word: string): boolean {
 // "discord" was measured and left out. At seven letters it swallowed "discard"
 // and "distort", and nobody misspells it while asking about her.
 const SPELL_NAMES = [
-  'metahealth', 'prosthetix', 'prosthetics', 'wharton', 'upenn', 'infosys',
+  'metahealth', 'prosthetix', 'prosthetics', 'wharton', 'upenn',
   'arduino', 'goahead', 'pharmacogenomic', 'pharmacogenomics', 'telemedicine',
   'linkedin', 'netflix', 'youtube', 'richmond',
 ];

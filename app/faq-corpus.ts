@@ -478,7 +478,7 @@ export const CORPUS: Entry[] = [
       'work history', 'what companies', 'summarize your experience',
       'overview of your work',
     ],
-    a: 'aws (sde intern, 2026), very good ventures (swe intern, 2025), richmond quantitative advisors (ml intern), infosys (swe intern, 2024), advanced health academy (swe intern, 2024), ipmd (ai/ml dev intern, 2021–2024), jane street (academy of math and programming, 2024), prosthetix (lead researcher, 2023–2024). finance side: goahead ventures (vc analyst, 2024), phelps forward (scholar, 2025–present).',
+    a: 'aws (sde intern, 2026), very good ventures (swe intern, 2025), richmond quantitative advisors (ml intern), advanced health academy (swe intern, 2024), ipmd (ai/ml dev intern, 2021–2024), jane street (academy of math and programming, 2024), prosthetix (lead researcher, 2023–2024). finance side: goahead ventures (vc analyst, 2024), phelps forward (scholar, 2025–present).',
   },
   {
     // "wat else do i needa know abt u besides stuff on resume" had no entry, so it
@@ -631,13 +631,6 @@ export const CORPUS: Entry[] = [
       'aha', 'blood report', 'lab report llm', 'advanced health academy',
     ],
     a: 'an llm that reads a blood report and explains what it means, at 98.4% accuracy. the node.js and lambda api behind it takes 40% more load than what it replaced.',
-  },
-  {
-    id: 'infosys',
-    category: 'work',
-    q: 'tell me about infosys',
-    alt: ['infosys', 'customer analytics', 'bedrock project'],
-    a: "a customer analytics platform on aws bedrock and azure openai. sharper segmentation, up 25%, surfaced $5M+ in revenue the client wasn't targeting, and the rpa work sped their rollout up by 30%.",
   },
   {
     id: 'vc',
@@ -848,27 +841,48 @@ export const CORPUS: Entry[] = [
       'pgx', 'drug gene', 'pharmacogenomics', 'cpic',
       'pharmacogenomic', 'drug interaction checker',
     ],
-    a: 'a drug-gene interaction checker built on cpic guidelines that refuses to guess. core rule: never let "no known interaction" and "cannot assess this gene" collapse into the same answer, because absence of data is not absence of risk. 452 tests.',
+    a: 'a drug-gene interaction checker built on cpic guidelines that refuses to guess. core rule: never let "no known interaction" and "cannot assess this gene" collapse into the same answer, because absence of data is not absence of risk. 455 tests.',
   },
   {
     id: 'runtime-optimizer',
     category: 'projects',
     q: 'what is the llm-aware runtime optimizer?',
     alt: [
-      'runtime optimizer', 'cuda project', 'tensorrt', 'kernel optimization',
-      'inference optimization', 'gpu work', 'cuda',
+      'runtime optimizer', 'quantization', 'quantize', 'llm optimizer',
+      'inference optimization', 'model compression',
     ],
-    a: 'cuda and tensorrt work to make llm inference faster at the kernel level instead of touching the model. 48% off latency, sub-100ms on edge hardware.',
+    a: 'it quantizes a pytorch transformer and then checks whether it actually got faster. on distilbert, int8 made the model 48% smaller, but at 128 tokens it ran slower, and the tool says so instead of hiding it.',
   },
   {
-    id: 'forecaster',
+    id: 'arraydiff',
     category: 'projects',
-    q: 'what is the equity price forecaster?',
+    q: 'what is arraydiff?',
+    alt: ['arraydiff', 'array diff', 'fuzzer', 'bugs in pytorch', 'pytorch bugs', 'numerical testing'],
+    a: 'a fuzzer for array libraries that catches them disagreeing with themselves, like the same values giving a different answer just because the array is laid out differently in memory. it led to 7 bug reports filed against pytorch, mlx and jax.',
+  },
+  {
+    id: 'blobby',
+    category: 'projects',
+    q: 'what is blobby?',
+    alt: ['blobby', 'jelly blob', 'focus app', 'mac app', 'productivity app', 'lock in app'],
+    a: 'a jelly blob that lives in the corner of my mac and keeps me locked in. you tell it what you are working on, and if you wander off it warns you, then walks over and closes the tab. it earns a bow, a flower, a grad cap and a crown the more hours you lock in.',
+  },
+  {
+    id: 'music-finder',
+    category: 'projects',
+    q: 'what is song stuck in my head?',
+    alt: ['song stuck in my head', 'music finder', 'find a song', 'song finder', 'hum a song'],
+    a: 'a little site for finding a song you cant name. you search by a line of lyrics or just describe it, across 170 songs including bollywood. hum mode records you, but the matching is simulated for now, real audio matching is next.',
+  },
+  {
+    id: 'market-impact',
+    category: 'projects',
+    q: 'what is the order book market impact project?',
     alt: [
-      'equity forecaster', 'stock prediction', 'price forecaster',
-      'stock forecasting project', 'equity price',
+      'market impact', 'order book', 'blockhouse', 'slippage',
+      'optimal execution', 'order book analysis',
     ],
-    a: 'predicts direction on 30-day windows, around 92% directional accuracy.',
+    a: 'my blockhouse work trial. i modeled how much a market order moves the price using real order book snapshots for three stocks. a power law fit two of them way better than a straight line, then i set up the math for splitting a big order across a trading day.',
   },
   {
     id: 'projects',
@@ -881,7 +895,7 @@ export const CORPUS: Entry[] = [
     // The list, then the page, at her instruction: "shuold also say for more info
     // check out the projects page". Ten names is a lot to read and none of them say
     // what the thing does, so the pointer is doing the real work here.
-    a: 'pharmacogenomic record, exchange simulator, excel workbook diff, doc-to-api, llm-aware runtime optimizer, real-time ai trading simulator, distributed inference pipeline for medical llms, equity price forecaster, algorithmic trading bot, healthcare analytics platform. check out the projects page for more info!',
+    a: 'pharmacogenomic record, exchange simulator, excel workbook diff, doc-to-api, llm runtime optimizer, algorithmic trading simulator, ragchat, order book market impact, imc prosperity 2026, heart disease ai platform, arraydiff, blobby, song stuck in my head. check out the projects page for more info!',
   },
   {
     // Split off `this-site`, which is the stack and owned every phrasing with
@@ -1162,7 +1176,7 @@ export const CORPUS: Entry[] = [
       'pytorch', 'tensorflow', 'pytorch experience', 'scikit learn',
       'hugging face', 'langchain',
     ],
-    a: 'pytorch, tensorflow, scikit-learn, hugging face, langchain. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports at 98.4% accuracy), and vgv (llm race strategy). also the distributed inference pipeline for medical llms.',
+    a: 'pytorch, tensorflow, scikit-learn, hugging face, langchain. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports at 98.4% accuracy), and vgv (llm race strategy). also projects like ragchat and the heart disease ai platform.',
   },
   {
     id: 'learning-now',
@@ -1267,7 +1281,7 @@ export const CORPUS: Entry[] = [
     // technology, the answer has to be one technology.
     //
     // Pharmacogenomics because it is the one she has actually built on: pgx above
-    // is a drug-gene interaction checker on cpic guidelines with 452 tests.
+    // is a drug-gene interaction checker on cpic guidelines with 455 tests.
     id: 'fav-technology',
     category: 'personal',
     q: 'what technology are you most interested in?',
@@ -1350,15 +1364,6 @@ export const CORPUS: Entry[] = [
       'weird thing you do', 'beads', 'crystals',
     ],
     a: 'i collect beads and crystals off the floor at cultural events, the ones that fall off outfits while people are dancing. glue them onto whatever i build after, circuit bracelets, 3d printed stuff.',
-  },
-  {
-    id: 'useless-skill',
-    category: 'personal',
-    q: 'what useless skill do you have?',
-    alt: [
-      'weird talent', 'useless talent', 'party trick', 'hidden talent',
-    ],
-    a: 'i can remember song lyrics from years ago but forget what i ate for breakfast. also spot typos from a mile away.',
   },
   {
     id: 'healthcare-hard',
