@@ -7,7 +7,7 @@ export const GALLERY = [
   { id: "chicago-river", city: "chicago", date: "2026-09", place: "chicago river", alt: "The Chicago River curving between towers", w: 540, h: 720 },
   { id: "chicago-park", city: "chicago", date: "2026-09", place: "grant park", alt: "The skyline over a green park with the sun overhead", w: 540, h: 720 },
   { id: "pier-water", city: "chicago", date: "2026-09", place: "navy pier", alt: "Open blue water with Navy Pier and its wheel in the distance", w: 540, h: 720 },
-  { id: "golden-gate-coast", city: "sf", date: "2026-07", place: "golden gate coast", alt: "The San Francisco coastline seen from above the Golden Gate", w: 540, h: 720 },
+  { id: "golden-gate-coast-b", city: "sf", date: "2026-07", place: "golden gate coast", alt: "The San Francisco coastline seen from above the Golden Gate", w: 540, h: 720 },
   { id: "pike-place", city: "seattle", date: "2026-07", place: "pike place", alt: "The Public Market Center sign lit red at night", w: 540, h: 720 },
   { id: "balloons", city: "seattle", date: "2026-06", place: "hot air balloon night", alt: "Hot air balloons glowing at dusk over a crowd", w: 540, h: 720 },
   { id: "waterfront-dusk", city: "seattle", date: "2026-07", place: "seattle waterfront", alt: "The waterfront and the Great Wheel at dusk", w: 540, h: 720 },
@@ -27,7 +27,7 @@ export const GALLERY = [
   { id: "rittenhouse-b", city: "philly", date: "2025-05", place: "rittenhouse square", alt: "The Duck Girl statue in the reflecting pool at Rittenhouse Square under green trees", w: 540, h: 720 },
   { id: "spring-bloom-b", city: "philly", date: "2025-05", place: "spring bloom", alt: "Bright pink and orange flowers spilling down a building", w: 540, h: 720 },
   { id: "yarn-heart", city: "philly", date: "2025-04", place: "yarn heart", alt: "A heart of red, pink and purple yarn tied onto a chain-link fence", w: 540, h: 720 },
-  { id: "schuylkill-gold", city: "philly", date: "2025-04", place: "schuylkill river", alt: "The river and skyline from the grass at golden hour", w: 540, h: 720 },
+  { id: "schuylkill-gold-b", city: "philly", date: "2025-04", place: "schuylkill river", alt: "The river and skyline from the grass at golden hour", w: 540, h: 720 },
   { id: "tall-ship", city: "philly", date: "2025-04", place: "penn's landing", alt: "A tall ship lit up at night along the waterfront", w: 540, h: 720 },
   { id: "pink-hour-b", city: "philly", date: "2025-03", place: "pink hour", alt: "Bare trees against a pink and lavender sunset", w: 540, h: 720 },
   { id: "golden-street-b", city: "philly", date: "2025-03", place: "golden hour street", alt: "A long city street at golden hour from up high", w: 540, h: 720 },
@@ -37,7 +37,7 @@ export const GALLERY = [
   { id: "nyc-sunset", city: "nyc", date: "2024-07", place: "the edge", alt: "Sunset over the Hudson from a skyscraper observation deck", w: 720, h: 540 },
   { id: "queensboro", city: "nyc", date: "2024-07", place: "queensboro bridge", alt: "The underside of the Queensboro Bridge framing the lit skyline at dusk", w: 720, h: 540 },
   { id: "harbor-sunset", city: "nyc", date: "2024-07", place: "hudson harbor", alt: "Boat masts and the skyline at sunset", w: 720, h: 540 },
-  { id: "winter-garden", city: "nyc", date: "2024-07", place: "winter garden", alt: "Palm trees inside a glass atrium at sunset", w: 540, h: 720 },
+  { id: "winter-garden-b", city: "nyc", date: "2024-07", place: "winter garden", alt: "Palm trees inside a glass atrium at sunset", w: 540, h: 720 },
   { id: "rainbow-bagels", city: "nyc", date: "2024-07", place: "rainbow bagels", alt: "Rows of rainbow bagels lining a wall under Wall Street bagel shop signs", w: 540, h: 720 },
   { id: "midtown", city: "nyc", date: "2024-07", place: "midtown at blue hour", alt: "Midtown and the Empire State Building at blue hour from above", w: 720, h: 540 },
   { id: "tennis-sunset-v2", city: "jersey", date: "2022-10", place: "after winning counties", alt: "A pink sunset over the tennis courts", w: 720, h: 540 },
@@ -51,12 +51,12 @@ export const GALLERY = [
 export const LAYOUTS: Record<string, string[][]> = {
   // Rows line up: tall daytime views, then wide sunsets into night.
   // The yc sign sits above the robot barista.
-  sf: [['golden-gate-coast'], ['sf-bay-light'], ['golden-gate'], ['yc-sign-real', 'robot-barista-v2']],
+  sf: [['golden-gate-coast-b'], ['sf-bay-light'], ['golden-gate'], ['yc-sign-real', 'robot-barista-v2']],
   nyc: [
     ['edge-downtown', 'nyc-sunset'],
     ['washington-square', 'harbor-sunset'],
     ['rainbow-bagels', 'queensboro'],
-    ['winter-garden', 'midtown'],
+    ['winter-garden-b', 'midtown'],
   ],
 };
 
