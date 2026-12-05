@@ -33,11 +33,20 @@ function emailFor(post: (typeof BLOG_POSTS)[number]) {
 }
 
 export async function GET(req: Request) {
+  try {
+    return await run(req);
+  } catch (err) {
+    return Response.json({ error: String(err) }, { status: 500 });
+  }
+}
+
+async function run(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
     return Response.json({ error: 'unauthorized' }, { status: 401 });
   }
-  const key = process.env.BUTTONDOWN_API_KEY;
+  // Pasted keys can carry a stray space, newline or "Token " prefix.
+  const key = process.env.BUTTONDOWN_API_KEY?.trim().replace(/^Token\s+/i, '');
   if (!key) return Response.json({ error: 'BUTTONDOWN_API_KEY is not set' }, { status: 500 });
   const params = new URL(req.url).searchParams;
   const dry = params.has('dry');
