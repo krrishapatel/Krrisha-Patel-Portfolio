@@ -281,13 +281,29 @@ const sectionFromPath = (path: string): string => {
 // The back of each print: what it is and what it was for. Short on purpose.
 const ARTWORKS = [
   { id: 'drawing1', file: 'drawing1', title: "after michelangelo's pietà", medium: 'drawing on toned paper', note: 'a study in making marble look soft: folds of stone that read as fabric.' },
-  { id: 'drawing2', file: 'drawing2', title: 'portrait study', medium: 'graphite', note: 'all about values. get the darks right and the face shows up on its own.' },
+  { id: 'drawing2', file: 'drawing2', title: 'self-portrait', medium: 'graphite', note: 'all about values. get the darks right and the face shows up on its own.' },
   { id: 'painting1', file: 'painting1', title: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
   { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Dark is the default. A visitor who prefers light can switch, and the
+  // choice is remembered on this device. The class also goes on <html> so the
+  // page scrollbar follows.
+  const [lightMode, setLightMode] = useState(false);
+  useEffect(() => {
+    try { if (localStorage.getItem('theme') === 'light') setLightMode(true); } catch {}
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-light', lightMode);
+  }, [lightMode]);
+  const toggleTheme = () => {
+    setLightMode((v) => {
+      try { localStorage.setItem('theme', v ? 'dark' : 'light'); } catch {}
+      return !v;
+    });
+  };
   // Seeded from the route, which the server knows too, so the markup React
   // hydrates into already shows the right section. The hash version couldn't do
   // this — it had to start on About and correct itself after mount.
@@ -637,7 +653,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
 
   return (
-    <div className={`min-h-screen bg-slate-900 text-white relative theme-studio`}>
+    <div className={`min-h-screen bg-slate-900 text-white relative theme-studio${lightMode ? ' theme-light' : ''}`}>
       {/* Background pattern */}
       <div className="bg-pattern"></div>
       
@@ -713,9 +729,34 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 {name.toUpperCase()}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle"
+              aria-label={lightMode ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={lightMode ? 'dark' : 'light'}
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+              </svg>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center gap-1">
+          <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle theme-toggle-mobile"
+              aria-label={lightMode ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={lightMode ? 'dark' : 'light'}
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+              </svg>
+            </button>
           <button
             onClick={toggleMenu}
             className="md:hidden nav-link text-xl px-3 py-2 -mr-3"
@@ -724,6 +765,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
           >
             MENU
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -769,7 +811,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <p className="studio-lede mt-8">
                   <strong>cs, finance &amp; stats @ upenn m&amp;t</strong>, focused on ai, ml, and healthcare tech.
                   building tools to solve real-world problems. outside of class, i&apos;m into{' '}
-                  <span className="u">origami engineering</span>, <span className="u">oil painting</span>, tennis,
+                  origami engineering, oil painting, tennis,
                   swimming, exploring new dessert spots &amp; always looking for creative side projects.
                 </p>
               </div>
@@ -830,7 +872,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div>
                 <h3 className="studio-hand">what i&apos;m up to</h3>
                 <p>
-                  building tooling for AWS data center procurement, exploring the intersection of
+                  just wrapped a summer at AWS building tooling for data center procurement. now exploring the intersection of
                   healthcare and technology, and building things people keep using after the novelty wears off.
                   always learning, always building, always curious.
                 </p>
@@ -991,25 +1033,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="card-more" aria-hidden="true">→</div>
                 </div>
 
-                <div className="interactive-card p-6" onClick={() => setSelectedWork('ipmd')}>
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">IPMD Inc.</h3>
-                    <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">Jun 2021 - Jul 2024</span>
-                  </div>
-                  <p className="role-line body-text text-sm mb-3">AI and Machine Learning Developer Intern</p>
-                  <p className="body-text mb-3">
-                    facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal
-                    about how the patient is actually doing. recognition improved 30%, and the PyTorch/TensorFlow pipeline trains 20% faster.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">AI/ML</span>
-                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Computer Vision</span>
-                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">PyTorch</span>
-                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Telemedicine</span>
-                  </div>
-                  <div className="card-more" aria-hidden="true">→</div>
-                </div>
-
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('jane-street')}>
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="section-heading text-2xl">Jane Street Capital</h3>
@@ -1025,6 +1048,25 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Game Theory</span>
                     <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Quantitative Trading</span>
                     <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">High-Frequency Trading</span>
+                  </div>
+                  <div className="card-more" aria-hidden="true">→</div>
+                </div>
+
+                <div className="interactive-card p-6" onClick={() => setSelectedWork('ipmd')}>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="section-heading text-2xl">IPMD Inc.</h3>
+                    <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">Jun 2021 - Jul 2024</span>
+                  </div>
+                  <p className="role-line body-text text-sm mb-3">AI and Machine Learning Developer Intern</p>
+                  <p className="body-text mb-3">
+                    facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal
+                    about how the patient is actually doing. recognition improved 30%, and the PyTorch/TensorFlow pipeline trains 20% faster.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">AI/ML</span>
+                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Computer Vision</span>
+                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">PyTorch</span>
+                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Telemedicine</span>
                   </div>
                   <div className="card-more" aria-hidden="true">→</div>
                 </div>
@@ -1053,25 +1095,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             {/* Finance Tab */}
             {activeWorkTab === 'finance' && (
               <div className="space-y-8">
-                <div className="interactive-card p-6" onClick={() => setSelectedWork('goahead-ventures')}>
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">GoAhead Ventures</h3>
-                    <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">Sep 2024 - Dec 2024</span>
-                  </div>
-                  <p className="role-line body-text text-sm mb-3">Venture Capital Analyst</p>
-                  <p className="body-text mb-3">
-                    sourcing for a $180M fund: 50+ startups evaluated, 300+ founder conversations, and outreach that brought
-                    applications up 20%. ran diligence on 15+ companies across a $175M portfolio.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Due Diligence</span>
-                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Investment Analysis</span>
-                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Portfolio Management</span>
-                    <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Financial Modeling</span>
-                  </div>
-                  <div className="card-more" aria-hidden="true">→</div>
-                </div>
-
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('phelps-forward')}>
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="section-heading text-2xl">Phelps Forward</h3>
@@ -1106,6 +1129,25 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Python</span>
                     <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">SQL</span>
                     <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Snowflake</span>
+                  </div>
+                  <div className="card-more" aria-hidden="true">→</div>
+                </div>
+
+                <div className="interactive-card p-6" onClick={() => setSelectedWork('goahead-ventures')}>
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="section-heading text-2xl">GoAhead Ventures</h3>
+                    <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">Sep 2024 - Dec 2024</span>
+                  </div>
+                  <p className="role-line body-text text-sm mb-3">Venture Capital Analyst</p>
+                  <p className="body-text mb-3">
+                    sourcing for a $180M fund: 50+ startups evaluated, 300+ founder conversations, and outreach that brought
+                    applications up 20%. ran diligence on 15+ companies across a $175M portfolio.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Due Diligence</span>
+                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Investment Analysis</span>
+                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Portfolio Management</span>
+                    <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">Financial Modeling</span>
                   </div>
                   <div className="card-more" aria-hidden="true">→</div>
                 </div>
@@ -2721,7 +2763,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Pharmacogenomic Record</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • SQLite • PharmCAT • 455 tests</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/pgx-record.webp" alt="Terminal where a clopidogrel query answers CANNOT ASSESS because no CYP2C19 record is stored, and exits with code 2" width={1480} height={640} loading="lazy" />
+                  <img className="project-shot" src="/projects/pgx-record.webp" alt="Terminal where the tool returns CPIC guidance for clopidogrel from a stored CYP2C19 *1/*2 intermediate metabolizer call, then refuses to assess codeine because CYP2D6 was not covered, calling it missing data rather than no interaction" width={1600} height={680} loading="lazy" />
                   <p>
                     Your genes change how you metabolize certain drugs. CPIC publishes clinical guidelines for specific
                     drug-gene pairs, and consumer DNA kits technically contain some of the relevant markers. This tool
@@ -3020,7 +3062,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">LLM Runtime Optimizer</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • PyTorch • ONNX • SageMaker</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/llm-optimizer.webp" alt="DistilBERT shrinking 48 percent from 253 MB to 132 MB with dynamic int8, while median CPU latency doubles at 32 tokens and nearly triples at 128 tokens" width={1600} height={1000} loading="lazy" />
+                  <img className="project-shot" src="/projects/llm-optimizer.webp" alt="DistilBERT shrinking 48 percent from 253 MB to 132 MB with dynamic int8; at 32 tokens the speed change is inside the noise, and at 128 tokens int8 is 1.5x slower" width={1600} height={1000} loading="lazy" />
                   <p>
                     Quantization is easy to apply and easy to report as a win, because the size drop is real and immediate. Whether latency improved is a separate question, and on a lot of hardware the answer is no. This tool prints both numbers and flags when a latency difference is inside the run-to-run noise.
                   </p>
@@ -3028,7 +3070,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     It counts how much of a model is quantizable, applies dynamic int8, static int8 or fp16, measures size from the serialized weights rather than the parameter count, and times both models with warmup and device sync. It also exports to ONNX, reports what onnxruntime&apos;s graph optimizer changed, and writes a SageMaker deployment package.
                   </p>
                   <p>
-                    On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. It also ran slower: about 2x slower at 32 tokens, and nearly 3x slower at 128 tokens (26 ms to 76 ms), flagged as a real difference in all five runs. That result is the point: smaller is not the same as faster.
+                    On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. At 32 tokens the speedup was inside the noise. At 128 tokens it ran at 0.67x (20 ms to 30 ms), a real, reproducible slowdown. That result is the point: smaller is not the same as faster.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
