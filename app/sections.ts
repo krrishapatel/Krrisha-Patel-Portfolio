@@ -2,7 +2,7 @@
 // Portfolio.tsx: that file is a client component, and a server component's
 // generateStaticParams can't read a plain value across that boundary — the
 // client module exposes only components to the server graph.
-export const SECTIONS = ['about', 'work', 'ventures', 'projects', 'blog', 'faq'] as const;
+export const SECTIONS = ['about', 'work', 'ventures', 'projects', 'blog', 'photos', 'faq'] as const;
 
 // The site's real address. It lives here rather than being repeated in
 // layout.tsx and [section]/page.tsx because those two disagreeing is exactly the
@@ -47,6 +47,10 @@ export const META: Record<(typeof SECTIONS)[number], { title: string; descriptio
   blog: {
     title: 'Blog — Krrisha Patel',
     description: 'Writing on machine learning, building software, and whatever is currently interesting.',
+  },
+  photos: {
+    title: 'Photos — Krrisha Patel',
+    description: 'Through my lens: places and small moments from my camera roll, from Seattle and San Francisco to New York and Philadelphia.',
   },
   faq: {
     title: 'FAQ — Krrisha Patel',

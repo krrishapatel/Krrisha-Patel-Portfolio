@@ -9,6 +9,7 @@ import Dragon from './Dragon';
 import FaqAsk from './FaqAsk';
 import Subscribe from './Subscribe';
 import { META, SECTIONS } from './sections';
+import Gallery from './Gallery';
 import './studio.css';
 
 // The boot line typed out before the page renders.
@@ -287,6 +288,7 @@ const ARTWORKS = [
   { id: 'painting1', file: 'painting1', title: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
   { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
+
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -1042,6 +1044,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </figure>
               ))}
             </div>
+
           </div>
         )}
 
@@ -2364,6 +2367,17 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
           </div>
         )}
 
+        {/* Photos Section */}
+        {activeSection === 'photos' && (
+          <div className="section-scope section-scope-photos max-w-6xl mx-auto px-5 md:px-8">
+            <header className="section-head">
+              <h2 className="section-heading section-head-title text-5xl">PHOTOS</h2>
+              <p className="body-text section-head-sub">through my lens</p>
+            </header>
+            <Gallery />
+          </div>
+        )}
+
         {/* FAQ Section */}
         {activeSection === 'faq' && (
           <div className="section-scope section-scope-faq max-w-6xl mx-auto px-5 md:px-8">
@@ -2528,6 +2542,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-1">Amazon Web Services</h2>
                 <p className="role-line body-text mb-3">Software Development Engineer Intern</p>
                 <div className="text-sm text-slate-400 mb-6">Jun 2026 - Aug 2026</div>
+                <div className="work-photos">
+                  <figure className="work-photo">
+                    <img src="/photos/work-aws.webp" alt="Krrisha sitting in the orange AWS lounge under the glowing logo" width={750} height={1000} loading="lazy" decoding="async" />
+                  </figure>
+                  <figure className="work-photo">
+                    <img src="/photos/work-aws-spheres.webp" alt="Krrisha inside the Amazon Spheres among the plants" width={750} height={1000} loading="lazy" decoding="async" />
+                  </figure>
+                </div>
                 <div className="body-text leading-relaxed space-y-4">
                   
                   <div className="detail-list">
@@ -2667,6 +2689,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-1">Jane Street Capital</h2>
                 <p className="role-line body-text mb-3">Academy of Math and Programming Intern</p>
                 <div className="text-sm text-slate-400 mb-6">Jun 2024 - Aug 2024</div>
+                <div className="work-photos">
+                  <figure className="work-photo">
+                    <img src="/photos/work-js-cohort.webp" alt="The whole Jane Street academy cohort together in one room" width={1000} height={750} loading="lazy" decoding="async" />
+                  </figure>
+                  <figure className="work-photo">
+                    <img src="/photos/work-js-nyse.webp" alt="Krrisha and friends from the program in front of the New York Stock Exchange" width={898} height={1000} loading="lazy" decoding="async" />
+                  </figure>
+                </div>
                 <div className="body-text leading-relaxed space-y-4">
                   
                   <div className="detail-list">
