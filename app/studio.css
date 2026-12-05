@@ -808,3 +808,63 @@ html.theme-switching *::after {
 @media (max-width: 767px) { .theme-studio .org-logo { width: 20px; height: 20px; } }
 /* Cream marks need a dark tile in the light theme. */
 .theme-studio.theme-light .org-logo.on-dark { background: #23201c; padding: 3px; }
+
+/* ---- 404 page ---- */
+.nf-page { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px; overflow: hidden; }
+.nf-page .bg-pattern { position: absolute; inset: 0; pointer-events: none; }
+.nf-crane { width: 220px; height: auto; margin-bottom: 18px; stroke: var(--ochre); stroke-width: 2; animation: nf-bob 4s ease-in-out infinite; }
+.nf-crane .nf-fill { fill: rgba(212, 162, 90, 0.16); }
+.nf-crane .nf-fill-2 { fill: rgba(212, 162, 90, 0.08); }
+.nf-crane .nf-body { fill: rgba(212, 162, 90, 0.28); }
+.nf-crane .nf-crease { stroke-dasharray: 3 4; opacity: 0.7; }
+.nf-code { font: italic 400 15px/1 'Newsreader', Georgia, serif; letter-spacing: .2em; color: var(--chalk-3); margin: 0 0 10px; }
+.nf-title { font: 400 clamp(36px, 6vw, 56px)/1.05 'Instrument Serif', Georgia, serif; color: var(--chalk); margin: 0 0 14px; }
+.nf-sub { font-size: 18px; color: var(--chalk-2); margin: 0 0 28px; max-width: 30rem; }
+.nf-home { font-size: 17px; color: var(--ochre); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.nf-home:hover { opacity: .8; }
+@keyframes nf-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .nf-crane { animation: none; } }
+
+/* ---- Print: ink on white paper, without the chrome ----
+   Printing or saving any page as a PDF gives a clean, readable copy. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; }
+  .theme-studio, .theme-studio.theme-light {
+    --paper: #fff; --paper-2: #fff;
+    --chalk: #1a1612; --chalk-2: #3b3329; --chalk-3: #6b604f;
+    --ochre: #8a5d22; --leaf: #3f6b5a; --rule: rgba(0, 0, 0, 0.18);
+    --text-primary: #1a1612; --text-secondary: #3b3329; --text-muted: #6b604f;
+    background: #fff !important; color: #1a1612 !important;
+  }
+  .theme-studio * { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+  /* Things that only make sense on screen. */
+  .theme-studio nav, .theme-studio footer.fixed, .theme-studio .theme-toggle,
+  .theme-studio .bg-pattern, .theme-studio .city-bg, .theme-studio .sticker,
+  .theme-studio .intro-line, .theme-studio .intro-caret, .theme-studio .modal-scrim,
+  .theme-studio .origami-row, .theme-studio .card-foot-more, .theme-studio .card-more, .theme-studio video,
+  .theme-studio canvas, .theme-studio .work-tabs { display: none !important; }
+  .theme-studio main, .theme-studio section { padding-top: 0 !important; }
+  .theme-studio .interactive-card {
+    background: #fff !important; border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    break-inside: avoid; page-break-inside: avoid; transform: none !important;
+  }
+  .theme-studio .org-logo.on-dark { background: #23201c; padding: 3px; }
+  .theme-studio .project-thumb, .theme-studio img:not(.org-logo) { max-height: 2.2in; object-fit: contain; }
+  .theme-studio h1, .theme-studio h2, .theme-studio h3 { break-after: avoid; color: #1a1612 !important; }
+  .theme-studio a { color: #8a5d22 !important; }
+  .theme-studio span[class*="bg-"] { background: transparent !important; border: 1px solid rgba(0, 0, 0, 0.2) !important; color: #3b3329 !important; }
+  .nf-page .nf-crane { stroke: #8a5d22; }
+}
+
+/* ---- Blog: email subscribe ---- */
+.theme-studio .subscribe-box { margin-top: 22px; max-width: 520px; }
+.theme-studio .subscribe-title { font: 400 1.35rem/1.2 'Instrument Serif', Georgia, serif; color: var(--chalk); margin: 0 0 10px; }
+.theme-studio .subscribe-form .ask-input { padding: 10px 14px; font-size: 1rem; }
+.theme-studio .subscribe-form .ask-send { padding: 10px 18px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; }
+.theme-studio .subscribe-form .ask-send:disabled { opacity: .55; cursor: default; }
+.theme-studio .subscribe-note { margin: 8px 0 0; font-size: 14px; color: var(--chalk-3); }
+.theme-studio .subscribe-note a { color: var(--ochre); text-decoration: none; }
+.theme-studio .subscribe-note a:hover { text-decoration: underline; }
+@media (max-width: 767px) { .theme-studio .subscribe-form { flex-wrap: nowrap; } .theme-studio .subscribe-form .ask-input { flex-basis: auto; } }
+@media print { .theme-studio .subscribe-box { display: none !important; } }

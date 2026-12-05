@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: META.about.title,
   description: META.about.description,
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
   verification: { google: 'LwXtPEpKXOww_JWNXGB_QdvyC_rGmwo8otwF2CT7ggk' },
   openGraph: {
     title: META.about.title,
