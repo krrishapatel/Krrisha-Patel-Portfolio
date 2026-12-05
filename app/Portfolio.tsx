@@ -1786,7 +1786,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a small site for finding the song you can&apos;t name. search by a line of lyrics or just describe it (mood, era, genre) across 170 songs, bollywood included. hum mode records you, though real audio matching is still next on the list.
+                  a small site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, bollywood included, each with a 30-second preview.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
@@ -2879,7 +2879,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
                   </p>
                   <p>
-                    The library is 170 songs across pop, rock, Bollywood, K-pop and more, each tagged with its melody type, tempo and vocal style. Hum mode records from your microphone with the Web Audio API, but the match is simulated for now. Real audio fingerprinting is the next step, along with a React rewrite.
+                    The library is 96 songs across pop, rock, Bollywood, K-pop and more. Sing mode uses the browser&apos;s speech recognition to turn a sung line into words, then runs the same lyric search on them. Play pulls a 30-second preview from the iTunes Search API. Matching a hummed melody with no words is the next step, along with a React rewrite.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
