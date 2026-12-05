@@ -318,6 +318,9 @@
 
 .theme-studio .intro-line {
   font-family: 'Caveat', cursive;
+  /* Caveat runs much narrower than the old monospace, so it needs a bigger
+     size to fill the same width the intro used to. */
+  font-size: clamp(2.5rem, 10vw, 5rem);
   background: none;
   -webkit-text-fill-color: var(--ochre);
 }
