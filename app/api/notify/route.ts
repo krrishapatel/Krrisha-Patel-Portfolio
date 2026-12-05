@@ -46,9 +46,9 @@ function emailFor(post: (typeof BLOG_POSTS)[number]) {
       : '',
     `<h1 style="margin:28px 0 14px;font:400 30px/1.15 ${serif};color:#2a231c;">${esc(post.title)}</h1>`,
     `<p style="margin:0 0 26px;font:17px/1.65 ${serif};color:#3b3329;">${esc(post.excerpt)}</p>`,
-    // A plain link: Buttondown recolours all link text to its accent colour, so
-    // a filled button would end up as blue text on a blue button.
-    `<p style="margin:0 0 30px;font:17px/1.5 ${serif};"><a href="${url}" style="color:#1d4ed8;font-weight:bold;text-decoration:underline;">read the rest →</a></p>`,
+    // The ochre pill. Buttondown recolours link text to its accent colour, so
+    // the words sit in a span that carries its own dark blue.
+    `<p style="margin:0 0 30px;"><a href="${url}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#a8742f;font:16px/1 ${serif};text-decoration:none;"><span style="color:#1e3a8a;font-weight:bold;">read the rest →</span></a></p>`,
     `<p style="margin:0;font:italic 16px/1.5 ${serif};color:#7d715f;">— krrisha</p>`,
   ].join('\n');
   return { subject: post.title, canonical_url: url, body };
