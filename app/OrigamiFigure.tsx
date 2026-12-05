@@ -133,6 +133,7 @@ export default function OrigamiFigure({ spec, hold = false }: { spec: Spec; hold
         ];
       };
 
+      const lightTheme = document.documentElement.classList.contains('theme-light');
       const drawable: { depth: number; pts: string; fill: string }[] = [];
 
       for (const face of build(shape)) {
@@ -147,7 +148,11 @@ export default function OrigamiFigure({ spec, hold = false }: { spec: Spec; hold
         // floor. Straight Lambert put most of the mesh at the minimum and it
         // read as a silhouette.
         const wrap = (dot(n, CAMERA_LIGHT) + 1) / 2;
-        const lum = 0.52 + 0.66 * wrap * wrap;
+        // On the dark page faces can brighten past their base colour and still
+        // read. On the cream light theme that brightening washes them into the
+        // paper, so there the range tops out near the base colour and the
+        // shadowed side goes deeper, which keeps the folds legible.
+        const lum = lightTheme ? 0.5 + 0.48 * wrap * wrap : 0.52 + 0.66 * wrap * wrap;
         const [r, g, bl] = face.rgb;
         drawable.push({
           depth: centroid[2],
@@ -285,7 +290,12 @@ export default function OrigamiFigure({ spec, hold = false }: { spec: Spec; hold
       io.observe(el);
     }
 
+    // Redraw when the theme flips, since the shading depends on it.
+    const themeWatch = new MutationObserver(() => draw());
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
     return () => {
+      themeWatch.disconnect();
       io?.disconnect();
       cancelAnimationFrame(rafRef.current);
       /* Cancelling the frame ends the animation but leaves the guard set, and the

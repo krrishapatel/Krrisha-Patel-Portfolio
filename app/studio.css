@@ -658,7 +658,9 @@ html { scrollbar-color: #4a4239 #1b1815; }
   transition: color .2s, border-color .2s;
   align-self: center;
 }
-.theme-studio .theme-toggle:hover { color: var(--ochre); border-color: var(--rule); }
+.theme-studio .theme-toggle:hover { color: var(--ochre); }
+.theme-studio .theme-toggle:focus { outline: none; }
+.theme-studio .theme-toggle:focus-visible { outline: 1px solid var(--rule); outline-offset: 2px; }
 .theme-studio .theme-toggle svg { transition: transform .4s ease; }
 .theme-studio.theme-light .theme-toggle svg { transform: rotate(180deg); }
 
@@ -667,7 +669,7 @@ html { scrollbar-color: #4a4239 #1b1815; }
    follows from this one block; the rest are the few hard-coded spots. */
 .theme-studio.theme-light {
   --paper: #f4eee3;
-  --paper-2: #ebe3d4;
+  --paper-2: #fbf8f2;
   --chalk: #2a231c;
   --chalk-2: #4f4537;
   --chalk-3: #7d715f;
@@ -700,3 +702,18 @@ html.theme-light ::-webkit-scrollbar-track { background: #f4eee3; }
 html.theme-light ::-webkit-scrollbar-thumb { background: #cbbfa9; }
 html.theme-light ::-webkit-scrollbar-thumb:hover { background: #a8742f; }
 html.theme-light body { background: #f4eee3; }
+/* Origami on cream: a soft cast shadow so the figures sit on the paper
+   instead of floating flat against it. Dark theme is left as it was. */
+.theme-studio.theme-light svg[class*="origami"],
+.theme-studio.theme-light .folding-crane-svg { filter: drop-shadow(0 8px 10px rgba(60, 45, 25, 0.16)); }
+
+/* Smooth switch between themes. Only on while switching (the class is added
+   for a moment by the toggle), so it never slows ordinary hover effects. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease,
+    box-shadow .5s ease, fill .5s ease, stroke .5s ease, -webkit-text-fill-color .5s ease !important;
+}
+.theme-studio.theme-light .ask-input { background: var(--paper-2) !important; }

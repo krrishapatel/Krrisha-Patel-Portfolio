@@ -299,6 +299,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     document.documentElement.classList.toggle('theme-light', lightMode);
   }, [lightMode]);
   const toggleTheme = () => {
+    // Colours ease across for the switch only, so normal hovers stay snappy.
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    window.setTimeout(() => root.classList.remove('theme-switching'), 600);
     setLightMode((v) => {
       try { localStorage.setItem('theme', v ? 'dark' : 'light'); } catch {}
       return !v;
@@ -311,6 +315,12 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [activeWorkTab, setActiveWorkTab] = useState('tech');
   const [selectedBlog, setSelectedBlog] = useState<string | null>(null);
   const [cardFlipped, setCardFlipped] = useState(false);
+  // Coming back to the tab shows the photo again, not the card back.
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === 'visible') setCardFlipped(false); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [isHovering, setIsHovering] = useState(false);
@@ -631,7 +641,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     // it off document enter/leave, so it was true almost all the time.
     const handleOver = (e: MouseEvent) => {
       const target = e.target as Element | null;
-      setIsHovering(Boolean(target?.closest?.('a, button, [role="button"], .interactive-card')));
+      // The theme toggle is a small icon; the cursor ring swelling around it
+      // looked like a second, heavier outline, so it is left out.
+      setIsHovering(Boolean(target?.closest?.('a, button, [role="button"], .interactive-card')) && !target?.closest?.('.theme-toggle'));
     };
 
     const handleLeave = () => {
