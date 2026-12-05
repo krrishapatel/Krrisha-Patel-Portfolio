@@ -1221,6 +1221,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="space-y-8">
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
+                    <h3 className="section-heading text-2xl">Claude Builder Club @ Penn</h3>
+                    <span className="text-sm text-slate-400 bg-orange-900/50 px-3 py-1 rounded-full">Sep 2026 - Present</span>
+                  </div>
+                  <p className="role-line body-text text-sm mb-3">Exec Board, Events Lead</p>
+                  <p className="body-text mb-3">
+                    i run the events: hackathons with Anthropic, AI talks, and build nights with Claude.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">AI</span>
+                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Hackathons</span>
+                    <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Event Planning</span>
+                  </div>
+                </div>
+
+                <div className="interactive-card p-6">
+                  <div className="flex justify-between items-start mb-3">
                     <h3 className="section-heading text-2xl">Girls Into VC Penn Chapter</h3>
                     <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
                   </div>
@@ -1269,23 +1285,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Mentoring</span>
                   </div>
                 </div>
-
-                <div className="interactive-card p-6">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl">Product Space @ Penn</h3>
-                    <span className="text-sm text-slate-400 bg-orange-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
-                  </div>
-                  <p className="role-line body-text text-sm mb-3">Product Team</p>
-                  <p className="body-text mb-3">
-                    product and UX work in teams mixed from design, engineering, and business, where most of the effort goes
-                    into agreeing on what to cut.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">Product Design</span>
-                    <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">UX/UI</span>
-                    <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Innovation</span>
-                  </div>
-                </div>
               </div>
             )}
           </div>
@@ -1311,7 +1310,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </header>
 
                 <p className="body-text text-lg venture-lede">
-                  A global community connecting students interested in healthcare with the
+                  a global community connecting students interested in healthcare with the
                   professionals, resources, and mentorship most of them have no way to reach.
                 </p>
 
@@ -1373,7 +1372,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       A student in rural Montana had nearly given up on healthcare because the only path
                       she knew about was becoming a doctor. Through mentorship she ended up connected
                       to a biomedical engineer working on prosthetics. A first-generation student learned
-                      her background wasn&apos;t a liability but a perspective the field was short on.
+                      her background was a perspective the field was short on.
                       The message I keep coming back to was from a high schooler who said a template we
                       shared was what finally made her confident enough to email a doctor.
                     </p>
@@ -1399,7 +1398,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       rel="noopener noreferrer"
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      linktr.ee/Passion4Med ↗
+                      linktree ↗
                     </a>
                     <a
                       href="https://passion4medoffical.wixsite.com/website"
@@ -1407,7 +1406,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       rel="noopener noreferrer"
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      passion4medoffical.wixsite.com ↗
+                      website ↗
                     </a>
                   </div>
                 </footer>
@@ -1424,7 +1423,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </header>
 
                 <p className="body-text text-lg venture-lede">
-                  Cooking and nutrition workshops built to rebuild people&apos;s relationship with
+                  cooking and nutrition workshops built to rebuild people&apos;s relationship with
                   food, without restriction or calorie counting.
                 </p>
 
@@ -1485,9 +1484,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <footer className="venture-lesson">
                   <div className="venture-lesson-label">what I took from it</div>
                   <p>
-                    Information alone changes nothing. People came back because the room felt safe,
-                    not because the content was good. Health tech is a trust problem before it is
-                    ever a data problem.
+                    Information alone changes nothing. People came back because the room felt safe.
+                    In health tech, trust has to come first.
                   </p>
                   <div className="venture-links">
                     <a
@@ -1496,7 +1494,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       rel="noopener noreferrer"
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      linktr.ee/meta.health ↗
+                      linktree ↗
                     </a>
                   </div>
                 </footer>
@@ -1560,9 +1558,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Pharmacogenomic Record</h3>
                 </div>
                 <p className="body-text mb-3">
-                  A drug-gene interaction checker built on CPIC guidelines that refuses to guess. Its core rule: never let
-                  &ldquo;no known interaction&rdquo; and &ldquo;cannot assess this gene&rdquo; collapse into the same answer,
-                  because absence of data is not absence of risk. 455 tests.
+                  a drug-gene interaction checker built on CPIC guidelines that refuses to guess. its one rule: never let &ldquo;no known interaction&rdquo; and &ldquo;cannot assess this gene&rdquo; turn into the same answer, because missing data isn&apos;t the same as no risk. 455 tests back it up.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1579,9 +1575,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  A simulated exchange with a C++ matching engine on a zero-allocation hot path: ~61ns order adds,
-                  ~118ns limit matches, 8.5M matches/sec. Wrapped with pybind11 so RL agents can train against it
-                  through a Gymnasium env, with a live React dashboard over WebSocket.
+                  a fake stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it, and a live React dashboard streams the order book.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -1598,9 +1592,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Excel Workbook Diff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  Built for tax preparers doing year-over-year workpaper review: diffs two workbooks cell by cell with a
-                  materiality threshold, then reconciles the filed PDF return against the workbook that produced it,
-                  handling the sign flips that accounting actually uses.
+                  made for tax preparers checking this year&apos;s workpapers against last year&apos;s. it diffs two workbooks cell by cell, skips changes too small to matter, then checks the filed PDF return against the workbook it came from, sign flips and all.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">React</span>
@@ -1616,8 +1608,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Doc to API</h3>
                 </div>
                 <p className="body-text mb-3">
-                  Upload any document, get a typed REST API. Infers the schema from a sample PDF instead of making you
-                  hand-write templates or regex parsers, the kind that break the moment a layout changes.
+                  upload any document and get a typed REST API back. it figures out the schema from one sample PDF, so you don&apos;t have to hand-write templates or regex that break the second a layout changes.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1633,9 +1624,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
                 <p className="body-text mb-3">
-                  A merged fix in OpenTelemetry Python, open pull requests in Supervisor for a multi-byte decode crash and
-                  missing real-time signals, and an IPv6 host header fix sent to Starlette. Mostly an exercise in
-                  reading large unfamiliar codebases well enough to fix something narrow without breaking anything.
+                  a merged fix in OpenTelemetry Python, open pull requests in Supervisor for a multi-byte decode crash and missing real-time signals, and an IPv6 host header fix sent to Starlette. mostly practice at reading huge codebases I didn&apos;t write, well enough to fix one small thing without breaking anything else.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1651,7 +1640,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports filed against pytorch, mlx and jax.
+                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports filed against PyTorch, MLX and JAX.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1669,7 +1658,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">LLM Runtime Optimizer</h3>
                 </div>
                 <p className="body-text mb-3">
-                  quantizes a pytorch transformer, then checks whether it actually got faster. on distilbert, int8 made the model 48% smaller but ran slower at 128 tokens, and the tool says so instead of hiding it.
+                  it quantizes a PyTorch transformer, then checks whether it actually got faster. on DistilBERT, INT8 made the model 48% smaller but ran slower at 128 tokens, and the tool tells you that straight up.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1686,7 +1675,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Algorithmic Trading Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a multi-asset trading simulator in plain python: ten simulated assets, vwap, momentum and mean-reversion strategies, and hard risk limits, with a live dashboard tracking p&l, sharpe and drawdown.
+                  a trading simulator in plain Python with ten simulated assets, VWAP, momentum and mean-reversion strategies, and hard risk limits. a live dashboard tracks p&amp;l, Sharpe and drawdown.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1702,7 +1691,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Ragchat</h3>
                 </div>
                 <p className="body-text mb-3">
-                  chat with your pdfs and get answers that cite where they came from. everything runs locally, ollama for the model and chromadb for storage, so your documents never leave your machine.
+                  chat with your PDFs and get answers that cite where they came from. everything runs locally, Ollama for the model and ChromaDB for storage, so your documents never leave your machine.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1719,7 +1708,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Order Book Market Impact</h3>
                 </div>
                 <p className="body-text mb-3">
-                  modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then i set up the math for splitting a big order across a trading day.
+                  I modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then I set up the math for splitting a big order across a trading day.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1736,7 +1725,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
                 </div>
                 <p className="body-text mb-3">
-                  trading algorithms for imc&apos;s prosperity challenge, iterated round by round against the competition data, with a test suite that checks every trader against the upload contract before it goes in.
+                  my trading algorithms for IMC&apos;s Prosperity challenge, tuned round by round against the competition data. a test suite checks every trader against the upload rules before it goes in.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1752,7 +1741,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Heart Disease AI Platform</h3>
                 </div>
                 <p className="body-text mb-3">
-                  cardiac risk prediction on 899 patients from four hospitals, with shap and lime showing what drove each prediction. the ensemble reaches ~82% accuracy, and the raw uci files needed their own parser because they aren&apos;t even csv.
+                  it predicts cardiac risk for 899 patients from four hospitals, with SHAP and LIME showing what drove each prediction. the ensemble reaches ~82% accuracy, and the raw UCI files needed their own parser because they aren&apos;t even csv.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1769,7 +1758,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Blobby</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a jelly blob that lives in the corner of my mac and keeps me locked in. tell it what you&apos;re working on, and it warns you, then walks over and closes the off-task tab. it grows a bow, a flower, a grad cap and a crown the more hours you lock in.
+                  a jelly blob that lives in the corner of my Mac and keeps me locked in. tell it what you&apos;re working on, and it warns you, then walks over and closes the off-task tab. it grows a bow, a flower, a grad cap and a crown the more hours you lock in.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Swift</span>
@@ -1786,7 +1775,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a small site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, bollywood included, each with a 30-second preview.
+                  a small site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, Bollywood included, each with a 30-second preview.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
@@ -2019,7 +2008,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
                         <p>this started way before i had words for it. swim meets were the first version. i swam from elementary all the way through high school, and i honestly couldn&apos;t tell you how most of those races went. what i remember is the night before: bag packed by the door, goggles checked twice, lying in bed replaying the start until i&apos;d already won it a few times. the race itself was over in about a minute. the night before lasted hours, and it was always the better event.</p>
                         <p>turns out my brain is doing exactly what it was built to do. in the 1990s, a neuroscientist named wolfram schultz recorded dopamine neurons in monkeys while they learned that a light meant juice was coming. at first, the neurons fired when the juice arrived. but once the monkeys learned the pattern, the spike moved to the light. by the time the juice actually showed up, the neurons barely reacted. the excitement had already happened. the juice was just confirmation. i have never felt so personally seen by a monkey. i am the monkey. the light is the confirmation email, and by the time the juice shows up, i&apos;ve already had my moment.</p>
-                        <p>it&apos;s not just me and the monkey. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
+                        <p>turns out the monkey and i have company. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
                         <p>my favourite version of this is from 1987. an economist asked people how much they&apos;d pay for a kiss from their favourite movie star, right now, in a few hours, in a day, in three days, in a year. people would pay the most for the kiss three days from now. not right now. they wanted the kiss, but they wanted three days of thinking about it even more. i&apos;d take the three days every time. i&apos;d probably pay extra for them.</p>
                         <p>so here&apos;s my theory. the night before isn&apos;t a waiting room for the real thing. it&apos;s a separate event, and honestly the better-produced one. in my head, the dessert is never sold out, the flight is never delayed, and i never get the bad table. the real version has to deal with weather and lines and the fact that i&apos;m a real person who gets tired.</p>
                         <p>it also explains my worst weeks. they&apos;re never the busy ones. they&apos;re the ones with nothing on the horizon, no trip, no new spot, nothing to lie awake planning. one study found that people get more out of waiting for experiences, a trip, a concert, a dinner, than out of waiting for things they&apos;re going to buy, and that the waiting itself feels better too. so now when a week feels flat, i don&apos;t try to fix the whole week. i give it a night before. something small on friday, so wednesday at 1am has something to do.</p>
@@ -2050,7 +2039,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <div className="text-sm text-slate-400 mb-6">September 12, 2026 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits, including the parts in hindi i definitely could not translate for you. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.</p>
-                        <p>for a long time i thought that was just me being weird. it&apos;s not. music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
+                        <p>for a long time i thought that was just me being weird. turns out music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
                         <p>it goes deeper than that, too. researchers found that the parts of the brain that hold onto long-known music are some of the last to be damaged in alzheimer&apos;s, which is why people who barely recognize their own family can still sing along to songs from their childhood. music isn&apos;t stored like a fact. it&apos;s stored like something your body knows. i felt this on the swim team. i swam from elementary all the way through high school, and the thing i remember most isn&apos;t a single race. it&apos;s having one song stuck on loop for an entire practice, lap after lap, the rhythm basically doing my counting for me.</p>
                         <p>breakfast, on the other hand, never stood a chance. i eat some version of the same thing most mornings, usually half asleep, because i am a huge night owl and morning me is barely a person. brains are terrible at keeping near-identical moments apart. they blur into one generic &quot;breakfast happened&quot; memory and get quietly thrown out. no melody, no rhythm, nothing to hook onto. it&apos;s not that i forgot breakfast. it&apos;s that my brain looked at it and said, we&apos;ve seen this one.</p>
                         <p>then there&apos;s my party trick: airpods in, shuffle on, and i&apos;ll call the next song before it starts. my brother thinks this is the most annoying thing i do, which honestly makes it better. part of it is just pattern matching, but part of it, i found out, is that shuffle isn&apos;t really random. spotify once explained that when shuffle was truly random, people complained, because real randomness clumps. you&apos;d get three songs from the same artist in a row and assume the algorithm was broken. so they changed it to spread artists out evenly, which makes it feel more random and, conveniently, a lot easier for someone like me to guess.</p>
@@ -2067,7 +2056,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <div className="body-text leading-relaxed space-y-4">
                         <p>second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.</p>
                         <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was gone. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents eventually started buying me actual origami paper, mostly in self defense.</p>
-                        <p>what got me wasn&apos;t just that it looked cool. it was the math hiding inside it. every fold had to be precise or the whole thing fell apart. i didn&apos;t have the words for it back then, but i was basically doing geometry for fun, angles and symmetry and structural integrity, except it felt like play instead of a worksheet.</p>
+                        <p>what got me wasn&apos;t just that it looked cool. it was the math hiding inside it. every fold had to be precise or the whole thing fell apart. i didn&apos;t have the words for it back then, but i was basically doing geometry for fun, angles and symmetry and structural integrity, except it felt like play.</p>
                         <p>years later i found out that engineers use origami to fit massive structures into tiny rocket compartments and unfold them once they&apos;re in space. there&apos;s a pattern called the miura fold, invented by a japanese astrophysicist, that lets a whole sheet open and close in one smooth pull, and it&apos;s been used for solar panels on a satellite. my brain kind of short circuited. the same moves i&apos;d learned to make a paper tractor were showing up in spacecraft. that&apos;s when origami stopped being a hobby and became the way i think about problems: take something complicated and look for the fold, the exact sequence of steps that makes it collapse into something simple.</p>
                         <p>i still fold when i&apos;m stuck on a hard problem, and for years i assumed that was just a weird habit. turns out it has a name: incubation. when you step away from a problem, your brain keeps chewing on it in the background, and one study found the break works best when you fill it with something easy and undemanding. people who did a simple task during their break came back noticeably more creative than people who did something hard, sat and rested, or never took a break at all. their minds were free to wander back to the problem on their own.</p>
                         <p>which is exactly what folding is for me. it&apos;s precise enough to keep my hands busy, easy enough that my mind can drift, and somewhere around the fortieth crease the answer i was forcing for an hour just shows up. so if you ever catch me folding during a hard problem set, i&apos;m not procrastinating. i&apos;m incubating. that&apos;s my story and i&apos;m sticking to it.</p>
@@ -2084,7 +2073,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>the second one was in middle school. i built a platform to connect high schoolers with university professors for research. i was convinced this was genius. students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors are and how terrifying it is for a fourteen year old to cold email a phd asking for their time. maybe three professors replied out of five hundred emails. the platform mostly just sat there.</p>
                         <p>years later i learned the name for what killed it: the cold start problem. any marketplace with two sides has it. students only show up if there are professors, and professors only bother if there are students worth their time, so on day one, with zero of either, nobody has a reason to go first. apps like uber famously paid drivers to sit around before there were riders, just to fake that first side into existing. i was a fourteen year old with a gmail account trying to will both sides into existence at once. three out of five hundred was honestly generous.</p>
                         <p>the third one actually made real money, weirdly. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
-                        <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix that spot for the next round, not the spot i&apos;d assumed would be hard. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
+                        <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix exactly that spot for the next round. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
                         <p>three completely different scales, and the same lesson every time. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
                       </div>
                     </div>
@@ -2099,7 +2088,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>so i appointed myself unofficial coo of a one woman salon, despite not knowing a single line of code or having any business background whatsoever.</p>
                         <p>the tech came first. i spent weeks on youtube tutorials, breaking my laptop&apos;s browser more times than i&apos;d like to admit, until i had something that resembled a booking system. but once i was looking at her business up close, i couldn&apos;t unsee the other problems.</p>
                         <p>she was reordering hair products whenever she ran out instead of tracking usage, so she&apos;d either overbuy and waste money or run out mid appointment and have to reschedule someone. i built a simple inventory tracker so she could see what was actually moving and what had been sitting on a shelf for months.</p>
-                        <p>i also sat in when her landlord tried to raise her rent. the night before, we went through her actual monthly numbers together so she&apos;d walk in prepared instead of just reacting. later i learned why that mattered so much: anchoring. the first number put on the table in a negotiation drags everything after it toward itself, even when it&apos;s arbitrary. walking in with her own numbers meant his wasn&apos;t the only anchor in the room. we ended up talking it down.</p>
+                        <p>i also sat in when her landlord tried to raise her rent. the night before, we went through her actual monthly numbers together so she&apos;d walk in prepared. later i learned why that mattered so much: anchoring. the first number put on the table in a negotiation drags everything after it toward itself, even when it&apos;s arbitrary. walking in with her own numbers meant his wasn&apos;t the only anchor in the room. we ended up talking it down.</p>
                         <p>then i showed her the booking system, fully expecting applause. instead she squinted at the screen and asked how her clients, half of whom barely typed in english, were supposed to use it. i had built the entire thing assuming everyone books the way i do. psychologists call that the false consensus effect, the habit of assuming other people think and act like you. i just called it a very humbling afternoon.</p>
                         <p>so i ripped out the forms and rebuilt them bilingual, and did the same with the inventory tracker once i realized she needed to log products by the names she actually used, not some generic english label i&apos;d decided made sense.</p>
                         <p>watching her first online appointment come through, no phone call, no confusion, just a name appearing on the screen, felt disproportionately exciting for something so small. but the inventory tracker and the rent negotiation taught me just as much. building something isn&apos;t only writing code. sometimes it&apos;s sitting with someone&apos;s real numbers long enough to help them see what they&apos;re already dealing with.</p>
@@ -2416,8 +2405,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <p className="body-text leading-relaxed">
                   it looks like i couldn't pick one, and honestly for a while i couldn't. but the three keep answering
                   each other's questions. stats tells you whether the thing you built actually works or you just got
-                  lucky on one dataset. finance is where i learned latency is a number someone pays for, not a vanity
-                  metric. cs is how any of it gets built. most of the problems i've actually enjoyed needed at least
+                  lucky on one dataset. finance is where i learned someone actually pays for every millisecond of
+                  latency. cs is how any of it gets built. most of the problems i've actually enjoyed needed at least
                   two of the three, and the people who only had one kept getting surprised.
                 </p>
               </div>
@@ -2428,8 +2417,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   that you can't move fast and break things when the thing is a person. in most software a bad edge
                   case is a bug report. here it's someone's drug interaction. so you spend more time on what happens
                   when the data is missing or wrong than on the happy path, and you have to accept that the right
-                  answer is sometimes "i don't know, ask a human." i find that constraint clarifying rather than
-                  annoying — it's the rare case where being careful is also the fast path.
+                  answer is sometimes "i don't know, ask a human." i actually like that constraint. it's the rare case where being careful is also the fast path.
                 </p>
               </div>
             </div>
@@ -2874,7 +2862,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
                 <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head finding a song by lyric, by description and by singing a line, with preview playback" width={960} height={600} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head finding a song by lyric, by description and by singing a line, with preview playback" width={1280} height={800} loading="lazy" />
                   <p>
                     For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
                   </p>
@@ -2923,7 +2911,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     fraction of the positions a gene needs, and the calling software assumes reference at every position it
                     can&apos;t see, so a gene with 1 of 40 positions measured still yields a confident
                     &ldquo;normal metabolizer.&rdquo; That is the most harmful output the software could produce, so
-                    partial coverage is reported as indeterminate rather than as a result.
+                    partial coverage gets reported as indeterminate.
                   </p>
                   <p>
                     Measured against the real reference: of 1,226 positions, 208 carry no rsID and can never be joined from
@@ -2935,7 +2923,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     A late review found a real defect worth mentioning: coverage was decided by omission, so a gene in none
                     of the coverage sets silently reached &ldquo;called&rdquo; with zero evidence behind it. About twenty
                     test call sites had encoded the same wrong assumption, which is exactly why they didn&apos;t catch it.
-                    The fix was requiring full coverage to be proven explicitly rather than inferred from absence.
+                    The fix: a gene only counts as covered once every position it needs is proven to be there.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -2957,7 +2945,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Exchange Simulator</h2>
                 <div className="text-sm text-slate-400 mb-6">C++ • pybind11 • Gymnasium • React</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={880} height={550} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1440} height={900} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
                     matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
@@ -2965,8 +2953,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     8.5M matches/sec. Everything stays under the 1μs target.
                   </p>
                   <p>
-                    It supports the order types that make market microstructure interesting rather than just the easy ones
-                    (IOC, FOK, iceberg, stop, pegged) plus opening and closing auctions.
+                    It supports the harder order types too (IOC, FOK, iceberg, stop, pegged), plus opening and closing
+                    auctions.
                   </p>
                   <p>
                     Above the engine: pybind11 bindings expose the full API to Python, a Gymnasium-compliant environment
@@ -2994,7 +2982,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Excel Workbook Diff</h2>
                 <div className="text-sm text-slate-400 mb-6">React • TypeScript • SpreadJS ExcelIO</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/demos/excel-diff-demo.webp" alt="Demo: Two workbooks side by side with changed cells highlighted, and a table of each change with its percent change" width={960} height={600} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/excel-diff-demo.webp" alt="Demo: Two workbooks side by side with changed cells highlighted, and a table of each change with its percent change" width={1440} height={900} loading="lazy" />
                   <p>
                     Two of the most tedious tasks in tax preparation are comparing this year&apos;s workpapers against last
                     year&apos;s, and verifying that the numbers on the filed return actually match the workbook that
@@ -3038,8 +3026,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     hand-written regex parsers break the moment a vendor changes their invoice layout.
                   </p>
                   <p>
-                    Instead of asking you to define a template up front, it infers the schema from the document, then
-                    extracts against it. That ordering is the whole point: it&apos;s what lets the same endpoint
+                    It infers the schema from the document first, then extracts against it. That order is what lets the
+                    same endpoint
                     handle invoices, contracts, resumes, and medical forms without per-format configuration.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
@@ -3188,7 +3176,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     It trains five scikit-learn models (random forest, gradient boosting, a neural network, SVM and logistic regression), plus XGBoost when it is installed, and combines them into a soft-voting ensemble. On a held-out 20% split the ensemble reached 81.7% accuracy and 0.87 AUC, against a 55% baseline.
                   </p>
                   <p>
-                    The data is the raw UCI heart disease files from four centers, 899 patients. They are not one row per patient: each patient is 76 fields wrapped over about ten lines, and one file carries corrupted bytes. Parsing them directly, instead of using the cleaned single-hospital version, is how it gets all four hospitals.
+                    The data is the raw UCI heart disease files from four centers, 899 patients. Each patient is 76 fields wrapped over about ten lines, and one file carries corrupted bytes. The cleaned version online only has one hospital, so parsing the raw files is how it gets all four.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3214,7 +3202,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     Quantization is easy to apply and easy to report as a win, because the size drop is real and immediate. Whether latency improved is a separate question, and on a lot of hardware the answer is no. This tool prints both numbers and flags when a latency difference is inside the run-to-run noise.
                   </p>
                   <p>
-                    It counts how much of a model is quantizable, applies dynamic int8, static int8 or fp16, measures size from the serialized weights rather than the parameter count, and times both models with warmup and device sync. It also exports to ONNX, reports what onnxruntime&apos;s graph optimizer changed, and writes a SageMaker deployment package.
+                    It counts how much of a model is quantizable, applies dynamic INT8, static INT8 or FP16, measures size from the serialized weights, and times both models with warmup and device sync. It also exports to ONNX, reports what ONNX Runtime&apos;s graph optimizer changed, and writes a SageMaker deployment package.
                   </p>
                   <p>
                     On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. At 32 tokens the speedup was inside the noise. At 128 tokens it ran at 0.67x (20 ms to 30 ms), a real, reproducible slowdown. That result is the point: smaller is not the same as faster.
