@@ -547,6 +547,44 @@
 .studio-card-stats { gap: .4rem; margin-top: .6rem; font-size: 1.12rem; }
 .studio-card-stats b { font-size: .68rem; }
 
+/* Project cards: text on the left, a small print of the project on the right. */
+.theme-studio .interactive-card.has-thumb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  column-gap: 2rem;
+  align-items: start;
+}
+.theme-studio .interactive-card.has-thumb > * { grid-column: 1; }
+.theme-studio .interactive-card.has-thumb > .project-thumb {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+}
+.theme-studio .project-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid rgba(239, 230, 214, 0.14);
+  border-radius: 5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s ease;
+}
+.theme-studio .interactive-card.has-thumb:hover .project-thumb {
+  transform: translateY(-3px) rotate(-0.6deg);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+}
+.theme-studio.theme-light .project-thumb {
+  border-color: rgba(60, 44, 28, 0.14);
+  box-shadow: 0 8px 18px rgba(60, 44, 28, 0.14);
+}
+@media (max-width: 767px) {
+  .theme-studio .interactive-card.has-thumb { display: block; }
+  .theme-studio .project-thumb { margin-bottom: 1.1rem; }
+}
+
 /* Project screenshots inside popups: a taped print, like the wall. */
 .theme-studio .project-shot {
   display: block;

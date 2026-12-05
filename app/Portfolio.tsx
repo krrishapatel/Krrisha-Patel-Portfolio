@@ -1554,7 +1554,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             </div>
 
                 <div className="space-y-8">
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('pgx-record')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('pgx-record')}>
+                <img className="project-thumb" src="/projects/thumbs/pgx-record.webp" alt="terminal output of the pharmacogenomic record tool" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Pharmacogenomic Record</h3>
                 </div>
@@ -1572,7 +1573,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('exchange-simulator')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('exchange-simulator')}>
+                <img className="project-thumb" src="/projects/thumbs/exchange-simulator.webp" alt="exchange simulator dashboard" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
@@ -1590,7 +1592,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('excel-diff')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('excel-diff')}>
+                <img className="project-thumb" src="/projects/thumbs/excel-diff.webp" alt="two workbooks compared side by side" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Excel Workbook Diff</h3>
                 </div>
@@ -1607,9 +1610,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('doctoapi')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('doctoapi')}>
+                <img className="project-thumb" src="/projects/thumbs/doc-to-api.webp" alt="a pdf turned into an inferred schema" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Doc To Api</h3>
+                  <h3 className="section-heading text-2xl">Doc to API</h3>
                 </div>
                 <p className="body-text mb-3">
                   Upload any document, get a typed REST API. Infers the schema from a sample PDF instead of making you
@@ -1623,7 +1627,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('open-source')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('open-source')}>
+                <img className="project-thumb" src="/projects/thumbs/open-source-diff.webp" alt="diff of an open source fix" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
@@ -1640,7 +1645,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('arraydiff')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('arraydiff')}>
+                <img className="project-thumb" src="/projects/thumbs/arraydiff.webp" alt="arraydiff terminal output showing tan disagreeing with itself across memory layouts" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
@@ -1657,7 +1663,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                                                             <div className="interactive-card p-6" onClick={() => setSelectedProject('llm-optimizer')}>
+                                                             <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('llm-optimizer')}>
+                <img className="project-thumb" src="/projects/thumbs/llm-optimizer.webp" alt="model size and latency results" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">LLM Runtime Optimizer</h3>
                 </div>
@@ -1673,7 +1680,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                                                             <div className="interactive-card p-6" onClick={() => setSelectedProject('trading-simulator')}>
+                                                             <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-simulator')}>
+                <img className="project-thumb" src="/projects/thumbs/trading-dashboard.webp" alt="trading simulator dashboard" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Algorithmic Trading Simulator</h3>
                 </div>
@@ -1688,7 +1696,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                              <div className="interactive-card p-6" onClick={() => setSelectedProject('medical-llm')}>
+                              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('medical-llm')}>
+                <img className="project-thumb" src="/projects/thumbs/ragchat.webp" alt="ragchat answering with a page citation" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Ragchat</h3>
                 </div>
@@ -1704,7 +1713,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                              <div className="interactive-card p-6" onClick={() => setSelectedProject('equity-forecaster')}>
+                              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('equity-forecaster')}>
+                <img className="project-thumb" src="/projects/thumbs/blockhouse-impact.webp" alt="slippage against order size chart" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Order Book Market Impact</h3>
                 </div>
@@ -1720,7 +1730,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                              <div className="interactive-card p-6" onClick={() => setSelectedProject('trading-bot')}>
+                              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
+                <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
                 </div>
@@ -1735,7 +1746,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-                              <div className="interactive-card p-6" onClick={() => setSelectedProject('healthcare-analytics')}>
+                              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('healthcare-analytics')}>
+                <img className="project-thumb" src="/projects/thumbs/heart-disease.webp" alt="roc curve and feature importance" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Heart Disease AI Platform</h3>
                 </div>
@@ -1751,7 +1763,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('blobby')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('blobby')}>
+                <img className="project-thumb" src="/projects/thumbs/blobby.webp" alt="blobby the jelly blob on a mac desktop" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Blobby</h3>
                 </div>
@@ -1767,7 +1780,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedProject('music-finder')}>
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('music-finder')}>
+                <img className="project-thumb" src="/projects/thumbs/music-finder.webp" alt="song stuck in my head search page" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
                 </div>
@@ -2820,7 +2834,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/ArrayDiff ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -2849,7 +2863,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Blobby ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -2860,7 +2874,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
                 <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/music-finder.webp" alt="Song Stuck in My Head with lyric, description and hum search, and Bollywood results" width={1600} height={1254} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head with lyric, description and hum search, and Bollywood results" width={960} height={600} loading="lazy" />
                   <p>
                     For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
                   </p>
@@ -2869,13 +2883,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
+                      href="https://song-stuck-in-my-head.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm mr-6"
+                    >
+                      try it live ↗
+                    </a>
+                    <a
                       href="https://github.com/krrishapatel/Music-Finder-App"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Music-Finder-App ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -2922,7 +2945,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Pharmacogenomic-Record ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -2934,7 +2957,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Exchange Simulator</h2>
                 <div className="text-sm text-slate-400 mb-6">C++ • pybind11 • Gymnasium • React</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/exchange-simulator.webp" alt="Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1600} height={1352} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={880} height={550} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
                     matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
@@ -2959,7 +2982,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Exchange-Simulator ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -2971,7 +2994,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Excel Workbook Diff</h2>
                 <div className="text-sm text-slate-400 mb-6">React • TypeScript • SpreadJS ExcelIO</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/excel-diff.webp" alt="Two workbooks side by side with changed cells highlighted, and a table of each change with its percent change" width={1600} height={979} loading="lazy" />
+                  <img className="project-shot" src="/projects/demos/excel-diff-demo.webp" alt="Demo: Two workbooks side by side with changed cells highlighted, and a table of each change with its percent change" width={960} height={600} loading="lazy" />
                   <p>
                     Two of the most tedious tasks in tax preparation are comparing this year&apos;s workpapers against last
                     year&apos;s, and verifying that the numbers on the filed return actually match the workbook that
@@ -2996,7 +3019,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Excel-Diff-Tool ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3005,7 +3028,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {selectedProject === 'doctoapi' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Doc To Api</h2>
+                <h2 className="section-heading text-3xl mb-4">Doc to API</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • FastAPI • LLMs</div>
                 <div className="body-text leading-relaxed space-y-4">
                   <img className="project-shot" src="/projects/doc-to-api.webp" alt="An uploaded invoice PDF turned into an inferred nine field schema and the extracted JSON, from a real call to the infer endpoint" width={1600} height={740} loading="lazy" />
@@ -3027,7 +3050,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Doc-To-API ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3064,7 +3087,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3091,7 +3114,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Ragchat ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3120,7 +3143,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Blockhouse-Analysis ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3146,7 +3169,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/IMC-Prosperity2026 ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3175,7 +3198,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Heart-Disease-AI-Platform ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3204,7 +3227,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/LLM-Aware-Runtime-Optimizer ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
@@ -3233,7 +3256,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm"
                     >
-                      github.com/krrishapatel/Algorithmic-Trading-Simulator ↗
+                      github ↗
                     </a>
                   </div>
                 </div>
