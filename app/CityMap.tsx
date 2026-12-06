@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { CITIES } from './gallery-photos';
 
 // A rough, hand-drawn outline of the US with a pin for each city on the photos page.
@@ -36,6 +37,8 @@ const BEEN = [
 export const cityAnchor = (city: string) => `photos-${city}`;
 
 export default function CityMap() {
+  // The green dot tapped last shows its name (phones can't hover); tapping it again hides it.
+  const [shown, setShown] = useState<string | null>(null);
   const go = (city: string) =>
     document.getElementById(cityAnchor(city))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -44,7 +47,14 @@ export default function CityMap() {
       <path className="lens-map-land" d={LAND} />
       <path className="lens-map-sketch" d={SKETCH} />
       {BEEN.map((b) => (
-        <g key={b.name} className="lens-been" tabIndex={0} aria-label={`Been to ${b.name}`}>
+        <g
+          key={b.name}
+          className={`lens-been${shown === b.name ? ' is-on' : ''}`}
+          tabIndex={0}
+          aria-label={`Been to ${b.name}`}
+          onClick={() => setShown((n) => (n === b.name ? null : b.name))}
+        >
+          <circle className="lens-hit" cx={b.x} cy={b.y} r={40} />
           <circle cx={b.x} cy={b.y} r={9} />
           <text x={b.label[0]} y={b.label[1]} textAnchor={b.label[0] === b.x ? 'middle' : 'start'}>{b.name}</text>
         </g>

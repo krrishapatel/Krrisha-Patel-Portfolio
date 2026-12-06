@@ -972,11 +972,20 @@ html.theme-switching *::after {
 @media (min-width: 768px) { .lens-map { position: absolute; top: 1.5rem; right: 2rem; width: 17rem; margin: 0; } }
 .lens-map-land { fill: var(--paper-2); stroke: var(--chalk-2); stroke-width: 4; stroke-linejoin: round; }
 .lens-map-sketch { fill: none; stroke: var(--chalk-3); stroke-width: 1.2; opacity: .55; }
-.lens-been { outline: none; }
+.lens-been { outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lens-been circle { fill: var(--leaf); stroke: var(--paper); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
-.lens-been:hover circle, .lens-been:focus-visible circle { transform: scale(1.4); }
+.lens-been:focus-visible circle { transform: scale(1.4); }
 .lens-been text { font-family: 'Caveat', cursive; font-size: 52px; fill: var(--leaf); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
-.lens-been:hover text, .lens-been:focus-visible text { opacity: 1; }
+.lens-been:focus-visible text, .lens-been.is-on text { opacity: 1; }
+.lens-been.is-on circle { transform: scale(1.4); }
+.lens-been circle.lens-hit { fill: transparent; stroke: none; transform: none; }
+/* Hover only where there's a mouse: phones keep a tapped dot "hovered", so a second tap
+   couldn't hide its name. Hovering another dot hides the tapped one's, since some share a spot. */
+@media (hover: hover) {
+  .lens-been:hover text { opacity: 1; }
+  .lens-been:hover circle:not(.lens-hit) { transform: scale(1.4); }
+  .lens-map:has(.lens-been:hover) .lens-been.is-on:not(:hover) text { opacity: 0; }
+}
 .lens-pin { cursor: pointer; outline: none; }
 .lens-pin circle { fill: var(--ochre); stroke: var(--paper); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
 .lens-pin text { font-family: 'Caveat', cursive; font-size: 64px; fill: var(--chalk); transition: fill .2s ease; }
