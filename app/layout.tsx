@@ -67,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="text-slate-100 bg-slate-900">
+    <html lang="en" className="text-slate-100 bg-[#1b1815]">
       <body className="antialiased" suppressHydrationWarning={true}>
         <script
           type="application/ld+json"
