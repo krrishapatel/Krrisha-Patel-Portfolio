@@ -26,6 +26,9 @@
   background-size: 220px 220px;
 }
 .theme-studio .city-bg { display: none; }
+/* The page's own paper covers the grain everywhere, so it only ever showed through in the gap a
+   bounce-scroll opens past the top, as a darker, speckled strip. */
+div.theme-studio > .bg-pattern { display: none; }
 .theme-studio .sticker { color: var(--chalk-3); opacity: 0.35; }
 
 /* Nav and footer: quiet, lowercase, serif. */
@@ -1026,7 +1029,7 @@ html.theme-switching *::after {
 .lens-print:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 14px 30px rgba(0, 0, 0, .4); }
 .lens-print:focus-visible { outline: 2px solid var(--ochre); outline-offset: 4px; }
 .lens-print img, .lens-print video { display: block; width: 100%; height: auto; }
-.theme-light .lens-print { box-shadow: 0 6px 16px rgba(60, 50, 38, .22); }
+.theme-light .lens-print { background: #fffdf8; box-shadow: 0 6px 16px rgba(60, 50, 38, .22); }
 .lens-box {
   position: fixed;
   inset: 0;
