@@ -61,6 +61,16 @@ const PERSON = {
   sameAs: ['https://linkedin.com/in/krrishapatel', 'https://github.com/krrishapatel'],
 };
 
+// Tells Google what to call the site in search results. Without it Google guessed
+// "Vercel" from the domain.
+const WEBSITE = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Krrisha Patel',
+  alternateName: ['krrisha patel', 'Krrisha'],
+  url: `${SITE_URL}/`,
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -72,6 +82,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE) }}
         />
         {children}
       </body>
