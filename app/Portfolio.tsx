@@ -1412,7 +1412,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       feels ownership of anything.
                     </p>
                     <p>
-                      A student in rural Montana had nearly given up on healthcare because the only path
+                      One student had nearly given up on healthcare because the only path
                       she knew about was becoming a doctor. Through mentorship she ended up connected
                       to a biomedical engineer working on prosthetics. A first-generation student learned
                       her background was a perspective the field was short on.
@@ -1435,6 +1435,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       footer rather than after it, because that block carries the
                       card's rounded bottom corners. */}
                   <div className="venture-links">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedWork('p4m-case')}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      how i ran it →
+                    </button>
                     <a
                       href="https://linktr.ee/Passion4Med"
                       target="_blank"
@@ -1517,9 +1524,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       and family food traditions, and that kept happening. Food was the entry point.
                       The conversation underneath it was the real work.
                     </p>
-                    <p>
-                      I wound MetaHealth down in 2024.
-                    </p>
                   </div>
                   </div>
                 </div>
@@ -1531,6 +1535,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     In health tech, trust has to come first.
                   </p>
                   <div className="venture-links">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedWork('metahealth-case')}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      how i ran it →
+                    </button>
                     <a
                       href="https://linktr.ee/meta.health"
                       target="_blank"
@@ -2850,6 +2861,79 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
+            {selectedWork === 'p4m-case' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-1">Passion4Med</h2>
+                <p className="role-line body-text mb-6">how i ran it</p>
+                <div className="body-text leading-relaxed case-study">
+                  <section className="case-section">
+                    <div className="venture-lesson-label">the problem</div>
+                    <p>If your mom or uncle is a doctor, you absorb how medicine works without trying. You know shadowing exists, you know who to ask, and you know what a good application looks like. I didn&apos;t have that, and neither did most of the kids who found our Discord. Then COVID closed the few doors that were left, like hospital volunteering and in-person shadowing.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">who it was for</div>
+                    <p>It was for kids like me, at schools where nobody else wanted to go into medicine and often the first in their family to try. They came from five continents, and almost all of them opened with the same question: how do you actually get in?</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">the first version</div>
+                    <p>It started as a Discord server and a calendar I ran myself. I asked people what they were stuck on and turned every answer into a workshop. For shadowing, I cold emailed doctors and hospitals near me, and most of them either never wrote back or wrote back no. Every rejection meant rewriting the pitch one more time, until a few finally said yes.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">what broke</div>
+                    <p>The hardest part was keeping people. Everyone joined excited, but a few months in, people started going quiet. Nobody ever quit out loud. Their work just stopped showing up, and I usually only noticed when a deadline came and went with nothing in it.</p>
+                    <p>I also planned an event that almost nobody signed up for, and we had to cancel it, which stung.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">what i changed</div>
+                    <p>I wrote down every role, all the way to who logged whose hours, and put each team on the same monthly rhythm, with two ideas due at the start of the month and finished work due at the end. If someone missed it, their director messaged them directly to ask whether they still wanted to be there, and if they did, we helped them make it up. That way nobody could fade out without someone noticing.</p>
+                    <p>After the cancelled event, I stopped guessing what people wanted and started asking, both before events and in a short survey after every one. The surveys and our posts kept pointing at the same thing, which was that people wanted to hear from people. The posts that did best were one student or one professional telling their own story, so that&apos;s what we made more of.</p>
+                    <p>Mentorship kept coming up as the thing people wanted most, so it became a year-long program pairing 50+ high schoolers with professionals by shared interest. One of my favorite pairs was a high schooler and a medical student from the same cultural background, who bonded over what it&apos;s like to be the first in an immigrant family to try.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">how i measured it</div>
+                    <p>Member count was the number everyone asked about and the one I trusted least, since anyone can click join. I paid more attention to who came back a second time, what the surveys said, and whether a mentorship pair actually met, because a match on a spreadsheet only counts once two people get on a call.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">calls i&apos;d make again</div>
+                    <p>A company offered to sponsor a run of events if we worked their products into them. The money was tempting for a student org, and I still said no, because students came to us trusting what we told them and I wasn&apos;t going to trade that for a sponsorship.</p>
+                    <p>An hour before our biggest event of the year, my phone buzzed with a message saying the featured speaker couldn&apos;t make it. With hundreds of people already signed up, I just stared at the screen for a few seconds. Then I looked at who I already had, interns who had been with us for years and knew the material as well as any guest. We rebuilt the panel on the spot, with new questions scribbled on the back of a printout, and people stayed until the very end. The team carried that event, and that&apos;s when I knew Passion4Med could stand without me holding up every piece.</p>
+                  </section>
+                </div>
+              </div>
+            )}
+
+            {selectedWork === 'metahealth-case' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-1">MetaHealth</h2>
+                <p className="role-line body-text mb-6">how i ran it</p>
+                <div className="body-text leading-relaxed case-study">
+                  <section className="case-section">
+                    <div className="venture-lesson-label">the problem</div>
+                    <p>On my tennis team, a lot of how we talked about our bodies came down to comparing them to each other&apos;s. Online, the loudest voices about food were selling diet pills to teenagers. The facts about eating disorders were everywhere, but I couldn&apos;t find a single room where people actually talked about it.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">who it was for</div>
+                    <p>It was for teens and young adults who were tired of counting, and I mostly pictured girls like my teammates. Volunteers applied to help run it, and the workshops were open to anyone who wanted to come.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">the first version</div>
+                    <p>In my head it was a class. I&apos;d bring the nutrition facts, the warning signs, and a slide of resources, and people would leave knowing more. They did, for about a day. Something someone explains to you fades fast, but something you figure out yourself, you carry.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">what i changed</div>
+                    <p>So I stopped presenting and started cooking, and every workshop became a folding table covered in cutting boards and spice jars, with one meal we made together.</p>
+                    <p>At one of the first ones, a pot of chana masala turned into a full argument about cumin. One girl swore her grandmother never measured anything, another wanted exact teaspoons, and someone who pulled up a recipe on their phone got overruled immediately. By the time it was simmering, people who had walked in as strangers were arguing like cousins.</p>
+                    <p>That argument did more than any slideshow I could have made. Once people felt allowed to have opinions about cumin, the harder conversations followed, about the pressure to look a certain way, parents who meant well and said the wrong thing, and how tiring it is to count everything.</p>
+                    <p>Behind the scenes, as more volunteers joined, things started falling between people, so we set up weekly check-ins and gave every person one clear job.</p>
+                  </section>
+                  <section className="case-section">
+                    <div className="venture-lesson-label">how i measured it</div>
+                    <p>We counted workshops and views on our content, but the measure I trusted more was the noise level. A quiet room usually meant people were being polite, and a loud one meant they had stopped performing.</p>
+                  </section>
+                </div>
+              </div>
+            )}
+
             {selectedWork === 'richmond-quant' && (
               <div>
                 <h2 className="section-heading text-3xl mb-1">Richmond Quantitative Advisors</h2>
