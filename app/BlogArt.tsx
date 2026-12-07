@@ -11,7 +11,6 @@ export const ART: Record<string, { alt: string; cap: string; why: string; w: num
   'music-hard-drive': { why: 'loud in every direction, and somehow still in rhythm.', cap: 'improvisation no. 30 — kandinsky, 1913', alt: 'Vasily Kandinsky, Improvisation No. 30 (Cannons), 1913', w: 1200, h: 1206 },
   'origami-obsession': { why: 'a stillness that looks like it takes a lot of balance.', cap: 'cranes on snow-covered pine — hokusai, c. 1834', alt: 'Katsushika Hokusai, Cranes on Snow-Covered Pine, c. 1834', w: 644, h: 1400 },
   'three-businesses': { why: 'everything moving at once, and somehow it still makes something.', cap: 'the bewitched mill — franz marc, 1913', alt: 'Franz Marc, The Bewitched Mill, 1913', w: 968, h: 1400 },
-  'moms-coo': { why: 'loud without ever raising its voice.', cap: 'poppies and daisies — redon, c. 1867', alt: 'Odilon Redon, Flowers: Poppies and Daisies, c. 1867', w: 1200, h: 953 },
   'figure-drawing': { why: 'bold in every corner, nothing hedged.', cap: 'painting with green center — kandinsky, 1913', alt: 'Vasily Kandinsky, Painting with Green Center, 1913', w: 1200, h: 1117 },
   'head-vs-feet': { why: 'everything gone soft and blue, one small light still on.', cap: 'nocturne: blue and gold — whistler, 1872', alt: 'James McNeill Whistler, Nocturne: Blue and Gold—Southampton Water, 1872', w: 1200, h: 793 },
   'bead-collection': { why: 'colour drifting loose, like it fell off something brighter.', cap: 'flower clouds — redon, c. 1903', alt: 'Odilon Redon, Flower Clouds, c. 1903', w: 1200, h: 995 },
