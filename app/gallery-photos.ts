@@ -16,7 +16,7 @@ export const GALLERY = [
   { id: "seattle-from-above-b", city: "seattle", date: "2026-07", place: "south lake union", alt: "Glass towers under heavy gray clouds, the Space Needle and mountains in the distance", w: 540, h: 720 },
   { id: "space-needle", city: "seattle", date: "2026-06", place: "space needle", alt: "The Space Needle rising above dark green trees", w: 540, h: 720 },
   { id: "spheres-b", city: "seattle", date: "2026-08", place: "the spheres", alt: "Inside the Amazon Spheres, a glass dome full of plants", w: 540, h: 720 },
-  { id: "sf-bay-light", city: "sf", date: "2026-07", place: "sf bay", alt: "Sun glittering on dark water in the bay", w: 540, h: 720 },
+  { id: "sf-bay-light", city: "sf", date: "2026-07", place: "bay", alt: "Sun glittering on dark water in the bay", w: 540, h: 720 },
   { id: "golden-gate", city: "sf", date: "2026-07", place: "golden gate", alt: "The Golden Gate Bridge over blue water", w: 540, h: 720 },
   { id: "lake-22-trail", city: "seattle", date: "2026-06", place: "trail to lake 22", alt: "A small waterfall in a green forest", w: 540, h: 720 },
   { id: "lake-22-above-b", city: "seattle", date: "2026-06", place: "lake 22", alt: "Lake 22 seen from a rock field, with forested slopes around it", w: 540, h: 720 },
@@ -42,7 +42,7 @@ export const GALLERY = [
   { id: "midtown", city: "nyc", date: "2024-07", place: "midtown at blue hour", alt: "Midtown and the Empire State Building at blue hour from above", w: 720, h: 540 },
   { id: "tennis-sunset-v2", city: "jersey", date: "2022-10", place: "after winning counties", alt: "A pink sunset over the tennis courts", w: 720, h: 540 },
   { id: "jersey-shore", city: "jersey", date: "2022-05", place: "asbury park", alt: "The beach and ocean at Asbury Park", w: 720, h: 480 },
-  { id: "donuts", city: "philly", date: "2025-05", place: "donut case", alt: "A bakery case of colorful glazed donuts", w: 540, h: 720 },
+  { id: "donuts", city: "philly", date: "2025-05", place: "donuts", alt: "A bakery case of colorful glazed donuts", w: 540, h: 720 },
 ] as const;
 
 // Hikes that sit together in their own row at the bottom of their city.

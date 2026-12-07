@@ -55,21 +55,14 @@ export const BLOG_POSTS: { slug: string; title: string; date: string; excerpt: s
     title: "what i learned from building 3 businesses before 18",
     date: '2025-06-27',
     excerpt:
-      "my first \"business\" was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i'd spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just...",
-  },
-  {
-    slug: 'moms-coo',
-    title: "the summer i became my mom's unofficial coo",
-    date: '2025-06-14',
-    excerpt:
-      "in middle school i noticed my mom's salon losing regulars to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, with inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.",
+      "my first \"business\" was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, mini furniture, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i'd spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just...",
   },
   {
     slug: 'figure-drawing',
     title: "the hesitation in my strokes",
     date: '2025-05-30',
     excerpt:
-      "i'd been going to the same art studio for five years, but this workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i'd even set up mine.",
+      "i'd been going to the same art studio for five years when my teacher picked me for a workshop with artists from all over the state. i walked in and everyone was older than me, better than me, and already working. their easels were covered in sketches before i'd even figured out where to put mine.",
   },
   {
     slug: 'head-vs-feet',
