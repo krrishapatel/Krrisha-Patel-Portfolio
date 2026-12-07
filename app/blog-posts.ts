@@ -13,7 +13,7 @@ export const BLOG_POSTS: { slug: string; title: string; date: string; excerpt: s
     title: "the gap between deciding and doing",
     date: '2026-11-21',
     excerpt:
-      "i've been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn't happen. i'm not scared of running. i'm scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.",
+      "i've been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn't happen. the worst part is how sure i am every time. lying in bed, i'm completely convinced. shoes by the door, route picked, 100% happening. then morning me wakes up and acts like she never agreed to any of it. i'm not scared of running. i'm scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.",
   },
   {
     slug: 'threading-lady',
