@@ -15,7 +15,6 @@ export const ART: Record<string, { alt: string; cap: string; why: string; w: num
   'figure-drawing': { why: 'bold in every corner, nothing hedged.', cap: 'painting with green center — kandinsky, 1913', alt: 'Vasily Kandinsky, Painting with Green Center, 1913', w: 1200, h: 1117 },
   'head-vs-feet': { why: 'everything gone soft and blue, one small light still on.', cap: 'nocturne: blue and gold — whistler, 1872', alt: 'James McNeill Whistler, Nocturne: Blue and Gold—Southampton Water, 1872', w: 1200, h: 793 },
   'bead-collection': { why: 'colour drifting loose, like it fell off something brighter.', cap: 'flower clouds — redon, c. 1903', alt: 'Odilon Redon, Flower Clouds, c. 1903', w: 1200, h: 995 },
-  'linear-b': { why: 'so simple it feels like it\u2019s hiding something.', cap: 'female figure — cycladic, 2600–2400 bce', alt: 'Statuette of a Female Figure, Cycladic, 2600–2400 BCE', w: 1120, h: 1400 },
 };
 
 export default function BlogArt({ id }: { id: string }) {
