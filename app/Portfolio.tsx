@@ -2029,11 +2029,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'start-over' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">i don&apos;t update things, i start over</h2>
-                      <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 5 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 4 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don&apos;t fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you&apos;re reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says &quot;portfolio complete revamp,&quot; which might be the most honest sentence i&apos;ve ever typed.</p>
                         <p>for a long time i assumed this was just impatience. my mom has watched me delete a version of something that worked perfectly fine and asked, very calmly, if something broke. nothing broke. then i found out most people have the opposite problem. in a 2021 study, researchers asked people to fix a little lego structure so a roof could sit safely over a figure. every brick they added cost them money, and the easiest fix was to take one brick away. most people added bricks anyway. across a whole set of puzzles, the pattern held: when we try to make something better, our brains reach for adding, and taking things away barely crosses our minds. i read that and felt weirdly proud. my instinct is to take away everything.</p>
-                        <p>which is basically what updating is. a patch on a patch on a patch. and there&apos;s a reason it&apos;s so hard to see past the patches. it&apos;s called the einstellung effect. in a classic experiment from the 1940s, people solved a run of water jar puzzles with one long formula. then they got puzzles that had a two-step shortcut, and most of them kept using the long formula anyway. some couldn&apos;t solve a puzzle at all when only the simple answer worked. once your brain has a way of doing something, it quietly stops looking for other ways.</p>
+                        <p>which is basically what updating is. a patch on a patch on a patch. and there&apos;s a reason it&apos;s so hard to see past the patches. psychologists call it the einstellung effect: once your brain has a way of doing something, it quietly stops looking for other ways.</p>
                         <p>the part that gets me is a chess study that tracked experts&apos; eyes. the players said they were searching for a better move than the one they already knew. their eyes said otherwise: they kept drifting back to the familiar move, over and over, while they were convinced they were looking elsewhere. origami taught me a version of this when i was eight. once you crease a sheet, you can flatten it all you want, but the paper remembers. the old line is always there, quietly pulling every new fold back toward it. you don&apos;t fix a bad crease. you grab a new square.</p>
                         <p>that&apos;s exactly what happens when i try to update this site. i open the old code and all i can see is the old layout. every idea i have comes out shaped like what&apos;s already there. a blank file is the only way i&apos;ve found to stop staring at the move i already know.</p>
                         <p>the annoying part is that a blank file only works on websites. real life doesn&apos;t come with one. when i mess something up, say the wrong thing, bomb something i prepared for, make a call that looks obviously wrong a week later, my first instinct is the same one i have with code: tear it down and start over. except i can&apos;t. so instead i replay it. what if i&apos;d said it differently. what if i&apos;d known that one thing before i walked in. i would&apos;ve nailed it, obviously.</p>
@@ -2044,10 +2044,44 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       </div>
                     </div>
                   )}
+                  {selectedBlog === 'rewiring-notes' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">the gap between deciding and doing</h2>
+                      <div className="text-sm text-slate-400 mb-6">November 14, 2026 • 4 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.</p>
+                        <p>psychologists have a name for the space between deciding and doing: the intention-action gap. the more i read about it, the more i realized it explains way more of my life than running. waking up at 8. starting the thing instead of planning the thing. that delay between ambition and the first boring step is where most of my plans quietly go to die.</p>
+                        <p>the running part, at least, has a name too. it&apos;s called the spotlight effect. in one study, college students had to walk into a room wearing a barry manilow t-shirt (deeply embarrassing, apparently) and guess how many people noticed. they guessed about half. the real number was closer to a quarter. we all walk around like we&apos;re center stage, when everyone else is busy starring in their own thing. nobody on the sidewalk is thinking about my running form. they&apos;re thinking about their own.</p>
+                        <p>i don&apos;t like being seen in the middle of becoming something. i like showing up finished. running in public means being visibly bad at something, in daylight, in front of strangers, and some part of me would rather never start than get caught halfway. but halfway is where everyone actually lives. every person who looks finished was red-faced on some sidewalk once.</p>
+                        <p>the part that actually scared me was a line i typed into my notes app at 1am: every time you say you&apos;ll do something and don&apos;t, you&apos;re teaching yourself that your own word is cheap. there&apos;s research behind that one too. self-perception theory says we figure out who we are partly by watching what we do, the same way we&apos;d size up a stranger. so if i keep watching myself not go on the run, my brain doesn&apos;t conclude &quot;she&apos;s busy.&quot; it concludes &quot;she doesn&apos;t actually do the things she says.&quot; eventually your plans stop motivating you, because some part of you knows they aren&apos;t real.</p>
+                        <p>the fix isn&apos;t more motivation. the brain rewards repetition, not intention, so wanting an outcome means nothing until you repeat the behavior attached to it. one trick that actually holds up in studies is an implementation intention: instead of &quot;i&apos;ll run more,&quot; you decide &quot;when my alarm goes off at 8, i put on my shoes.&quot; an if-then rule, specific enough that future me doesn&apos;t have to make a decision, just follow it. so that&apos;s the experiment. up at 8 every day for one week. not 5am, not a whole new personality, just 8. if it doesn&apos;t work after that, fine. but i do the week.</p>
+                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about, partly because i play and i&apos;ve felt it from the wrong side of the net. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. i am not there yet. i&apos;m still the one watching the ball go past me, mid-thought. but that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
+                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. that one&apos;s going to be the hardest for me. my phone has never once let me be bored. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
+                        <p>week one of 8am starts now. if you see someone jogging slowly and trying very hard to look casual, no you didn&apos;t.</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedBlog === 'threading-lady' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">everyone tells the threading lady everything</h2>
+                      <div className="text-sm text-slate-400 mb-6">October 19, 2026 • 3 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter just got engaged to a guy nobody likes. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and doesn&apos;t call anymore. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.</p>
+                        <p>my mom runs a threading salon. if you&apos;ve never had it done, here&apos;s the setup: you lean back, close your eyes, hold your own skin tight, and someone leans in a few inches from your face with a twisted piece of thread. it stings. your eyes water. and that, apparently, is exactly when people start talking.</p>
+                        <p>there&apos;s a reason it works. harvard researchers diana tamir and jason mitchell scanned people&apos;s brains while they talked about themselves versus about other people, and talking about yourself lit up the same reward areas that respond to food and money. then they offered small payments to answer questions about other people instead, and people gave up about a sixth of what they could have earned just to keep talking about themselves. being heard is something your brain will literally pay for.</p>
+                        <p>then there&apos;s the touch. in a 1984 study, waitresses lightly touched some customers on the hand or shoulder for barely a second while handing back their change. those customers tipped noticeably more, from a touch so quick most of them probably never registered it. careful hands make people trust you before they&apos;ve decided to. threading is ten straight minutes of someone&apos;s hands on your face. eyes closed, so nobody watches you say it. a timer, because the appointment ends whether the conversation does or not. and a person who won&apos;t tell your sister. the chair is almost built for confession.</p>
+                        <p>but the part i think about most is my mom. her english isn&apos;t perfect, and she&apos;ll be the first to tell you that. when i asked her what the salon taught her, i expected something about running a business. she said communicating. learning to talk to all kinds of people, every single day, without perfect words.</p>
+                        <p>and my mom does not do quiet. she talks the whole appointment, about her day, her opinions, and, very often, me. there are women out there who know way more about my life than i&apos;d like, and i&apos;ve never met them. for a while i assumed all that talking was the opposite of listening. then i read about a 1997 study by the psychologist arthur aron. he paired up strangers and had them take turns answering more and more personal questions for 45 minutes. those pairs ended up feeling far closer than pairs who made small talk for the same amount of time. two of his participants supposedly ended up getting married. the closeness came from the trade: you go, then i go. my mom has been running that experiment for years. she gives a little of her life, the woman in the chair gives a little back, and ten minutes later they&apos;re both in it.</p>
+                        <p>so the stories go both ways. i come home to stories about other people&apos;s daughters, and somewhere, some girl is hearing a story about me.</p>
+                        <p>growing up on a hundred secondhand stories changed how i see strangers. a woman would leave the salon checking her brows in the car mirror, and that night at the kitchen table i&apos;d find out she was planning a wedding, or waiting on test results, or missing a daughter who stopped calling. nobody passing her in the parking lot would have guessed any of it. so now when a stranger is rude to me, cuts me off, snaps at a cashier, sighs loudly behind me in a long line, i try to picture the version of their day my mom would have heard.</p>
+                      </div>
+                    </div>
+                  )}
                   {selectedBlog === 'night-before' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">i like the night before more than the actual thing</h2>
-                      <div className="text-sm text-slate-400 mb-6">November 14, 2026 • 4 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">September 12, 2026 • 4 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
                         <p>this started way before i had words for it. swim meets were the first version. i swam from elementary all the way through high school, and i honestly couldn&apos;t tell you how most of those races went. what i remember is the night before: bag packed by the door, goggles checked twice, lying in bed replaying the start until i&apos;d already won it a few times. the race itself was over in about a minute. the night before lasted hours, and it was always the better event.</p>
@@ -2060,27 +2094,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       </div>
                     </div>
                   )}
-                  {selectedBlog === 'rewiring-notes' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">the gap between deciding and doing</h2>
-                      <div className="text-sm text-slate-400 mb-6">October 19, 2026 • 4 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.</p>
-                        <p>psychologists have a name for the space between deciding and doing: the intention-action gap. the more i read about it, the more i realized it explains way more of my life than running. waking up at 8. starting the thing instead of planning the thing. that delay between ambition and the first boring step is where most of my plans quietly go to die.</p>
-                        <p>the running part, at least, has a name too. it&apos;s called the spotlight effect. in one study, college students had to walk into a room wearing a barry manilow t-shirt (deeply embarrassing, apparently) and guess how many people noticed. they guessed about half. the real number was closer to a quarter. we all walk around like we&apos;re center stage, when everyone else is busy starring in their own thing. nobody on the sidewalk is thinking about my running form. they&apos;re thinking about their own.</p>
-                        <p>the part that actually scared me was a line i typed into my notes app at 1am: every time you say you&apos;ll do something and don&apos;t, you&apos;re teaching yourself that your own word is cheap. there&apos;s research behind that one too. self-perception theory says we figure out who we are partly by watching what we do, the same way we&apos;d size up a stranger. so if i keep watching myself not go on the run, my brain doesn&apos;t conclude &quot;she&apos;s busy.&quot; it concludes &quot;she doesn&apos;t actually do the things she says.&quot; eventually your plans stop motivating you, because some part of you knows they aren&apos;t real.</p>
-                        <p>the fix isn&apos;t more motivation. the brain rewards repetition, not intention, so wanting an outcome means nothing until you repeat the behavior attached to it. one trick that actually holds up in studies is an implementation intention: instead of &quot;i&apos;ll run more,&quot; you decide &quot;when my alarm goes off at 8, i put on my shoes.&quot; an if-then rule, specific enough that future me doesn&apos;t have to make a decision, just follow it. so that&apos;s the experiment. up at 8 every day for one week. not 5am, not a whole new personality, just 8. if it doesn&apos;t work after that, fine. but i do the week.</p>
-                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about, partly because i play and i&apos;ve felt it from the wrong side of the net. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. i am not there yet. i&apos;m still the one watching the ball go past me, mid-thought. but that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
-                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. that one&apos;s going to be the hardest for me. my phone has never once let me be bored. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
-                        <p>week one of 8am starts now. if you see someone jogging slowly and trying very hard to look casual, no you didn&apos;t.</p>
-                      </div>
-                    </div>
-                  )}
 
                   {selectedBlog === 'music-hard-drive' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">my brain has a separate hard drive for music</h2>
-                      <div className="text-sm text-slate-400 mb-6">September 12, 2026 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">July 20, 2025 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits, including the parts in hindi i definitely could not translate for you. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.</p>
                         <p>for a long time i thought that was just me being weird. turns out music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
@@ -2096,7 +2114,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'origami-obsession' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the origami obsession that started with a paper tractor</h2>
-                      <div className="text-sm text-slate-400 mb-6">July 20, 2025 • 2 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">July 8, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.</p>
                         <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was gone. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents eventually started buying me actual origami paper, mostly in self defense.</p>
@@ -2111,14 +2129,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'three-businesses' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">what i learned from building 3 businesses before 18</h2>
-                      <div className="text-sm text-slate-400 mb-6">July 8, 2025 • 2 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 30, 2025 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just sits there looking cute. five dollars a piece, to kids who thought i was some kind of paper wizard. it wasn&apos;t really a business, but it taught me something i didn&apos;t appreciate until later: people will pay for things that feel made for them, not just useful.</p>
                         <p>the second one was in middle school. i built a platform to connect high schoolers with university professors for research. i was convinced this was genius. students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors are and how terrifying it is for a fourteen year old to cold email a phd asking for their time. maybe three professors replied out of five hundred emails. the platform mostly just sat there.</p>
                         <p>years later i learned the name for what killed it: the cold start problem. any marketplace with two sides has it. students only show up if there are professors, and professors only bother if there are students worth their time, so on day one, with zero of either, nobody has a reason to go first. apps like uber famously paid drivers to sit around before there were riders, just to fake that first side into existing. i was a fourteen year old with a gmail account trying to will both sides into existence at once. three out of five hundred was honestly generous.</p>
                         <p>the third one actually made real money, weirdly. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
                         <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix exactly that spot for the next round. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
-                        <p>three completely different scales, and the same lesson every time. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
+                        <p>three completely different scales, and i think i was asking the same question every time without knowing it: can i make something that makes someone else&apos;s day better, and can i tell when it does? the answer always came the same way. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
                       </div>
                     </div>
                   )}
@@ -2126,7 +2144,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'moms-coo' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the summer i became my mom&apos;s unofficial coo</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 30, 2025 • 2 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 18, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>in middle school i noticed my mom&apos;s salon losing regulars to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, with inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.</p>
                         <p>so i appointed myself unofficial coo of a one woman salon, despite not knowing a single line of code or having any business background whatsoever.</p>
@@ -2143,7 +2161,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'figure-drawing' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the figure drawing workshop that taught me more than any cs class</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 18, 2025 • 2 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">June 5, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i&apos;d been going to the same art studio for five years, but this workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.</p>
                         <p>the instructor, an artist named mog, came around giving feedback. when he got to me, i&apos;d barely started, a page of hesitant, unsure lines. he studied it for a minute and said &quot;you have the foundation, but there&apos;s hesitancy in your strokes. art is about boldness, trusting your instincts.&quot; i felt even more insecure hearing that.</p>
@@ -2158,7 +2176,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'head-vs-feet' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">the four hour debate about whether our head grows faster than our feet</h2>
-                      <div className="text-sm text-slate-400 mb-6">June 5, 2025 • 2 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">May 22, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.</p>
                         <p>i took the biology angle, citing how bone and muscle development change through childhood. my brother went full physics, something about center of gravity and relativity that honestly still doesn&apos;t make sense to me. we pulled up actual studies. we brought in our parents as judges. nobody technically won, but we both walked away slightly more informed and significantly more stubborn.</p>
@@ -2172,27 +2190,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'bead-collection' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">why i collect beads off the floor at every cultural event</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 22, 2025 • 1 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">May 9, 2025 • 1 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.</p>
                         <p>it started when i was five, mesmerized by how they caught the light under the party lights. i started collecting them, tiny handfuls at a time, and stashing them in an old phone pouch my mom gave me. i have hundreds now, sorted loosely by color, with no real system beyond &quot;this one is pretty.&quot;</p>
                         <p>i use them for everything. i&apos;ve glued them onto homemade circuit bracelets, added them to a 3d printed coral reef project, and scattered them across a mini wind powered car i built for a physics assignment, purely because plain metal looked boring. every random engineering project i make ends up slightly more sparkly than it needs to be.</p>
                         <p>it turns out there&apos;s an argument that this isn&apos;t just vanity. designers talk about the aesthetic-usability effect: people consistently rate good looking things as easier to use, even when they work exactly the same. in one early study with atm screens, the layouts people found prettier were also the ones they judged more usable. we trust things more when someone obviously cared about them.</p>
                         <p>my family thinks it&apos;s a little strange that i still do this in college. i think it&apos;s less about the beads and more about refusing to let any project be purely functional. if i&apos;m going to build something, it might as well also be a little bit beautiful, even if nobody ever notices the tiny crystal glued to the corner of a breadboard.</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {selectedBlog === 'linear-b' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">the summer i tried to decode a language nobody speaks anymore</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 9, 2025 • 2 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>i got weirdly obsessed with linear b for a few weeks last year. it&apos;s a script from bronze age greece, and it took decades for the people who study ancient languages to crack it. i have zero formal training in any of that. i just found it fascinating that people used to write in symbols everyone forgot how to read for thousands of years.</p>
-                        <p>i spent way too many nights trying to understand how its syllables worked, comparing it to how modern languages encode meaning, basically treating it like a puzzle instead of a school subject. i wasn&apos;t trying to become an expert. i just liked pattern matching against something genuinely ancient and mysterious.</p>
-                        <p>what hooked me was realizing decipherment is reverse engineering with zero documentation. no api reference, no comments in the code, just thousands of symbols and the assumption that whoever wrote them was trying to say something logical. michael ventris, who finally cracked it in the 1950s, wasn&apos;t even a professional linguist. he was an architect who&apos;d been obsessed with it since he was a teenager. and the twist made everyone&apos;s jaw drop: it was an early form of greek, which is the one thing most experts, including him, had assumed it wasn&apos;t.</p>
-                        <p>he also didn&apos;t do it alone. a classicist named alice kober spent years building the groundwork by hand, tracking how symbols changed at the ends of words on thousands of handmade index cards, some cut from the backs of old greeting cards because paper was scarce after the war. she died in 1950, two years before the breakthrough her work made possible. i think about her a lot more than i think about him.</p>
-                        <p>there&apos;s a psychology theory that explains why i couldn&apos;t put it down. george loewenstein calls it the information gap: curiosity spikes when you know just enough to notice exactly what you don&apos;t know, and that gap starts to feel like an itch. i never got close to reading linear b. but it taught me that some of the best problems have no practical use at all. you solve them because not knowing bothers you more than anything else could.</p>
                       </div>
                     </div>
                   )}
@@ -2216,20 +2220,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don&apos;t fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you&apos;re reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says &quot;portfolio complete revamp,&quot; which might be the most honest sentence i&apos;ve ever typed.
                 </p>
                 <div className="card-foot">
-                  <span>5 min read</span>
-                  <span className="card-foot-more" aria-hidden="true">read →</span>
-                </div>
-              </div>
-
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('night-before')}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">i like the night before more than the actual thing</h3>
-                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">November 14, 2026</span>
-                </div>
-                <p className="body-text leading-relaxed mb-4">
-                  my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.
-                </p>
-                <div className="card-foot">
                   <span>4 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
@@ -2238,7 +2228,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('rewiring-notes')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the gap between deciding and doing</h3>
-                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">October 19, 2026</span>
+                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">November 14, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.
@@ -2249,10 +2239,37 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
 
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('threading-lady')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">everyone tells the threading lady everything</h3>
+                  <span className="text-sm text-slate-400 bg-rose-900/50 px-3 py-1 rounded-full">October 19, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter just got engaged to a guy nobody likes. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and doesn&apos;t call anymore. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.
+                </p>
+                <div className="card-foot">
+                  <span>3 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('night-before')}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="section-heading text-2xl">i like the night before more than the actual thing</h3>
+                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">September 12, 2026</span>
+                </div>
+                <p className="body-text leading-relaxed mb-4">
+                  my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.
+                </p>
+                <div className="card-foot">
+                  <span>4 min read</span>
+                  <span className="card-foot-more" aria-hidden="true">read →</span>
+                </div>
+              </div>
+
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('music-hard-drive')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">my brain has a separate hard drive for music</h3>
-                  <span className="text-sm text-slate-400 bg-cyan-900/50 px-3 py-1 rounded-full">September 12, 2026</span>
+                  <span className="text-sm text-slate-400 bg-cyan-900/50 px-3 py-1 rounded-full">July 20, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   i could not tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.
@@ -2266,7 +2283,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('origami-obsession')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the origami obsession that started with a paper tractor</h3>
-                  <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">July 20, 2025</span>
+                  <span className="text-sm text-slate-400 bg-green-900/50 px-3 py-1 rounded-full">July 8, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.
@@ -2280,13 +2297,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('three-businesses')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">what i learned from building 3 businesses before 18</h3>
-                  <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">July 8, 2025</span>
+                  <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full">June 30, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just...
                 </p>
                 <div className="card-foot">
-                  <span>2 min read</span>
+                  <span>3 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2294,7 +2311,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('moms-coo')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the summer i became my mom&apos;s unofficial coo</h3>
-                  <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">June 30, 2025</span>
+                  <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">June 18, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   in middle school i noticed my mom&apos;s salon losing regulars to competitors with slick websites. she kept every appointment in a paper notebook, split between gujarati and english, with inventory counts and expenses scribbled in the margins, because building anything digital had never felt like an option for her.
@@ -2308,7 +2325,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('figure-drawing')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the figure drawing workshop that taught me more than any cs class</h3>
-                  <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">June 18, 2025</span>
+                  <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">June 5, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   i&apos;d been going to the same art studio for five years, but this workshop felt different. my art teacher had picked me to join a session with experienced artists from around the state, most of them way older, way more skilled, easels already covered in intricate sketches before i&apos;d even set up mine.
@@ -2322,7 +2339,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('head-vs-feet')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">the four hour debate about whether our head grows faster than our feet</h3>
-                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">June 5, 2025</span>
+                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">May 22, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.
@@ -2336,27 +2353,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('bead-collection')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">why i collect beads off the floor at every cultural event</h3>
-                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">May 22, 2025</span>
+                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">May 9, 2025</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
                   i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.
                 </p>
                 <div className="card-foot">
                   <span>1 min read</span>
-                  <span className="card-foot-more" aria-hidden="true">read →</span>
-                </div>
-              </div>
-
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('linear-b')}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">the summer i tried to decode a language nobody speaks anymore</h3>
-                  <span className="text-sm text-slate-400 bg-indigo-900/50 px-3 py-1 rounded-full">May 9, 2025</span>
-                </div>
-                <p className="body-text leading-relaxed mb-4">
-                  i got weirdly obsessed with linear b for a few weeks last year. it&apos;s a script from bronze age greece, and it took decades for the people who study ancient languages to crack it. i have zero formal training in any of that. i just found it fascinating that people used to write in symbols everyone forgot how to read for thousands of years.
-                </p>
-                <div className="card-foot">
-                  <span>2 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>

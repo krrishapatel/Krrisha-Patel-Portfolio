@@ -2444,16 +2444,6 @@ export const CORPUS: Entry[] = [
     a: 'whether cereal is a soup, whether a hot dog is a sandwich. i argue from studies, he argues from first principles. nobody has ever won.',
   },
   {
-    id: 'linear-b',
-    category: 'personal',
-    q: 'what is the weirdest thing you got obsessed with?',
-    alt: [
-      'linear b', 'ancient scripts', 'deciphering scripts',
-      'undeciphered script', 'weirdest obsession',
-    ],
-    a: 'linear b, a bronze age script nobody has fully deciphered. it is reverse engineering with zero documentation, which is the most appealing possible version of a puzzle.',
-  },
-  {
     id: 'self-doubt',
     category: 'personal',
     q: 'how do you deal with feeling out of your depth?',
