@@ -1077,6 +1077,15 @@ a:focus-visible {
   border-top: 1px solid rgb(51 65 85 / 0.7);
 }
 
+/* "how i ran it" modals for the ventures: labelled sections, one beat each. */
+.case-study .case-section + .case-section {
+  margin-top: 1.75rem;
+}
+
+.case-study .case-section p + p {
+  margin-top: 0.75rem;
+}
+
 /* Boot intro overlay */
 .intro-overlay {
   position: fixed;
