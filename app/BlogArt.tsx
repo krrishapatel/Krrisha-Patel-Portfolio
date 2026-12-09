@@ -7,6 +7,8 @@ import React from 'react';
 export const ART: Record<string, { alt: string; cap: string; why: string; w: number; h: number }> = {
   'start-over': { why: 'everything a little loose, and somehow it still holds.', cap: 'fishing in spring — van gogh, 1887', alt: 'Vincent van Gogh, Fishing in Spring, the Pont de Clichy (Asnières), 1887', w: 1164, h: 972 },
   'night-before': { why: 'the lamps aren\u2019t on yet, and everything\u2019s waiting for them.', cap: 'terrace at montmartre — van gogh, 1887', alt: 'Vincent van Gogh, Terrace and Observation Deck at the Moulin de Blute-Fin, Montmartre, 1887', w: 1062, h: 1400 },
+  'threading-lady': { why: 'everyone under their own umbrella, each in the middle of their own day.', cap: 'paris street; rainy day — caillebotte, 1877', alt: 'Gustave Caillebotte, Paris Street; Rainy Day, 1877', w: 1200, h: 932 },
+  'born-into-it': { why: 'it looks still, but everything’s floating on something deeper.', cap: 'water lilies — monet, 1906', alt: 'Claude Monet, Water Lilies, 1906', w: 1200, h: 1153 },
   'rewiring-notes': { why: 'everything half there, still coming out of the fog.', cap: 'morning mist — hiroshige, c. 1833', alt: 'Utagawa Hiroshige, Mishima: Morning Mist, c. 1833', w: 1200, h: 769 },
   'music-hard-drive': { why: 'loud in every direction, and somehow still in rhythm.', cap: 'improvisation no. 30 — kandinsky, 1913', alt: 'Vasily Kandinsky, Improvisation No. 30 (Cannons), 1913', w: 1200, h: 1206 },
   'origami-obsession': { why: 'a stillness that looks like it takes a lot of balance.', cap: 'cranes on snow-covered pine — hokusai, c. 1834', alt: 'Katsushika Hokusai, Cranes on Snow-Covered Pine, c. 1834', w: 644, h: 1400 },

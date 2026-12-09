@@ -1,5 +1,6 @@
 import './global.css'
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { META, OG_IMAGE, SITE_URL } from './sections'
 
 // Defaults for the whole site. Each section overrides title, description and
@@ -96,6 +97,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE) }}
         />
         {children}
+        {/* Page views, referrers and countries, in the Vercel dashboard's Analytics tab. No cookies. */}
+        <Analytics />
       </body>
     </html>
   )
