@@ -78,6 +78,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="text-slate-100 bg-[#1b1815]">
+      <head>
+        {/* Fonts load from <head> as one request. They used to be six @imports
+            inside the CSS, which the browser can only discover after the CSS
+            itself arrives, one extra round trip each before any text drew. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Caveat:wght@400..700&display=swap" />
+      </head>
       <body className="antialiased" suppressHydrationWarning={true}>
         <script
           type="application/ld+json"

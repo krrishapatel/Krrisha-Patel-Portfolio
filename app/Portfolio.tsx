@@ -334,6 +334,18 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   }, []);
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  // Escape closes whichever modal is open, the way a dialog is expected to.
+  useEffect(() => {
+    if (!selectedBlog && !selectedWork && !selectedProject) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setSelectedBlog(null);
+      setSelectedWork(null);
+      setSelectedProject(null);
+    };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [selectedBlog, selectedWork, selectedProject]);
   const [isHovering, setIsHovering] = useState(false);
   // The cursor ring is moved by writing to the DOM node directly. Holding its
   // position in state re-rendered this whole component on every mousemove.
@@ -1052,7 +1064,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'work' && (
           <div className="section-scope section-scope-work max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
-              <h2 className="section-heading section-head-title text-5xl">WORK</h2>
+              <h1 className="section-heading section-head-title text-5xl">WORK</h1>
               <p className="body-text section-head-sub">professional experience & leadership</p>
             </header>
             
@@ -1337,7 +1349,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'ventures' && (
           <div className="section-scope section-scope-ventures max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
-              <h2 className="section-heading section-head-title text-5xl">VENTURES</h2>
+              <h1 className="section-heading section-head-title text-5xl">VENTURES</h1>
               <p className="body-text section-head-sub">orgs i founded &amp; ran</p>
             </header>
 
@@ -1561,7 +1573,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'projects' && (
           <div className="section-scope section-scope-projects max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
-              <h2 id="projects-heading" className="section-heading section-head-title text-5xl">PROJECTS</h2>
+              <h1 id="projects-heading" className="section-heading section-head-title text-5xl">PROJECTS</h1>
               <p className="body-text section-head-sub">technical projects &amp; innovations</p>
             </header>
             
@@ -2010,7 +2022,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'blog' && (
           <div className="section-scope section-scope-blog max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
-              <h2 className="section-heading section-head-title text-5xl">BLOG</h2>
+              <h1 className="section-heading section-head-title text-5xl">BLOG</h1>
               <p className="body-text section-head-sub">random thoughts &amp; insights</p>
               <Subscribe />
             </header>
@@ -2023,6 +2035,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               >
                 <div
                   className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
+                  role="dialog"
+                  aria-modal="true"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button 
@@ -2031,6 +2045,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       setSelectedBlog(null);
                     }}
                     className="modal-close"
+                  aria-label="Close"
+                  autoFocus
                   >
                     ✕
                   </button>
@@ -2391,7 +2407,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'photos' && (
           <div className="section-scope section-scope-photos max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
-              <h2 className="section-heading section-head-title text-5xl">PHOTOS</h2>
+              <h1 className="section-heading section-head-title text-5xl">PHOTOS</h1>
               <p className="body-text section-head-sub">through my lens</p>
             </header>
             <Gallery />
@@ -2402,7 +2418,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         {activeSection === 'faq' && (
           <div className="section-scope section-scope-faq max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head mb-4">
-              <h2 className="section-heading section-head-title text-5xl">FAQ</h2>
+              <h1 className="section-heading section-head-title text-5xl">FAQ</h1>
               <p className="body-text section-head-sub">infrequently asked questions</p>
             </header>
             
@@ -2545,6 +2561,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         >
           <div
             className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
+                  role="dialog"
+                  aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
             <button 
@@ -2553,6 +2571,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 setSelectedWork(null);
               }}
               className="modal-close"
+            aria-label="Close"
+            autoFocus
             >
               ✕
             </button>
@@ -2947,6 +2967,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
         >
           <div
             className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
+                  role="dialog"
+                  aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
             <button 
@@ -2955,6 +2977,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 setSelectedProject(null);
               }}
               className="modal-close"
+            aria-label="Close"
+            autoFocus
             >
               ✕
             </button>
