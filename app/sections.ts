@@ -46,7 +46,7 @@ export const META: Record<(typeof SECTIONS)[number], { title: string; descriptio
   },
   blog: {
     title: 'Blog — Krrisha Patel',
-    description: 'Writing on machine learning, building software, and whatever is currently interesting.',
+    description: 'random thoughts & insights.',
   },
   photos: {
     title: 'Photos — Krrisha Patel',
