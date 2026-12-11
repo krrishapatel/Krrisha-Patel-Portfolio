@@ -12,6 +12,24 @@ import { META, SECTIONS } from './sections';
 import Gallery from './Gallery';
 import './studio.css';
 
+// Posts that stay written but are kept off the site for now. Taking a slug
+// out of this list brings its card back.
+const HIDDEN_POSTS = new Set(['born-into-it']);
+
+// The dark backdrop behind a popup closes it only when the press both starts
+// and ends on the backdrop itself, so dragging to select text inside the popup
+// and letting go outside it doesn't close it.
+const closeOnBackdrop = (close: () => void) => ({
+  onMouseDown: (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.dataset.pressed = e.target === e.currentTarget ? '1' : '';
+  },
+  onClick: (e: React.MouseEvent<HTMLElement>) => {
+    const pressed = e.currentTarget.dataset.pressed === '1';
+    e.currentTarget.dataset.pressed = '';
+    if (pressed && e.target === e.currentTarget) close();
+  },
+});
+
 // The boot line typed out before the page renders.
 const INTRO_TEXT = '<hello world... :) />';
 
@@ -323,7 +341,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   // /blog?post=<slug> (the links in the RSS feed) opens that post on load.
   useEffect(() => {
     const post = new URLSearchParams(window.location.search).get('post');
-    if (section === 'blog' && post) setSelectedBlog(post);
+    if (section === 'blog' && post && !HIDDEN_POSTS.has(post)) setSelectedBlog(post);
   }, [section]);
   const [cardFlipped, setCardFlipped] = useState(false);
   // Coming back to the tab shows the photo again, not the card back.
@@ -346,6 +364,15 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, [selectedBlog, selectedWork, selectedProject]);
+  // When a popup opens, focus moves to its close button so keyboard and screen
+  // reader users land inside it, but without the focus ring, which otherwise
+  // shows up after a mouse click and looks like the X is selected.
+  const modalOpen = Boolean(selectedBlog || selectedWork || selectedProject);
+  useEffect(() => {
+    if (!modalOpen) return;
+    const btn = document.querySelector<HTMLButtonElement>('.modal-close');
+    btn?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+  }, [modalOpen]);
   const [isHovering, setIsHovering] = useState(false);
   // The cursor ring is moved by writing to the DOM node directly. Holding its
   // position in state re-rendered this whole component on every mousemove.
@@ -2031,7 +2058,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             {selectedBlog && (
               <div
                 className="modal-scrim fixed inset-0 bg-black/65 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
-                onClick={() => setSelectedBlog(null)}
+                {...closeOnBackdrop(() => setSelectedBlog(null))}
               >
                 <div
                   className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
@@ -2046,46 +2073,53 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     }}
                     className="modal-close"
                   aria-label="Close"
-                  autoFocus
                   >
                     ✕
                   </button>
                   
                   
                   
+                  {selectedBlog === 'picky-eater' && (
+                    <div>
+                      <h2 className="section-heading text-3xl mb-4">am i a picky eater?</h2>
+                      <div className="text-sm text-slate-400 mb-6">October 3, 2026 • 6 min read</div>
+                      <div className="body-text leading-relaxed space-y-4">
+                        <p>i can&apos;t tell you if i&apos;m a picky eater.</p>
+                        <p>some days i&apos;m the easiest person in the world. put anything in front of me and i&apos;ll finish it. i&apos;ve eaten things i couldn&apos;t pronounce and things i didn&apos;t know the name of. by that logic, i am the least picky person you know.</p>
+                        <p>and then someone hands me a menu, and suddenly i have strong feelings about everything on it. not that. not today. hmm, maybe, but what&apos;s the other option? i&apos;ll say &quot;i don&apos;t care, you pick,&quot; and the second you do, some part of me reacts before i&apos;ve even had a thought. so which one is it? the girl who eats anything or the girl who vetoes everything? i&apos;ve gone back and forth on this my whole life, and the more i think about it, the less i&apos;m sure it&apos;s about food.</p>
+                        <p>because i do this with myself, constantly. am i an introvert or do i just like certain people? am i indecisive or do i just care too much about getting it right? do i actually want this, or do i want to want it? i don&apos;t have clean answers. i have reactions, and i&apos;m figuring out what they mean in real time, usually out loud, usually with someone waiting for me to pick.</p>
+                        <p>turns out not knowing your own preferences is extremely normal. in 1977, richard nisbett and timothy wilson set up a table in a store with four pairs of nylon stockings in a row and asked shoppers which pair was best. all four pairs were identical. people still picked, and they chose the pair on the far right almost four times as often as the far left. when asked why, they talked about the knit and the quality. nobody mentioned where it sat on the table, and when researchers asked directly, almost everyone said position had nothing to do with it. they had a real preference, and they had no idea where it came from.</p>
+                        <p>so maybe that&apos;s what&apos;s happening at the menu. my preferences are real. they&apos;re just running somewhere i can&apos;t see, and i only find out what they are when something lands wrong.</p>
+                        <p>but some of the hiding is on purpose. for a long time, the people who confused me most were the ones who agreed with everything. i&apos;d share an opinion and they&apos;d nod. i&apos;d share the opposite and they&apos;d nod again. i liked them, and they were always kind, but i could never tell what they actually thought, and i wanted to know.</p>
+                        <p>then i got to penn and understood them a lot better, because i started doing it too. new student orientation was a week of meeting hundreds of people at once. what&apos;s your name? where are you from? what&apos;s your major? i must have answered those three questions a thousand times, everyone trying to find their people as fast as possible. then came coffee chats with upperclassmen for clubs, which were mostly about networking, and they taught me something i hadn&apos;t fully noticed before: how much of college, and probably everything after it, runs on people simply liking you. nobody was doing anything wrong. that&apos;s just what happens when everyone is new at the same time. but somewhere in there, being liked started to feel like the goal, and the easiest way to be liked is to agree. so without really deciding to, i started agreeing a little faster. laughing a little sooner. at one point i was nodding along about a show i had never watched, trading opinions on episodes i&apos;d never seen. &quot;i don&apos;t care, you pick&quot; stopped being about dinner. it became how i moved through rooms. and i realized most people who do this aren&apos;t being fake at all. they just care a lot about everyone being comfortable, sometimes more than they care about being heard.</p>
+                        <p>that&apos;s a nice instinct. it just might be based on a wrong guess. in 2018, erica boothby and her colleagues paired up strangers for five-minute conversations, then asked each person two things: how much did you like your partner, and how much do you think they liked you? almost everyone underestimated how much the other person liked them. they followed real college roommates through their first year and found the same gap, lasting for months. they called it the liking gap. we walk out of every conversation thinking we did worse than we did.</p>
+                        <p>so a lot of that agreeing was protecting something that was never at risk. people already liked me more than i thought. and the conversations i remember most are the ones where someone said &quot;hm, i actually see it differently,&quot; and the whole thing got more interesting.</p>
+                        <p>i can hear the habit in how i talk. &quot;idk.&quot; &quot;kind of.&quot; &quot;i guess.&quot; &quot;i mean, whatever you want.&quot; i soften every opinion before it lands, so nobody can hold me to it. if i never fully commit to a preference, i can never be wrong about myself.</p>
+                        <p>i think hedging is my way of staying unfinished. as long as i don&apos;t pick, i get to be every version of myself at once: the easygoing one, the particular one, the girl who&apos;d love sushi tonight and the girl who&apos;d rather do anything else. picking means letting some of them go. but a person who is everything at once is really hard to know. other people can&apos;t get a grip on her, and honestly, neither can she.</p>
+                        <p>the encouraging part is that clarity might come after deciding. in 2002, daniel gilbert and jane ebert ran a photography class at harvard. students printed their two favorite photos and had to give one away. some were told the choice was final. others could swap anytime over the next few days. the ones who could swap ended up liking their photo less. the ones whose choice was locked in grew to love theirs. once there was no way back, their brains got to work making peace with it.</p>
+                        <p>i&apos;ve been waiting to know myself before i decide things. it probably works the other way around. every choice is a small sentence about who you are, and you only get to read it once you&apos;ve written it. you decide, and then you find out who you are by how it feels.</p>
+                        <p>i&apos;ve done this once already, with something a lot bigger than dinner. i was serious about medicine, serious enough to apply to bs/md programs, the ones that lock in your spot in medical school before you&apos;ve even started college. i loved the work. what i couldn&apos;t picture was the shape of the path: four years of medical school, then the match, an algorithm that decides where you&apos;ll spend the next three to seven years of residency, then often another match for fellowship. some of the most confident, clear-headed people i know are on that path, and it fits them perfectly. it just didn&apos;t fit how i work. i want to choose my own next move, change direction when something new pulls me in, and build the road while i&apos;m walking on it. so i picked the path where i could: building things. making something from nothing means every step is a choice, and every choice is mine. it was the first big decision i made by knowing who i wanted to be instead of what i was supposed to want, and it&apos;s the one i&apos;m surest about.</p>
+                        <p>i used to think having a lot of no&apos;s made me difficult. now i think they might be the most &quot;me&quot; thing about me. anyone can like everything. the things you pass on, the songs you skip, the outfits you&apos;d never wear, the ideas that make your face do something in a meeting, are what make your taste yours. a person with no no&apos;s doesn&apos;t have a style. maybe picky is just what it looks like when you finally know what you like.</p>
+                        <p>so i&apos;m practicing. when someone asks what i want, i give the first real answer, with no &quot;idk&quot; in front of it. when i don&apos;t agree, i say so, kindly and clearly. i want my yes to actually mean yes.</p>
+                        <p>maybe i am picky. most of the time, i already know what i want. now i just say it.</p>
+                      </div>
+                    </div>
+                  )}
                   {selectedBlog === 'start-over' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">i don&apos;t update things, i start over</h2>
                       <div className="text-sm text-slate-400 mb-6">December 4, 2026 • 4 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don&apos;t fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you&apos;re reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says &quot;portfolio complete revamp,&quot; which might be the most honest sentence i&apos;ve ever typed.</p>
-                        <p>for a long time i assumed this was just impatience. my mom has watched me delete a version of something that worked perfectly fine and asked, very calmly, if something broke. nothing broke. then i found out most people have the opposite problem. in a 2021 study, researchers asked people to fix a little lego structure so a roof could sit safely over a figure. every brick they added cost them money, and the easiest fix was to take one brick away. most people added bricks anyway. across a whole set of puzzles, the pattern held: when we try to make something better, our brains reach for adding, and taking things away barely crosses our minds. i read that and felt weirdly proud. my instinct is to take away everything.</p>
+                        <p>for a long time i assumed this was just impatience. my mom has watched me delete a version of something that worked perfectly fine and asked, very calmly, if something broke. nothing broke. then i found out most people have the opposite problem. in a 2021 study, researchers asked people to fix a little lego structure so a roof could sit safely over a figure. every brick they added cost them money, and the easiest fix was to take one brick away. most people added bricks anyway. across a whole set of puzzles, the pattern held: when we try to make something better, our brains reach for adding, and taking things away barely crosses our minds. apparently i&apos;m wired the other way.</p>
                         <p>which is basically what updating is. a patch on a patch on a patch. and there&apos;s a reason it&apos;s so hard to see past the patches. psychologists call it the einstellung effect: once your brain has a way of doing something, it quietly stops looking for other ways.</p>
                         <p>the part that gets me is a chess study that tracked experts&apos; eyes. the players said they were searching for a better move than the one they already knew. their eyes said otherwise: they kept drifting back to the familiar move, over and over, while they were convinced they were looking elsewhere. origami taught me a version of this when i was eight. once you crease a sheet, you can flatten it all you want, but the paper remembers. the old line is always there, quietly pulling every new fold back toward it. you don&apos;t fix a bad crease. you grab a new square.</p>
                         <p>that&apos;s exactly what happens when i try to update this site. i open the old code and all i can see is the old layout. every idea i have comes out shaped like what&apos;s already there. a blank file is the only way i&apos;ve found to stop staring at the move i already know.</p>
-                        <p>the annoying part is that a blank file only works on websites. real life doesn&apos;t come with one. when i mess something up, say the wrong thing, bomb something i prepared for, make a call that looks obviously wrong a week later, my first instinct is the same one i have with code: tear it down and start over. except i can&apos;t. so instead i replay it. what if i&apos;d said it differently. what if i&apos;d known that one thing before i walked in. i would&apos;ve nailed it, obviously.</p>
+                        <p>the annoying part is that a blank file only works on websites. real life doesn&apos;t come with one. when i mess something up, say the wrong thing, mess up something i prepared for, make a call that looks obviously wrong a week later, my first instinct is the same one i have with code: tear it down and start over. except i can&apos;t. so instead i replay it. what if i&apos;d said it differently. what if i&apos;d known that one thing before i walked in. i would&apos;ve nailed it, obviously.</p>
                         <p>psychologists call this counterfactual thinking, and there&apos;s a study about it i think about constantly. researchers looked at olympic medalists on the podium and found that the bronze medalists looked happier than the silver medalists. silver is objectively better. but the silver medalists were stuck on &quot;i almost won gold,&quot; and the bronze medalists were thinking &quot;i almost got nothing.&quot; same kind of what-if, pointed in opposite directions. most of my what-ifs are the silver medal kind.</p>
                         <p>and the &quot;if only i&apos;d known&quot; ones are rigged from the start. there&apos;s a well studied bias called hindsight bias: once you know how something turned out, your brain quietly rewrites the past so the ending looks like it was obvious all along. in one of the first studies on it, people who were told how a historical conflict ended rated that ending as far more predictable than people who weren&apos;t told. so when i think &quot;i should&apos;ve known,&quot; i&apos;m judging old me with information old me never had. she didn&apos;t bomb because she was careless. she bombed because she was working with what she had.</p>
                         <p>i think that&apos;s actually why i rebuild things so aggressively. a website is one of the few places i get a real redo, so i take it every single time. and even then the blank file isn&apos;t really blank. every version of this site was built by someone who knew exactly what went wrong with the last one. maybe that&apos;s the closest real life gets to starting over. you can&apos;t redo the thing. but you do get to do the next thing as someone who knows more.</p>
-                        <p>is it efficient? absolutely not. i&apos;ve thrown away hours of perfectly fine work late at night for the crime of not being exciting anymore. but every rebuild has been better than the patch i would&apos;ve made, and somehow it&apos;s still the version of me that actually finishes things. so if this site looks completely different the next time you visit, nothing broke. i just had a random night.</p>
-                      </div>
-                    </div>
-                  )}
-                  {selectedBlog === 'rewiring-notes' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">the gap between deciding and doing</h2>
-                      <div className="text-sm text-slate-400 mb-6">November 21, 2026 • 4 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. the worst part is how sure i am every time. lying in bed, i&apos;m completely convinced. shoes by the door, route picked, 100% happening. then morning me wakes up and acts like she never agreed to any of it.</p>
-                        <p>i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.</p>
-                        <p>psychologists have a name for the space between deciding and doing: the intention-action gap. the more i read about it, the more i realized it explains way more of my life than running. waking up at 8. starting the thing instead of planning the thing. that delay between ambition and the first boring step is where most of my plans quietly go to die.</p>
-                        <p>the running part, at least, has a name too. it&apos;s called the spotlight effect. in one study, college students had to walk into a room wearing a barry manilow t-shirt (deeply embarrassing, apparently) and guess how many people noticed. they guessed about half. the real number was closer to a quarter. we all walk around like we&apos;re center stage, when everyone else is busy starring in their own thing. nobody on the sidewalk is thinking about my running form. they&apos;re thinking about their own. and honestly, i can&apos;t even remember the last time i noticed someone running past me. but i&apos;m sure it&apos;s happened a hundred times.</p>
-                        <p>i don&apos;t like being seen in the middle of becoming something. i like showing up finished. running in public means being visibly bad at something, in daylight, in front of strangers, and some part of me would rather never start than get caught halfway. but halfway is where everyone actually lives. every person who looks finished was red-faced on some sidewalk once.</p>
-                        <p>the part that actually scared me was a line i typed into my notes app at 1am: every time you say you&apos;ll do something and don&apos;t, you&apos;re teaching yourself that your own word is cheap. there&apos;s research behind that one too. self-perception theory says we figure out who we are partly by watching what we do, the same way we&apos;d size up a stranger. so if i keep watching myself not go on the run, my brain doesn&apos;t conclude &quot;she&apos;s busy.&quot; it concludes &quot;she doesn&apos;t actually do the things she says.&quot; eventually your plans stop motivating you, because some part of you knows they aren&apos;t real.</p>
-                        <p>the fix isn&apos;t more motivation. the brain rewards repetition, not intention, so wanting an outcome means nothing until you repeat the behavior attached to it. one trick that actually holds up in studies is an implementation intention: instead of &quot;i&apos;ll run more,&quot; you decide &quot;when my alarm goes off at 8, i put on my shoes.&quot; an if-then rule, specific enough that future me doesn&apos;t have to make a decision, just follow it. so that&apos;s the experiment. up at 8 every day for one week. not 5am, not a whole new personality, just 8. if it doesn&apos;t work after that, fine. but i do the week.</p>
-                        <p>there&apos;s a concept from tennis research i can&apos;t stop thinking about, partly because i play and i&apos;ve felt it from the wrong side of the net. tacit knowledge is the stuff you know but can&apos;t put into words, and one way researchers train it is temporal occlusion: they cut the video right as someone serves and make players call where the ball is going before they see it land. there&apos;s no time to reason it out. the good players aren&apos;t thinking faster, they&apos;ve just seen so many serves that their body already knows. i&apos;m not there yet. i&apos;m still the one watching the ball go past me, mid-thought. but that&apos;s what i actually want out of all this. to be locked in and clear-headed enough that good ideas show up like that, not because i planned them, but because i did the reps.</p>
-                        <p>a few other things that made the cut. stare at a wall for a few minutes before deep work, because when your baseline is a wall, the work is genuinely fun by comparison. be bored on purpose, since boredom is when your brain&apos;s default mode network kicks in, the part that daydreams, sets long-term goals and figures out who you are, and it never gets a turn if every empty second goes to a screen. that one&apos;s going to be the hardest for me. my phone has never once let me be bored. and aim for tasks that sit right between anxiety and boredom, which is basically where psychologists say flow lives.</p>
-                        <p>week one of 8am starts now. if you see someone jogging slowly and trying very hard to look casual, no you didn&apos;t.</p>
+                        <p>is it efficient? not always. but every rebuild has been better than the patch i would&apos;ve made, and somehow it&apos;s still the version of me that actually finishes things. so if this site looks completely different the next time you visit, nothing broke. i just had a random night.</p>
                       </div>
                     </div>
                   )}
@@ -2093,16 +2127,16 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   {selectedBlog === 'threading-lady' && (
                     <div>
                       <h2 className="section-heading text-3xl mb-4">everyone tells the threading lady everything</h2>
-                      <div className="text-sm text-slate-400 mb-6">October 3, 2026 • 3 min read</div>
+                      <div className="text-sm text-slate-400 mb-6">November 28, 2026 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and doesn&apos;t call anymore. someone&apos;s daughter is getting married in three weeks and still hasn&apos;t picked a caterer. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.</p>
+                        <p>every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and calls every single night. someone&apos;s daughter is getting married in three weeks and still hasn&apos;t picked a caterer. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.</p>
                         <p>my mom runs a threading salon. if you&apos;ve never had it done, here&apos;s the setup: you lean back, close your eyes, hold your own skin tight, and someone leans in a few inches from your face with a twisted piece of thread. it stings. your eyes water. and that, apparently, is exactly when people start talking.</p>
                         <p>there&apos;s a reason it works. harvard researchers diana tamir and jason mitchell scanned people&apos;s brains while they talked about themselves versus about other people, and talking about yourself lit up the same reward areas that respond to food and money. then they offered small payments to answer questions about other people instead, and people gave up about a sixth of what they could&apos;ve earned just to keep talking about themselves. being heard is something your brain will literally pay for.</p>
-                        <p>then there&apos;s the touch. in a 1984 study, waitresses lightly touched some customers on the hand or shoulder for barely a second while handing back their change. those customers tipped noticeably more, from a touch so quick most of them probably never registered it. careful hands make people trust you before they&apos;ve decided to. threading is ten straight minutes of someone&apos;s hands on your face. eyes closed, so nobody watches you say it. a timer, because the appointment ends whether the conversation does or not. and a person who won&apos;t tell your sister. the chair is almost built for confession.</p>
+                        <p>then there&apos;s the touch. in a 1984 study, waitresses lightly touched some customers on the hand or shoulder for barely a second while handing back their change. those customers tipped noticeably more, from a touch so quick most of them probably never registered it. careful hands make people trust you before they&apos;ve decided to. threading is ten straight minutes of someone&apos;s hands on your face. eyes closed, so nobody watches you say it. a timer, because the appointment ends whether the conversation does or not. the chair is almost built for confession.</p>
                         <p>but the part i think about most is my mom. her english isn&apos;t perfect, and she&apos;ll be the first to tell you that. when i asked her what the salon taught her, i expected something about running a business. she said communicating. learning to talk to all kinds of people, every single day, without perfect words.</p>
                         <p>and my mom does not do quiet. she talks the whole appointment, about her day, her opinions, and, very often, me. there are women out there who know way more about my life than i&apos;d like, and i&apos;ve never met them. for a while i assumed all that talking was the opposite of listening. then i read about a 1997 study by the psychologist arthur aron. he paired up strangers and had them take turns answering more and more personal questions for 45 minutes. those pairs ended up feeling far closer than pairs who made small talk for the same amount of time. two of his participants supposedly ended up getting married. the closeness came from the trade: you go, then i go. my mom has been running that experiment for years. she gives a little of her life, the woman in the chair gives a little back, and ten minutes later they&apos;re both in it.</p>
                         <p>so the stories go both ways. i come home to stories about other people&apos;s daughters, and somewhere, some girl is hearing a story about me.</p>
-                        <p>growing up on a hundred secondhand stories changed how i see strangers. a woman would leave the salon checking her brows in the car mirror, and that night at the kitchen table i&apos;d find out she&apos;d just lost her job or was waiting on test results, and nobody in the parking lot would know. so now i try to picture the version of a stranger&apos;s day my mom would&apos;ve heard.</p>
+                        <p>growing up on a hundred secondhand stories changed how i see strangers. every one of them has a story i&apos;d love to hear, so i try to picture the one they&apos;d tell my mom.</p>
                       </div>
                     </div>
                   )}
@@ -2111,14 +2145,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <h2 className="section-heading text-3xl mb-4">i like the night before more than the actual thing</h2>
                       <div className="text-sm text-slate-400 mb-6">August 29, 2026 • 4 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
+                        <p>my favorite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
                         <p>this started way before i had words for it. swim meets were the first version. i swam from elementary all the way through high school, and i honestly couldn&apos;t tell you how most of those races went. what i remember is the night before: bag packed by the door, goggles checked twice, lying in bed replaying the start until i&apos;d already won it a few times. the race itself was over in about a minute. the night before lasted hours, and it was always the better event.</p>
-                        <p>turns out my brain is doing exactly what it was built to do. in the 1990s, a neuroscientist named wolfram schultz recorded dopamine neurons in monkeys while they learned that a light meant juice was coming. at first, the neurons fired when the juice arrived. but once the monkeys learned the pattern, the spike moved to the light. by the time the juice actually showed up, the neurons barely reacted. the excitement had already happened. the juice was just confirmation. i&apos;ve never felt so personally seen by a monkey. i am the monkey. the light is the confirmation email, and by the time the juice shows up, i&apos;ve already had my moment.</p>
-                        <p>turns out the monkey and i have company. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
-                        <p>my favourite version of this is from 1987. an economist asked people how much they&apos;d pay for a kiss from their favourite movie star, right now, in a few hours, in a day, in three days, in a year. people would pay the most for the kiss three days from now. not right now. they wanted the kiss, but they wanted three days of thinking about it even more. i&apos;d take the three days every time. i&apos;d probably pay extra for them.</p>
+                        <p>turns out my brain is doing exactly what it was built to do. in the 1990s, a neuroscientist named wolfram schultz recorded dopamine neurons in monkeys while they learned that a light meant juice was coming. at first, the neurons fired when the juice arrived. but once the monkeys learned the pattern, the spike moved to the light. by the time the juice actually showed up, the neurons barely reacted. the excitement had already happened. the juice was just confirmation. i&apos;ve never felt so personally seen by a monkey. the light is the confirmation email, and by the time the juice shows up, i&apos;ve already had my moment.</p>
+                        <p>the monkey and i aren&apos;t alone. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
+                        <p>my favorite version of this is from 1987. an economist asked people how much they&apos;d pay for a kiss from their favorite movie star, right now, in a few hours, in a day, in three days, in a year. people would pay the most for the kiss three days from now. not right now. they wanted the kiss, but they wanted three days of thinking about it even more. i&apos;d take the three days every time. i&apos;d probably pay extra for them.</p>
                         <p>so here&apos;s my theory. the night before isn&apos;t a waiting room for the real thing. it&apos;s a separate event, and honestly the better-produced one. in my head, the dessert is never sold out, the flight is never delayed, and i never get the bad table. the real version has to deal with weather and lines and the fact that i&apos;m a real person who gets tired.</p>
                         <p>it also explains my worst weeks. they&apos;re never the busy ones. they&apos;re the ones with nothing on the horizon, no trip, no new spot, nothing to lie awake planning. one study found that people get more out of waiting for experiences, a trip, a concert, a dinner, than out of waiting for things they&apos;re going to buy, and that the waiting itself feels better too. so now when a week feels flat, i don&apos;t try to fix the whole week. i give it a night before. something small on friday, so wednesday at 1am has something to do.</p>
-                        <p>i used to feel a little cheated that the real thing never quite matched the version in my head. now i think i just get two of everything: the one i make up at 1am and the one that actually happens. the first one is mine to direct. the second one is the one i get to keep. so i&apos;ve stopped rushing through the night before. it was never the waiting part. it was the first half.</p>
+                        <p>i used to feel a little cheated that the real thing never quite matched the version in my head. now i think i get two of everything: the one i make up at 1am, and the one i get to keep. so i&apos;ve stopped rushing through the night before.</p>
                       </div>
                     </div>
                   )}
@@ -2134,8 +2168,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>i didn&apos;t have words for any of this until my mgmt 3010 class. my professor put up a chart of organ donation rates across europe, from a 2003 study by eric johnson and daniel goldstein. in countries where you&apos;re a donor unless you opt out, nearly everyone was a donor. where you have to opt in, it was often under a fifth. similar countries, similar people, completely different outcomes, all from which box came pre-checked. everyone around me was taking notes on policy design. i was sitting there counting my own boxes.</p>
                         <p>growing up between two sets of defaults does something to you. at home there was one version of normal: what we ate, how you talked to elders, what a good day looked like. at school there was another. switching between them every day taught me that normal was something you could switch at all. a fish doesn&apos;t know it&apos;s wet. i got to climb out of the water a few times a day, and once you&apos;ve seen it from outside, it&apos;s hard to stop seeing it.</p>
                         <p>it gets stranger. in one study, researchers had people eat either beef jerky or cashews, then asked how much a cow can think and feel. the people eating beef rated cows as having less of a mind. nobody changed their diet to match their beliefs. their beliefs quietly shifted to match their plate. which makes me wonder how much of my own conviction is the same trick, running the other way.</p>
-                        <p>because for me, it barely feels like a belief anymore. the psychologist paul rozin found that people who are vegetarian for moral reasons end up finding meat far more disgusting than people who are vegetarian for health reasons. a value turns into a feeling, and once it&apos;s a feeling, it stops needing an argument. i don&apos;t get tempted, ever. my body made up its mind a long time ago. which made it extra funny when i ate meat for the first time in college, hidden in pasta that was labeled vegetarian. (mom, if you&apos;re reading this: no you&apos;re not.) i didn&apos;t even taste the difference, which was the weirdest part. so much for my body making up its mind. i still felt guilty. years of reading every gummy bear label, undone by one label that lied.</p>
-                        <p>so i&apos;ve started doing something that feels a little disloyal. i take one thing i inherited and try to meet it the way a stranger would. if i&apos;d never heard of this, and someone explained it to me today, would i sign up? some things don&apos;t make it. the religious rules i grew up around say no eggs and no garlic either. i eat both. i grew up with the idea that you don&apos;t talk about problems outside the family. i talk about them now, to friends, and to my blog, apparently. that you never argue with elders. i&apos;ve learned you can disagree with someone and still respect them. that you don&apos;t celebrate something until it&apos;s completely done, just in case. that what people will think matters more than what you want. i&apos;m still unlearning that one, slowly.</p>
+                        <p>because for me, it barely feels like a belief anymore. the psychologist paul rozin found that people who are vegetarian for moral reasons end up finding meat far more disgusting than people who are vegetarian for health reasons. a value turns into a feeling, and once it&apos;s a feeling, it stops needing an argument. i don&apos;t get tempted, ever. my body made up its mind a long time ago. which made it extra funny when i ate meat for the first time in college, hidden in pasta that was labeled vegetarian. i didn&apos;t even taste the difference, which was the weirdest part. so much for my body making up its mind. i still felt guilty. years of reading every gummy bear label, undone by one label that lied.</p>
+                        <p>so i&apos;ve started doing something that feels a little disloyal. i take one thing i inherited and try to meet it the way a stranger would. if i&apos;d never heard of this, and someone explained it to me today, would i sign up?</p>
                         <p>doubting something you inherited can feel like doubting the people who handed it to you. i&apos;ve started thinking of it more like reading labels.</p>
                         <p>vegetarianism holds up. i still can&apos;t tell you whether a version of me raised on burgers would&apos;ve switched. but this version has thought about the animals and the planet and what it costs me, which is almost nothing, and she&apos;d pick it again.</p>
                         <p>i used to think a belief only counted if you arrived at it alone, like you invented it. but no one starts from scratch. everyone starts in a house they didn&apos;t pick. some of us just start in a house that&apos;s also a suitcase. the job is to unpack it, piece by piece, and decide what you&apos;re keeping. the belief can stay exactly the same. what changes is whose it is.</p>
@@ -2150,9 +2184,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <div className="text-sm text-slate-400 mb-6">June 26, 2026 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>i couldn&apos;t tell you what i ate for breakfast this morning. i genuinely don&apos;t know. but play me a bollywood song i haven&apos;t heard since elementary school and i&apos;ll know every word before the chorus hits, including the parts in hindi i definitely couldn&apos;t translate for you. somewhere in my head there&apos;s a filing system, and it has decided that lyrics are sacred and breakfast is disposable.</p>
-                        <p>for a long time i thought that was just me being weird. turns out music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car in secaucus years ago.</p>
+                        <p>for a long time i thought that was just me being weird. turns out music is one of the stickiest things a brain can hold onto. in one study, people memorized a short text either spoken or sung to a simple repeating melody, and the sung version came back way more accurately. the melody acts like scaffolding. each line has a shape and a rhythm, so once you have the first note, the next one is basically pulling itself out of storage for you. which explains why i could never memorize a single history date but can still do every word of a song i last heard in a car back home years ago.</p>
                         <p>it goes deeper than that, too. researchers found that the parts of the brain that hold onto long-known music are some of the last to be damaged in alzheimer&apos;s, which is why people who barely recognize their own family can still sing along to songs from their childhood. music isn&apos;t stored like a fact. it&apos;s stored like something your body knows. i felt this on the swim team. i swam from elementary all the way through high school, and the thing i remember most isn&apos;t a single race. it&apos;s having one song stuck on loop for an entire practice, lap after lap, the rhythm basically doing my counting for me.</p>
-                        <p>breakfast, on the other hand, never stood a chance. i eat some version of the same thing most mornings, usually half asleep, because morning me is barely a person. brains are terrible at keeping near-identical moments apart. they blur into one generic &quot;breakfast happened&quot; memory and get quietly thrown out. no melody, no rhythm, nothing to hook onto. it&apos;s not that i forgot breakfast. it&apos;s that my brain looked at it and said, we&apos;ve seen this one.</p>
+                        <p>breakfast, on the other hand, never stood a chance. i eat some version of the same thing most mornings, usually half asleep. brains are terrible at keeping near-identical moments apart. they blur into one generic &quot;breakfast happened&quot; memory and get quietly thrown out. no melody, no rhythm, nothing to hook onto. it&apos;s not that i forgot breakfast. it&apos;s that my brain looked at it and said, we&apos;ve seen this one.</p>
                         <p>then there&apos;s my party trick: airpods in, shuffle on, and i&apos;ll call the next song before it starts. my brother thinks this is the most annoying thing i do, which honestly makes it better. part of it is just pattern matching, but part of it, i found out, is that shuffle isn&apos;t really random. spotify once explained that when shuffle was truly random, people complained, because real randomness clumps. you&apos;d get three songs from the same artist in a row and assume the algorithm was broken. so they changed it to spread artists out evenly, which makes it feel more random and, conveniently, a lot easier for someone like me to guess.</p>
                         <p>and honestly, i think the prediction part is why i love music in the first place. one of my favorite studies scanned people&apos;s brains while they listened to songs that gave them chills, and found dopamine releasing not just at the peak moment, but in the seconds before it, while their brain was anticipating it. the pleasure is in the guessing. it&apos;s the same reason the best part of a bollywood song is the half second before the drop, and the same reason typos jump out at me from a mile away. my brain is always predicting the next word, and a typo is just the moment the page breaks the prediction.</p>
                         <p>so my brain is running a tiny prediction engine at all times, and it has very clearly picked its priorities. if you need the second verse of a song from 2017, i&apos;m your girl. if you need someone to remember where they put their keys, keep looking.</p>
@@ -2183,56 +2217,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, mini furniture, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just sits there looking cute. five dollars a piece, to kids who thought i was some kind of paper wizard. it taught me something i didn&apos;t appreciate until later: people will pay for things that feel made for them, not just useful.</p>
                         <p>the second one was in middle school. i built a platform to connect high schoolers with university professors for research. i was convinced this was genius. students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors are and how terrifying it is for a high schooler to message a phd asking for their time. maybe three professors replied out of five hundred messages. the platform mostly just sat there.</p>
                         <p>years later i learned the name for what killed it: the cold start problem. any marketplace with two sides has it. students only show up if there are professors, and professors only bother if there are students worth their time, so on day one, with zero of either, nobody has a reason to go first. apps like uber famously paid drivers to sit around before there were riders, just to fake that first side into existing. my favorite version is actually an insta reel i saw about a founder who couldn&apos;t get his local supermarket chain to carry his product, so he paid seventy people to fill entire carts, wheel them up to the cashier, and ask for it. when the cashier said they didn&apos;t have it, each one said &quot;let me know when you restock, i&apos;ll come back and buy all this,&quot; and walked out, leaving a full cart at the register. eventually the store gave in and stocked it. i find this so funny because if they&apos;d just asked, the cashier probably would&apos;ve pointed them to something similar. a full cart is a lot harder to brush off. it&apos;s a whole cart of sales the store almost made, sitting right there at the register, and someone still has to put every single item back on the shelf.</p>
-                        <p>the third one actually made real money, weirdly. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
+                        <p>the third one actually made money. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
                         <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix exactly that spot for the next round. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
                         <p>three completely different scales, and i think i was asking the same question every time without knowing it: can i make something that makes someone else&apos;s day better, and can i tell when it does? the answer always came the same way. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
                       </div>
                     </div>
                   )}
 
-                  {selectedBlog === 'figure-drawing' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">the hesitation in my strokes</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 30, 2025 • 2 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>i&apos;d been going to the same art studio for five years when my teacher picked me for a workshop with artists from all over the state. i walked in and everyone was older than me, better than me, and already working. their easels were covered in sketches before i&apos;d even figured out where to put mine.</p>
-                        <p>my page filled up with the kind of lines you draw when you&apos;re scared of being wrong. light, short, going over the same spot again and again so that no single line ever had to commit to anything.</p>
-                        <p>the instructor was an artist named mog. when he got to me, he looked at my page for what felt like a really long time and said &quot;you have the foundation, but there&apos;s hesitancy in your strokes. art is about boldness, trusting your instincts.&quot; he was right, which somehow made it worse.</p>
-                        <p>years later i found out why my lines looked like that. the psychologist sian beilock studies choking under pressure, and one of her findings is that people who already know how to do something often do it worse once they start watching themselves do it. skilled golfers told to focus on every part of their swing putted worse than golfers who were distracted. my hand knew how to draw. i was just watching it so closely that it couldn&apos;t.</p>
-                        <p>mog must have seen it on my face, because he told me about being young and surrounded by people who were better than him. then he said &quot;there&apos;s only one you,&quot; and moved on to the next easel.</p>
-                        <p>i spent the rest of the day talking to the other artists and trying things i&apos;d never touched, and by the end my lines had gotten darker. the figure was far from perfect, but every line on it was one i meant.</p>
-                        <p>i&apos;ve been looking for a drawing i made at that studio back in fifth or sixth grade, a rose, i think. i went through years of mog&apos;s old posts trying to find it and never did. at first that bothered me. now it feels kind of right. what he actually gave me was a sentence, and it&apos;s held up better than any piece of paper would have. i still hesitate. i just hesitate and draw the line anyway.</p>
-                      </div>
-                    </div>
-                  )}
 
-                  {selectedBlog === 'head-vs-feet' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">the four hour debate about whether our head grows faster than our feet</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 18, 2025 • 2 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.</p>
-                        <p>i took the biology angle, citing how bone and muscle development change through childhood. my brother went full physics, something about center of gravity and relativity that honestly still doesn&apos;t make sense to me. we pulled up actual studies. we brought in our parents as judges. nobody technically won, but we both walked away slightly more informed and significantly more stubborn.</p>
-                        <p>for the record, there&apos;s an answer, and it&apos;s kind of beautiful. babies grow head first. at birth your head is about a quarter of your whole body length, and by adulthood it&apos;s closer to an eighth, because everything below it spends years catching up. feet, on the other hand, sprint ahead and hit close to adult size early, which is why kids look like they&apos;re wearing clown shoes for a while. so after birth, feet win. i&apos;m choosing to count that as a victory.</p>
-                        <p>this happens constantly in my house. we&apos;ve debated whether cereal is a soup, whether a hot dog is a sandwich, and whether time moves differently when you&apos;re bored versus having fun. that last one turns out to be a real research area. time drags while you&apos;re bored but flies when you&apos;re having fun, and then it flips in memory: a packed, fun week feels long when you look back on it, and a boring one shrinks to almost nothing. one writer calls it the holiday paradox. we argued about it for an hour, which, according to the research, felt like ten minutes.</p>
-                        <p>what i love about it isn&apos;t winning. it&apos;s watching two completely different approaches to the same problem collide. i default to data and studies. my brother defaults to first principles and theory. neither of us is more right, we&apos;re just wired to solve problems differently, and some of my favorite ideas have come out of these ridiculous late night arguments about things that don&apos;t matter at all.</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {selectedBlog === 'bead-collection' && (
-                    <div>
-                      <h2 className="section-heading text-3xl mb-4">why i collect beads off the floor at every cultural event</h2>
-                      <div className="text-sm text-slate-400 mb-6">May 9, 2025 • 1 min read</div>
-                      <div className="body-text leading-relaxed space-y-4">
-                        <p>i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.</p>
-                        <p>it started when i was five, mesmerized by how they caught the light under the party lights. i started collecting them, tiny handfuls at a time, and stashing them in an old phone pouch my mom gave me. i have hundreds now, sorted loosely by color, with no real system beyond &quot;this one is pretty.&quot;</p>
-                        <p>i use them for everything. i&apos;ve glued them onto homemade circuit bracelets, added them to a 3d printed coral reef project, and scattered them across a mini wind powered car i built for a physics assignment, purely because plain metal looked boring. every random engineering project i make ends up slightly more sparkly than it needs to be.</p>
-                        <p>it turns out there&apos;s an argument that this isn&apos;t just vanity. designers talk about the aesthetic-usability effect: people consistently rate good looking things as easier to use, even when they work exactly the same. in one early study with atm screens, the layouts people found prettier were also the ones they judged more usable. we trust things more when someone obviously cared about them.</p>
-                        <p>my family thinks it&apos;s a little strange that i still do this in college. i think it&apos;s less about the beads and more about refusing to let any project be purely functional. if i&apos;m going to build something, it might as well also be a little bit beautiful, even if nobody ever notices the tiny crystal glued to the corner of a breadboard.</p>
-                      </div>
-                    </div>
-                  )}
 
                   <BlogArt id={selectedBlog} />
                 </div>
@@ -2258,30 +2250,30 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('rewiring-notes')}>
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('threading-lady')}>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">the gap between deciding and doing</h3>
-                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">November 21, 2026</span>
+                  <h3 className="section-heading text-2xl">everyone tells the threading lady everything</h3>
+                  <span className="text-sm text-slate-400 bg-rose-900/50 px-3 py-1 rounded-full">November 28, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  i&apos;ve been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn&apos;t happen. the worst part is how sure i am every time. lying in bed, i&apos;m completely convinced. shoes by the door, route picked, 100% happening. then morning me wakes up and acts like she never agreed to any of it. i&apos;m not scared of running. i&apos;m scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.
+                  every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and calls every single night. someone&apos;s daughter is getting married in three weeks and still hasn&apos;t picked a caterer. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.
                 </p>
                 <div className="card-foot">
-                  <span>4 min read</span>
+                  <span>3 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
 
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('threading-lady')}>
+              <div className="interactive-card p-6" onClick={() => setSelectedBlog('picky-eater')}>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">everyone tells the threading lady everything</h3>
-                  <span className="text-sm text-slate-400 bg-rose-900/50 px-3 py-1 rounded-full">October 3, 2026</span>
+                  <h3 className="section-heading text-2xl">am i a picky eater?</h3>
+                  <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">October 3, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  every night my mom gets home from the salon with a hundred stories. she&apos;s barely through the door, keys still in her hand, and it&apos;s already started. someone&apos;s daughter got into medical school. someone&apos;s daughter moved to california and doesn&apos;t call anymore. someone&apos;s daughter is getting married in three weeks and still hasn&apos;t picked a caterer. i&apos;ve never met most of these people. i know more about their families than i know about some of my cousins.
+                  i can&apos;t tell you if i&apos;m a picky eater. some days i&apos;m the easiest person in the world. put anything in front of me and i&apos;ll finish it. i&apos;ve eaten things i couldn&apos;t pronounce and things i didn&apos;t know the name of. by that logic, i am the least picky person you know.
                 </p>
                 <div className="card-foot">
-                  <span>3 min read</span>
+                  <span>6 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2291,7 +2283,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">August 29, 2026</span>
                 </div>
                 <p className="body-text leading-relaxed mb-4">
-                  my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.
+                  my favorite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.
                 </p>
                 <div className="card-foot">
                   <span>4 min read</span>
@@ -2299,6 +2291,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
 
+              {!HIDDEN_POSTS.has('born-into-it') && (
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('born-into-it')}>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="section-heading text-2xl">would i choose this if i hadn&apos;t been born into it?</h3>
@@ -2312,6 +2305,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
+              )}
 
               <div className="interactive-card p-6" onClick={() => setSelectedBlog('music-hard-drive')}>
                 <div className="flex items-center justify-between mb-4">
@@ -2351,48 +2345,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </p>
                 <div className="card-foot">
                   <span>3 min read</span>
-                  <span className="card-foot-more" aria-hidden="true">read →</span>
-                </div>
-              </div>
-
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('figure-drawing')}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">the hesitation in my strokes</h3>
-                  <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">May 30, 2025</span>
-                </div>
-                <p className="body-text leading-relaxed mb-4">
-                  i&apos;d been going to the same art studio for five years when my teacher picked me for a workshop with artists from all over the state. i walked in and everyone was older than me, better than me, and already working. their easels were covered in sketches before i&apos;d even figured out where to put mine.
-                </p>
-                <div className="card-foot">
-                  <span>2 min read</span>
-                  <span className="card-foot-more" aria-hidden="true">read →</span>
-                </div>
-              </div>
-
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('head-vs-feet')}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">the four hour debate about whether our head grows faster than our feet</h3>
-                  <span className="text-sm text-slate-400 bg-amber-900/50 px-3 py-1 rounded-full">May 18, 2025</span>
-                </div>
-                <p className="body-text leading-relaxed mb-4">
-                  my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week&apos;s topic: does your head grow faster than your feet.
-                </p>
-                <div className="card-foot">
-                  <span>2 min read</span>
-                  <span className="card-foot-more" aria-hidden="true">read →</span>
-                </div>
-              </div>
-
-              <div className="interactive-card p-6" onClick={() => setSelectedBlog('bead-collection')}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="section-heading text-2xl">why i collect beads off the floor at every cultural event</h3>
-                  <span className="text-sm text-slate-400 bg-teal-900/50 px-3 py-1 rounded-full">May 9, 2025</span>
-                </div>
-                <p className="body-text leading-relaxed mb-4">
-                  i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i&apos;m the person crouched down scanning the floor for the beads and crystals that fall off people&apos;s outfits while they&apos;re dancing.
-                </p>
-                <div className="card-foot">
-                  <span>1 min read</span>
                   <span className="card-foot-more" aria-hidden="true">read →</span>
                 </div>
               </div>
@@ -2557,7 +2509,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       {selectedWork && (
         <div
           className="modal-scrim fixed inset-0 bg-black/65 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
-          onClick={() => setSelectedWork(null)}
+          {...closeOnBackdrop(() => setSelectedWork(null))}
         >
           <div
             className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
@@ -2572,7 +2524,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               }}
               className="modal-close"
             aria-label="Close"
-            autoFocus
             >
               ✕
             </button>
@@ -2963,7 +2914,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       {selectedProject && (
         <div
           className="modal-scrim fixed inset-0 bg-black/65 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
-          onClick={() => setSelectedProject(null)}
+          {...closeOnBackdrop(() => setSelectedProject(null))}
         >
           <div
             className="modal-panel rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 relative"
@@ -2978,7 +2929,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               }}
               className="modal-close"
             aria-label="Close"
-            autoFocus
             >
               ✕
             </button>

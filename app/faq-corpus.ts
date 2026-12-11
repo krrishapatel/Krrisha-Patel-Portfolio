@@ -1921,7 +1921,7 @@ export const CORPUS: Entry[] = [
     a: 'the m&t community honestly. plus how much room there is to poke around in totally different areas.',
   },
   {
-    // "whered u live freshman year" got secaucus, because `from` owns every
+    // "whered u live freshman year" got her hometown, because `from` owns every
     // where-do-you-live phrasing. A question with "freshman year" in it is
     // about penn housing, not her hometown.
     id: 'dorm',
@@ -2000,7 +2000,7 @@ export const CORPUS: Entry[] = [
       'hometown', "where'd you grow up", 'where are you based', 'from',
       'where were you born', 'where was i born', 'what city are you from',
     ],
-    a: 'secaucus, new jersey. about twenty minutes from manhattan.',
+    a: 'new jersey, about twenty minutes from manhattan.',
   },
   {
     // "where r u currently physically" got "i'm in philadelphia" -- a city that
@@ -2531,7 +2531,7 @@ export const CORPUS: Entry[] = [
   },
   {
     // "fav city" answered "manhattan" -- pulled off the end of the `from` entry,
-    // where manhattan is only a distance marker for secaucus. A city she likes
+    // where manhattan is only a distance marker for her hometown. A city she likes
     // and a city she lives near are different claims.
     id: 'fav-city',
     category: 'personal',

@@ -1,6 +1,7 @@
 import './global.css'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import { PostHog } from './PostHog'
 import { META, OG_IMAGE, SITE_URL } from './sections'
 
 // Defaults for the whole site. Each section overrides title, description and
@@ -99,6 +100,8 @@ export default function RootLayout({
         {children}
         {/* Page views, referrers and countries, in the Vercel dashboard's Analytics tab. No cookies. */}
         <Analytics />
+        {/* Clicks, time on page and visitor paths, in PostHog. Only runs on the live site. */}
+        <PostHog />
       </body>
     </html>
   )
