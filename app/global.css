@@ -313,6 +313,14 @@ a:focus-visible {
   width: 100%;
 }
 
+/* The nav marks keyboard focus with its own underline instead of a box. */
+.nav-link:focus-visible {
+  outline: none;
+}
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
 /* Section headings */
 .section-heading {
   font-family: 'Space Grotesk', 'Inter', sans-serif;

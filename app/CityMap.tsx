@@ -16,9 +16,7 @@ type Pin = { x: number; y: number; label: [number, number]; anchor: 'start' | 'm
 const PINS: Record<(typeof CITIES)[number], Pin> = {
   seattle: { x: 47, y: 45, label: [80, 66], anchor: 'start' },
   sf: { x: 46, y: 232, label: [78, 252], anchor: 'start' },
-  chicago: { x: 567, y: 154, label: [567, 118], anchor: 'middle' },
   nyc: { x: 771, y: 176, label: [860, 120], anchor: 'start', line: true },
-  jersey: { x: 771, y: 186, label: [868, 240], anchor: 'start', line: true },
   philly: { x: 754, y: 191, label: [720, 290], anchor: 'end', line: true },
 };
 
@@ -30,9 +28,19 @@ const BEEN = [
   { name: 'virginia beach', x: 741, y: 250, label: [785, 305] },
   { name: 'niagara falls', x: 699, y: 139, label: [699, 62] },
   { name: 'orlando', x: 661, y: 408, label: [600, 425] },
+  { name: 'chicago', x: 567, y: 154, label: [567, 118] },
   { name: 'indianapolis', x: 589, y: 194, label: [589, 252] },
   { name: 'boston', x: 815, y: 145, label: [845, 178] },
 ];
+
+// Where i'm from, marked with a star instead of a pin: no photos to jump to.
+const HOME = { x: 776, y: 204 };
+const starPoints = (cx: number, cy: number, R: number, r: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const d = i % 2 ? r : R;
+    return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
 
 export const cityAnchor = (city: string) => `photos-${city}`;
 
@@ -85,6 +93,16 @@ export default function CityMap() {
           </g>
         );
       })}
+      {/* Home: a star in jersey, named on hover or tap like the green dots. Drawn last so it sits on top. */}
+      <g
+        className={`lens-been lens-home${shown === 'jersey' ? ' is-on' : ''}`}
+        tabIndex={0}
+        aria-label="Home: jersey"
+        onClick={() => setShown((n) => (n === 'jersey' ? null : 'jersey'))}
+      >
+        <polygon points={starPoints(HOME.x, HOME.y, 22, 9)} />
+        <text x={785} y={305} textAnchor="start">jersey</text>
+      </g>
     </svg>
   );
 }

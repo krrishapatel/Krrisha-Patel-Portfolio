@@ -3,10 +3,6 @@
 // public/photos/gallery as <id>-sm.webp (the grid) and <id>.webp (opened).
 // w and h are the small file's size, so the grid can hold the space before it loads.
 export const GALLERY = [
-  { id: "river-crane-b", city: "chicago", date: "2026-09", place: "chicago river", alt: "A red crane over the Chicago River between glass towers", w: 540, h: 720 },
-  { id: "chicago-river", city: "chicago", date: "2026-09", place: "chicago river", alt: "The Chicago River curving between towers", w: 540, h: 720 },
-  { id: "chicago-park", city: "chicago", date: "2026-09", place: "grant park", alt: "The skyline over a green park with the sun overhead", w: 540, h: 720 },
-  { id: "pier-water", city: "chicago", date: "2026-09", place: "navy pier", alt: "Open blue water with Navy Pier and its wheel in the distance", w: 540, h: 720 },
   { id: "golden-gate-coast-b", city: "sf", date: "2026-07", place: "golden gate coast", alt: "The San Francisco coastline seen from above the Golden Gate", w: 540, h: 720 },
   { id: "pike-place", city: "seattle", date: "2026-07", place: "pike place", alt: "The Public Market Center sign lit red at night", w: 540, h: 720 },
   { id: "balloons", city: "seattle", date: "2026-06", place: "hot air balloon night", alt: "Hot air balloons glowing at dusk over a crowd", w: 540, h: 720 },
@@ -33,16 +29,21 @@ export const GALLERY = [
   { id: "golden-street-b", city: "philly", date: "2025-03", place: "golden hour street", alt: "A long city street at golden hour from up high", w: 540, h: 720 },
   { id: "edge-downtown", city: "nyc", date: "2024-07", place: "the edge", alt: "Downtown Manhattan and the Hudson seen from a skyscraper observation deck", w: 540, h: 720 },
   { id: "washington-square", city: "nyc", date: "2025-03", place: "washington square", alt: "Washington Square Park and the city beyond, seen from above", w: 540, h: 720 },
-  { id: "contrails", city: "jersey", date: "2024-11", place: "the meadowlands", alt: "Crossing contrails over marshland at dawn", w: 720, h: 600 },
   { id: "nyc-sunset", city: "nyc", date: "2024-07", place: "the edge", alt: "Sunset over the Hudson from a skyscraper observation deck", w: 720, h: 540 },
   { id: "queensboro", city: "nyc", date: "2024-07", place: "queensboro bridge", alt: "The underside of the Queensboro Bridge framing the lit skyline at dusk", w: 720, h: 540 },
   { id: "harbor-sunset", city: "nyc", date: "2024-07", place: "hudson harbor", alt: "Boat masts and the skyline at sunset", w: 720, h: 540 },
   { id: "winter-garden-b", city: "nyc", date: "2024-07", place: "winter garden", alt: "Palm trees inside a glass atrium at sunset", w: 540, h: 720 },
   { id: "rainbow-bagels", city: "nyc", date: "2024-07", place: "rainbow bagels", alt: "Rows of rainbow bagels lining a wall under Wall Street bagel shop signs", w: 540, h: 720 },
   { id: "midtown", city: "nyc", date: "2024-07", place: "midtown at blue hour", alt: "Midtown and the Empire State Building at blue hour from above", w: 720, h: 540 },
+  { id: "donuts", city: "philly", date: "2025-05", place: "donuts", alt: "A bakery case of colorful glazed donuts", w: 540, h: 720 },
+  // Hidden: these cities aren't in CITIES below, so their photos stay saved but don't show.
+  { id: "river-crane-b", city: "chicago", date: "2026-09", place: "chicago river", alt: "A red crane over the Chicago River between glass towers", w: 540, h: 720 },
+  { id: "chicago-river", city: "chicago", date: "2026-09", place: "chicago river", alt: "The Chicago River curving between towers", w: 540, h: 720 },
+  { id: "chicago-park", city: "chicago", date: "2026-09", place: "grant park", alt: "The skyline over a green park with the sun overhead", w: 540, h: 720 },
+  { id: "pier-water", city: "chicago", date: "2026-09", place: "navy pier", alt: "Open blue water with Navy Pier and its wheel in the distance", w: 540, h: 720 },
+  { id: "contrails", city: "jersey", date: "2024-11", place: "the meadowlands", alt: "Crossing contrails over marshland at dawn", w: 720, h: 600 },
   { id: "tennis-sunset-v2", city: "jersey", date: "2022-10", place: "after winning counties", alt: "A pink sunset over the tennis courts", w: 720, h: 540 },
   { id: "jersey-shore", city: "jersey", date: "2022-05", place: "asbury park", alt: "The beach and ocean at Asbury Park", w: 720, h: 480 },
-  { id: "donuts", city: "philly", date: "2025-05", place: "donuts", alt: "A bakery case of colorful glazed donuts", w: 540, h: 720 },
 ] as const;
 
 // Hikes that sit together in their own row at the bottom of their city.
@@ -68,7 +69,7 @@ export const ONE_ROW = new Set(['jersey']);
 export const TRAILS = new Set(['lake-22-trail', 'lake-22-above-b', 'cascades-b', 'teneriffe-falls-b']);
 
 // The order the city groups appear in on the page.
+// To show chicago or jersey again, add it here (and give it a pin in CityMap.tsx).
 export const CITIES = [
-  'seattle', 'sf', 'nyc', 'philly',
-  'chicago', 'jersey',
+  'seattle', 'philly', 'sf', 'nyc',
 ] as const;

@@ -87,7 +87,7 @@ div.theme-studio > .bg-pattern { display: none; }
   align-items: start;
 }
 @media (min-width: 900px) {
-  .studio-hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; max-width: 64rem; }
+  .studio-hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; max-width: 64.5rem; }
 }
 
 .studio-name {
@@ -113,7 +113,7 @@ div.theme-studio > .bg-pattern { display: none; }
   line-height: 1.55;
   font-weight: 300;
   color: var(--chalk-2);
-  max-width: 40rem;
+  max-width: 42rem;
 }
 .studio-lede strong { color: var(--chalk); font-weight: 400; }
 .studio-lede .u {
@@ -197,7 +197,7 @@ div.theme-studio > .bg-pattern { display: none; }
 .studio-wall .studio-print:nth-child(2) { margin-top: 2.5rem; }
 .studio-wall .studio-print:nth-child(4) { margin-top: 1.5rem; }
 
-.studio-crane { margin-left: auto; align-items: center; gap: 0.25rem; }
+.studio-crane { margin-left: auto; align-self: center; align-items: center; gap: 0.25rem; }
 .studio-crane .origami-svg { width: 96px; height: 96px; }
 .studio-crane .studio-hand { color: var(--chalk-3); transform: rotate(-4deg); }
 
@@ -546,7 +546,7 @@ div.theme-studio > .bg-pattern { display: none; }
 .studio-card-frame { padding: 12px 14px 10px; }
 .studio-card-name { margin-top: .6rem; font-size: 1.85rem; }
 .studio-card-type { font-size: 1.15rem; padding-bottom: .5rem; }
-.studio-card-stats { gap: .4rem; margin-top: .6rem; font-size: 1.12rem; }
+.studio-card-stats { gap: .75rem; margin-top: .6rem; font-size: 1.12rem; }
 .studio-card-stats b { font-size: .68rem; }
 
 /* Project cards: text on the left, a small print of the project on the right. */
@@ -988,6 +988,9 @@ html.theme-switching *::after {
   .lens-been:hover circle:not(.lens-hit) { transform: scale(1.4); }
   .lens-map:has(.lens-been:hover) .lens-been.is-on:not(:hover) text { opacity: 0; }
 }
+.lens-home polygon { fill: var(--ochre); stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+.lens-been.lens-home text { fill: var(--ochre); }
+.lens-home:hover polygon, .lens-home:focus-visible polygon, .lens-home.is-on polygon { transform: scale(1.3); }
 .lens-pin { cursor: pointer; outline: none; }
 .lens-pin circle { fill: var(--ochre); stroke: var(--paper); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
 .lens-pin text { font-family: 'Caveat', cursive; font-size: 64px; fill: var(--chalk); transition: fill .2s ease; }
@@ -1085,3 +1088,20 @@ html.theme-switching *::after {
 }
 @media (prefers-reduced-motion: reduce) { .lens-print, .lens-print:hover { transition: none; } }
 @media print { .lens-box { display: none !important; } }
+
+/* Hobbies in the intro you can poke at. */
+.studio-lede .hobby-hl { color: var(--chalk); }
+.studio-lede .hobby {
+  position: relative;
+  font: inherit;
+  color: var(--chalk);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* The tiny dotted crane at the end of the footer bar. */
+.footer-crane { margin-left: 0.5rem; line-height: 0; }
+.dot-crane { height: auto; touch-action: pan-y; }
+#sketchbook { scroll-margin-top: 6.5rem; }

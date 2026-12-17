@@ -1,6 +1,8 @@
 // The blog posts, for the RSS feed at /feed.xml. The posts themselves live in
 // Portfolio.tsx; when a new one goes up there, add a line here too.
-export const BLOG_POSTS: { slug: string; title: string; date: string; excerpt: string }[] = [
+// hidden: true keeps a post out of the feed and the newsletter while its card
+// is hidden on the site (HIDDEN_POSTS in Portfolio.tsx).
+export const ALL_POSTS: { slug: string; title: string; date: string; excerpt: string; hidden?: boolean }[] = [
   {
     slug: 'start-over',
     title: "i don't update things, i start over",
@@ -9,28 +11,29 @@ export const BLOG_POSTS: { slug: string; title: string; date: string; excerpt: s
       "updating is, unfortunately, not a word in my vocabulary. when something i made starts bugging me, i don't fix the part that bugs me. i open a blank file and rebuild the whole thing. this website, the one you're reading right now, has been torn down and rebuilt four separate times, each on some random night when i decided the old one was beyond saving. the latest version went up with a commit message that just says \"portfolio complete revamp,\" which might be the most honest sentence i've ever typed.",
   },
   {
-    slug: 'rewiring-notes',
-    title: "the gap between deciding and doing",
-    date: '2026-11-21',
-    excerpt:
-      "i've been trying to go on runs in public for an embarrassingly long time. not trying as in running and struggling. trying as in deciding, every few days, that tomorrow is the day, and then tomorrow shows up and the run doesn't happen. the worst part is how sure i am every time. lying in bed, i'm completely convinced. shoes by the door, route picked, 100% happening. then morning me wakes up and acts like she never agreed to any of it. i'm not scared of running. i'm scared of running past people. something about being seen mid-jog, red-faced and slightly out of breath, makes me want to evaporate.",
-  },
-  {
     slug: 'threading-lady',
     title: "everyone tells the threading lady everything",
+    date: '2026-11-28',
+    excerpt:
+      "every night my mom gets home from the salon with a hundred stories. she's barely through the door, keys still in her hand, and it's already started. someone's daughter got into medical school. someone's daughter moved to california and calls every single night. someone's daughter is getting married in three weeks and still hasn't picked a caterer. i've never met most of these people. i know more about their families than i know about some of my cousins.",
+  },
+  {
+    slug: 'picky-eater',
+    title: "am i a picky eater?",
     date: '2026-10-03',
     excerpt:
-      "every night my mom gets home from the salon with a hundred stories. she's barely through the door, keys still in her hand, and it's already started. someone's daughter got into medical school. someone's daughter moved to california and doesn't call anymore. someone's daughter is getting married in three weeks and still hasn't picked a caterer. i've never met most of these people. i know more about their families than i know about some of my cousins.",
+      "i can't tell you if i'm a picky eater. some days i'm the easiest person in the world. put anything in front of me and i'll finish it. i've eaten things i couldn't pronounce and things i didn't know the name of. by that logic, i am the least picky person you know.",
   },
   {
     slug: 'night-before',
     title: "i like the night before more than the actual thing",
     date: '2026-08-29',
     excerpt:
-      "my favourite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i've already read every review, picked my order, picked my backup order, and eaten both twice in my head. i'm a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn't happened yet.",
+      "my favorite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i've already read every review, picked my order, picked my backup order, and eaten both twice in my head. i'm a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn't happened yet.",
   },
   {
     slug: 'born-into-it',
+    hidden: true,
     title: "would i choose this if i hadn't been born into it?",
     date: '2026-07-10',
     excerpt:
@@ -57,25 +60,6 @@ export const BLOG_POSTS: { slug: string; title: string; date: string; excerpt: s
     excerpt:
       "my first \"business\" was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, mini furniture, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i'd spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just...",
   },
-  {
-    slug: 'figure-drawing',
-    title: "the hesitation in my strokes",
-    date: '2025-05-30',
-    excerpt:
-      "i'd been going to the same art studio for five years when my teacher picked me for a workshop with artists from all over the state. i walked in and everyone was older than me, better than me, and already working. their easels were covered in sketches before i'd even figured out where to put mine.",
-  },
-  {
-    slug: 'head-vs-feet',
-    title: "the four hour debate about whether our head grows faster than our feet",
-    date: '2025-05-18',
-    excerpt:
-      "my brother and i have an ongoing tradition where we debate completely absurd questions until one of us gives up or my grandmother yells at us to go to sleep. last week's topic: does your head grow faster than your feet.",
-  },
-  {
-    slug: 'bead-collection',
-    title: "why i collect beads off the floor at every cultural event",
-    date: '2025-05-09',
-    excerpt:
-      "i have a habit that confuses literally everyone who knows me. at big cultural gatherings, weddings, festivals, dance performances, i'm the person crouched down scanning the floor for the beads and crystals that fall off people's outfits while they're dancing.",
-  },
 ];
+
+export const BLOG_POSTS = ALL_POSTS.filter((p) => !p.hidden);

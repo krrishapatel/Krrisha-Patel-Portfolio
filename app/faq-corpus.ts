@@ -363,7 +363,7 @@ export const CORPUS: Entry[] = [
       'ur real job', 'your real job', 'real job', 'whats your real job',
       'ur actual job', 'your actual job', 'actual job',
     ],
-    a: '{aws} sde intern at aws. built a malware scanner that sits in the procurement path for data centers across 12 regions, so hardware gets checked before it ships. got the deploy artifact from 287MB to 159MB with a lambda/fargate split.',
+    a: '{aws} software developer intern at aws. built a malware scanner for the files vendors upload to the aws data center procurement tool, 70K+ payloads, so every quote and contract gets checked before anyone opens it. trimmed unused aws sdk modules and shaded dependencies to take the deploy artifact from 287MB to 159MB.',
   },
   {
     // "r u giong to return to aws" was answered with what she liked about it --
@@ -437,7 +437,7 @@ export const CORPUS: Entry[] = [
       'what team were you on at aws', 'which team at aws', 'what team',
       'what org at aws', 'what group at aws',
     ],
-    a: 'infrastructure supply chain management team. java/typescript malware scanner for data center procurement, secured supplier document intake across 12 global regions. lambda and sqs on the upload path, fargate for the bulk pipeline, cdk for the infra. the interesting constraint was artifact size: 287MB down to 159MB.',
+    a: 'infrastructure supply chain management team. java/typescript malware scanner for data center procurement, scanned 70K+ global procurement payloads uploaded by vendors. lambda and sqs on the upload path, fargate for the bulk pipeline, cdk for the infra. the interesting constraint was artifact size: 287MB down to 159MB.',
   },
   {
     // "how to get an internship" was answered with her whole employer history,
@@ -478,7 +478,7 @@ export const CORPUS: Entry[] = [
       'work history', 'what companies', 'summarize your experience',
       'overview of your work',
     ],
-    a: 'aws (sde intern, 2026), very good ventures (swe intern, 2025), richmond quantitative advisors (ml intern), advanced health academy (swe intern, 2024), ipmd (ai/ml dev intern, 2021–2024), jane street (academy of math and programming, 2024), prosthetix (lead researcher, 2023–2024). finance side: goahead ventures (vc analyst, 2024), phelps forward (scholar, 2025–present).',
+    a: 'aws (software developer intern, 2026), very good ventures (swe intern, 2025), richmond quantitative advisors (ml intern), advanced health academy (swe intern, 2024), ipmd (ai/ml dev intern, 2021–2024), jane street (academy of math and programming, 2024), prosthetix (lead researcher, 2023–2024). finance side: goahead ventures (vc analyst, 2024), phelps forward (scholar, 2025–present).',
   },
   {
     // "wat else do i needa know abt u besides stuff on resume" had no entry, so it
@@ -555,7 +555,7 @@ export const CORPUS: Entry[] = [
     category: 'work',
     q: 'tell me about very good ventures',
     alt: ['vgv', 'nascar project', 'race strategy', 'nascar'],
-    a: 'built a race strategy assistant for nascar analysts, an llm reads live race state and suggests calls, cut decision time 30%. the pipeline handled about 1.2M real-time events and i got roughly 30% off the latency. also automated a tax firm workflow there that saved them $100K+ a year.',
+    a: 'built a race strategy assistant for nascar analysts, an llm reads live race state and suggests calls, cut decision time 30%. telemetry streams through gcp pub/sub, about 1.2M events across live and e-sim races. i also made the flutter sync 35% faster. also automated a tax firm workflow there that saved them $100K+ a year.',
   },
   {
     id: 'richmond',
@@ -685,7 +685,7 @@ export const CORPUS: Entry[] = [
       'org', 'fav org', 'favorite org', 'your org', 'orgs',
       'what have you started', 'what did you start', 'thing you started',
     ],
-    // Numbers are her ventures page's, which is the published set: 300+ resources
+    // Numbers are her ventures page's, which is the published set: 200+ resources
     // rather than 1,000+, "several continents" rather than five, 5.5+ years rather
     // than a 2019-to-2024 range.
     //
@@ -693,7 +693,7 @@ export const CORPUS: Entry[] = [
     // one on the why entry below -- one said "at 14, six people on a zoom call",
     // the other a discord server during covid -- and with both in the corpus the
     // model picked whichever read better. It belongs on the why question.
-    a: "a global community connecting students interested in healthcare with the professionals, resources, & mentorship most of them have no way to reach. ran it 5.5+ years & grew it to 4,500+ members across several continents, 300+ resources, eight student-run departments, 85+ interns, & a podcast on spotify. check out the ventures page for more info!",
+    a: "a global community connecting students interested in healthcare with the professionals, resources, & mentorship most of them have no way to reach. ran it 5.5+ years & grew it to 4,500+ members across several continents, 200+ resources, eight student-run departments, 85+ interns, & a podcast on spotify. check out the ventures page for more info!",
   },
   {
     // Every "why" phrasing for this returned none, so it fell through to the
@@ -841,7 +841,7 @@ export const CORPUS: Entry[] = [
       'pgx', 'drug gene', 'pharmacogenomics', 'cpic',
       'pharmacogenomic', 'drug interaction checker',
     ],
-    a: 'a drug-gene interaction checker built on cpic guidelines that refuses to guess. core rule: never let "no known interaction" and "cannot assess this gene" collapse into the same answer, because absence of data is not absence of risk. 455 tests.',
+    a: 'a drug-gene interaction checker built on cpic guidelines that refuses to guess. core rule: never let "no known interaction" and "cannot assess this gene" collapse into the same answer, because absence of data is not absence of risk. 460 tests.',
   },
   {
     id: 'runtime-optimizer',
@@ -851,7 +851,14 @@ export const CORPUS: Entry[] = [
       'runtime optimizer', 'quantization', 'quantize', 'llm optimizer',
       'inference optimization', 'model compression',
     ],
-    a: 'it quantizes a pytorch transformer and then checks whether it actually got faster. on distilbert, int8 made the model 48% smaller, but at 128 tokens it ran slower, and the tool says so instead of hiding it.',
+    a: 'it quantizes a pytorch transformer and then checks whether it actually got faster. on distilbert, int8 made the model 48% smaller but ran slower at 128 tokens. on distilgpt-2 decoding, onnx runtime int8 cut per-token latency 63% (11 to 4 ms), but perplexity got 27% worse. the tool reports both.',
+  },
+  {
+    id: 'plumb',
+    category: 'projects',
+    q: 'what is plumb?',
+    alt: ['plumb', 'inference engine', 'llm inference', 'rust project', 'llm from scratch', 'metal gpu'],
+    a: 'an llm inference engine i wrote from scratch in rust. it runs qwen2.5 on the cpu or an apple gpu, and checks all 219 steps of a forward pass against pytorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right.',
   },
   {
     id: 'arraydiff',
@@ -895,7 +902,7 @@ export const CORPUS: Entry[] = [
     // The list, then the page, at her instruction: "shuold also say for more info
     // check out the projects page". Ten names is a lot to read and none of them say
     // what the thing does, so the pointer is doing the real work here.
-    a: 'pharmacogenomic record, exchange simulator, excel workbook diff, doc-to-api, llm runtime optimizer, algorithmic trading simulator, ragchat, order book market impact, imc prosperity 2026, heart disease ai platform, arraydiff, blobby, song stuck in my head. check out the projects page for more info!',
+    a: 'plumb, arraydiff, exchange simulator, open source contributions, pharmacogenomic record, doc-to-api, excel workbook diff, llm runtime optimizer, blobby, imc prosperity 2026, ragchat, order book market impact, heart disease ai platform, song stuck in my head. check out the projects page for more info!',
   },
   {
     // Split off `this-site`, which is the stack and owned every phrasing with
@@ -1281,7 +1288,7 @@ export const CORPUS: Entry[] = [
     // technology, the answer has to be one technology.
     //
     // Pharmacogenomics because it is the one she has actually built on: pgx above
-    // is a drug-gene interaction checker on cpic guidelines with 455 tests.
+    // is a drug-gene interaction checker on cpic guidelines with 460 tests.
     id: 'fav-technology',
     category: 'personal',
     q: 'what technology are you most interested in?',
@@ -1921,7 +1928,7 @@ export const CORPUS: Entry[] = [
     a: 'the m&t community honestly. plus how much room there is to poke around in totally different areas.',
   },
   {
-    // "whered u live freshman year" got secaucus, because `from` owns every
+    // "whered u live freshman year" got her hometown, because `from` owns every
     // where-do-you-live phrasing. A question with "freshman year" in it is
     // about penn housing, not her hometown.
     id: 'dorm',
@@ -2000,7 +2007,7 @@ export const CORPUS: Entry[] = [
       'hometown', "where'd you grow up", 'where are you based', 'from',
       'where were you born', 'where was i born', 'what city are you from',
     ],
-    a: 'secaucus, new jersey. about twenty minutes from manhattan.',
+    a: 'new jersey, about twenty minutes from manhattan.',
   },
   {
     // "where r u currently physically" got "i'm in philadelphia" -- a city that
@@ -2531,7 +2538,7 @@ export const CORPUS: Entry[] = [
   },
   {
     // "fav city" answered "manhattan" -- pulled off the end of the `from` entry,
-    // where manhattan is only a distance marker for secaucus. A city she likes
+    // where manhattan is only a distance marker for her hometown. A city she likes
     // and a city she lives near are different claims.
     id: 'fav-city',
     category: 'personal',
@@ -2792,7 +2799,7 @@ export const CORPUS: Entry[] = [
       'how do you use both', 'where do the two overlap',
     ],
     supersedes: ['career-trajectory', 'vc'],
-    a: 'the trading simulator i built in c++. the engineering is the matching engine keeping up with thousands of ticks a second, the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
+    a: 'the exchange simulator i built in c++. the engineering is the matching engine keeping up with thousands of ticks a second, the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
   },
   {
     // The fall is spent off campus, and that is the whole answer. A reason was written here, approved, and then
@@ -2823,7 +2830,7 @@ export const CORPUS: Entry[] = [
       'ai trading simulator', 'order book project', 'limit order book',
       'c++ project', 'cpp project',
     ],
-    a: 'a multi-threaded c++ engine that matches limit orders on thousands of ticks a second, with strategy backtesting on top of it. more on the projects page!',
+    a: 'thats my exchange simulator: a c++ matching engine that matches an order in about 118ns, with python trading agents and a live dashboard on top. more on the projects page!',
   },
   {
     // "r u going back to school" was answered "not currently planning on it!"
