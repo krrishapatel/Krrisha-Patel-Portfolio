@@ -1685,7 +1685,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an LLM inference engine written from scratch in Rust, running Qwen2.5 on the CPU or an Apple GPU. all 219 steps of a forward pass are checked against PyTorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right. it caught a real RMSNorm summation bug with 14x PyTorch&apos;s error.
+                  an LLM inference engine written from scratch in Rust, running Qwen2.5 on the CPU or an Apple GPU at about 50 tokens a second (int4 on an M4), 73 to 89% of llama.cpp&apos;s speed. all 219 steps of a forward pass are checked against PyTorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right. it caught a real RMSNorm summation bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1720,7 +1720,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a simulated stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second, with 80 GoogleTest tests. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it, and a live React dashboard streams the order book.
+                  a simulated stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second, with 8 order types, auctions and 80 GoogleTest tests. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it (a PPO agent learned inventory skew on its own), and a live React dashboard streams the order book.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -2614,7 +2614,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Built Python services that track each car&apos;s state (tire wear, fuel, gaps) and flag strategic moments like cautions and pit windows</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Used an LLM to turn those moments into short recommendations, checked by a JSON schema and hard rules, with a rule-based fallback</p>
+                      <p>Used an LLM to turn those moments into short recommendations, gated by 4 checks (a 3-action schema, race-state sanity, confidence and a timeout), falling back to rules in under 2s when any failed</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Cut strategists&apos; decision time about 30%, measured on replayed races</p>
@@ -2671,6 +2671,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Cut model training time 20% (5h → 4h) over 100K+ images by moving the training pipeline to PyTorch with S3 data loading</p>
                     </div>
                     <div className="detail-row detail-pink">
+                      <p>Deployed 7-class emotion detection into live patient video calls through a SageMaker endpoint, driving an on-screen avatar</p>
+                    </div>
+                    <div className="detail-row detail-pink">
                       <p>Increased adoption rates among healthcare professionals globally</p>
                     </div>
                   </div>
@@ -2694,10 +2697,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   <div className="detail-list">
                     <div className="detail-row detail-blue">
-                      <p>Applied discrete math, number theory, game theory and graph theory to algorithmic trading simulations with traders</p>
+                      <p>Designed 3 trading strategies with discrete math and game theory: bond market-making, XLF ETF basket arbitrage and VALE/VALBZ ADR arbitrage</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Built a market-making algorithm for a 6-hour trading challenge, then rewrote most of it mid-competition when the market broke the model&apos;s assumptions</p>
+                      <p>Coded them into a Python bot for a 6-hour trading challenge, then rewrote most of it mid-competition when the market broke the model&apos;s assumptions</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Ranked top 10 out of 80+, generating $9M+ simulated P&amp;L</p>
@@ -2945,7 +2948,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <img className="project-shot" src="/projects/plumb/accuracy.webp" alt="Line chart of error at all 219 steps of a forward pass: Plumb's error sits at or below PyTorch float32's almost everywhere, and all 219 steps pass" width={1600} height={900} loading="lazy" />
                   <p>
-                    On the GPU, generating text runs at 73 to 89% of llama.cpp&apos;s speed at matched settings, and about 60 to 65% of MLX&apos;s. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
+                    On an M4 GPU, int4 generation runs at about 50 tokens a second, 73 to 89% of llama.cpp&apos;s speed at matched settings, and about 60 to 65% of MLX&apos;s. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
                   </p>
                   <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second. bf16: plumb 32.9, llama.cpp 38.9, MLX 51.1. int8: 42.4, 47.8, 66.0. int4: 49.9, 67.9, 81.7" width={1600} height={900} loading="lazy" />
                   <PlumbBreak />
@@ -3102,13 +3105,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <img className="project-shot" src="/projects/exchange/latency.webp" alt="Matching engine latency: cancel 34 ns, add 61 ns, limit match 118 ns, 5-level sweep 1029 ns, against a 1 microsecond target" width={1600} height={900} loading="lazy" />
                   <p>
-                    It supports the harder order types too (IOC, FOK, iceberg, stop, pegged), plus opening and closing
-                    auctions.
+                    It supports 8 order types (GTC, IOC, FOK, market, iceberg, stop, stop-limit and pegged), plus opening and
+                    closing auctions.
                   </p>
                   <p>
                     Above the engine: pybind11 bindings expose the full API to Python, a Gymnasium-compliant environment
                     lets you train agents with PPO or SAC, and synthetic order flow is generated with Hawkes processes so
-                    you can replay calm, volatile, and flash-crash scenarios. A React dashboard streams the book, trades,
+                    you can replay calm, volatile, and flash-crash scenarios. A PPO agent trained on it learned to skew its quotes against its inventory on its own, and matched a hand-written inventory rule over 400 held-out seeds (17.5 ± 0.4 vs 17.9 ± 0.5). A React dashboard streams the book, trades,
                     and agent PnL live over WebSocket.
                   </p>
                   <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 10 runs: profit 394.6 versus 388.7, average inventory 3.3 versus 8.2 units, peak 13.9 versus 18.8" width={1600} height={900} loading="lazy" />
