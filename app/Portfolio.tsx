@@ -1051,7 +1051,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h3 className="studio-hand">what i&apos;m up to</h3>
                 <p>
                   learning by building first: getting something rough working, then reading the source until i know why it works. my favorite was
-                  a language model i wrote from scratch and debugged layer by layer. these days i&apos;m trying to understand myself the same way: saying yes more often, asking myself better questions, and reading about why i do what i do. always learning, always
+                  an llm inference engine i wrote from scratch and debugged layer by layer. these days i&apos;m trying to understand myself the same way: saying yes more often, asking myself better questions, and reading about why i do what i do. always learning, always
                   building, always curious.
                 </p>
               </div>
@@ -1971,8 +1971,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="interactive-card p-6">
                   <h4 className="font-semibold text-lg mb-3 text-slate-200">Research &amp; Writing</h4>
                   <div className="detail-list detail-list-static text-sm">
-                    <div className="detail-row detail-blue">
-                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium</p>
+                    <div className="detail-row detail-blue poster-row" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>
+                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see">see poster →</span></p>
+                      <img className="poster-peek" src="/research/egfr-poster-thumb.webp" alt="" aria-hidden="true" width={720} height={514} loading="lazy" decoding="async" />
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Co-authored "The Future Is STEM" Book (#1 Release)</p>
@@ -2606,10 +2607,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Provisioned infrastructure as code with AWS CDK for repeatable deploys</p>
                     </div>
                     <div className="detail-row detail-orange">
-                      <p>Optimized JVM artifacts, cutting package size 45% from 287MB to 159MB</p>
+                      <p>Optimized JVM artifacts, cutting package size 45% from 287MB to 159MB and cold starts by 320ms</p>
                     </div>
                     <div className="detail-row detail-orange">
-                      <p>Eliminated 90-minute delays by redesigning asynchronous SQS workflows</p>
+                      <p>Eliminated 90-minute queue backlogs and raised throughput 4x by redesigning asynchronous SQS workflows</p>
                     </div>
                     <div className="detail-row detail-orange">
                       <p>Restored CloudWatch monitoring and alarms across the scanning service</p>
@@ -2688,9 +2689,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Cut model training time 20% (5h → 4h) over 100K+ images by moving the training pipeline to PyTorch with S3 data loading</p>
                     </div>
                     <div className="detail-row detail-pink">
-                      <p>Added face detection and alignment ahead of the emotion classifier, so every frame it scored was a centered, consistently framed face</p>
-                    </div>
-                    <div className="detail-row detail-pink">
                       <p>Increased adoption rates among healthcare professionals globally</p>
                     </div>
                   </div>
@@ -2717,7 +2715,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Applied discrete math, number theory, game theory and graph theory to algorithmic trading simulations with traders</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Ranked top 10 out of 80+ in a 6-hour trading simulation, generating $9M+ P&amp;L</p>
+                      <p>Ranked top 10 out of 80+ in a 6-hour trading simulation, generating $9M+ simulated P&amp;L</p>
                     </div>
                   </div>
                 </div>
@@ -2735,16 +2733,16 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Constructed affordable myoelectric prosthetics using Arduino and Raspberry Pi Pico</p>
                     </div>
                     <div className="detail-row detail-amber">
-                      <p>Cut production costs by 50% through innovative design and material selection</p>
+                      <p>Cut production costs by 50% through design and material choices</p>
                     </div>
                     <div className="detail-row detail-amber">
                       <p>Improved mobility by 20% in clinical simulations and testing</p>
                     </div>
                     <div className="detail-row detail-amber">
-                      <p>Spearheaded usability testing and promoted designs to rehabilitation centers</p>
+                      <p>Led usability testing and presented designs to rehabilitation centers</p>
                     </div>
                     <div className="detail-row detail-amber">
-                      <p>Developed comprehensive testing protocols for clinical validation</p>
+                      <p>Developed testing protocols for clinical validation</p>
                     </div>
                   </div>
                 </div>
@@ -2769,9 +2767,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     </div>
                     <div className="detail-row detail-green">
                       <p>Presented analyses to influence funding decisions and investment strategies</p>
-                    </div>
-                    <div className="detail-row detail-green">
-                      <p>Leveraged financial modeling and market research to assess growth potential</p>
                     </div>
                     <div className="detail-row detail-green">
                       <p>Strengthened deal pipeline by qualifying 10% more leads</p>
@@ -3126,7 +3121,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
                     matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
                     latency numbers where they are: ~61ns to add an order, ~34ns to cancel, ~118ns for a limit match,
-                    8.5M matches/sec. Everything stays under the 1μs target.
+                    8.5M matches/sec. Everything stays under the 1μs target, and 80 GoogleTest tests cover the engine.
                   </p>
                   <img className="project-shot" src="/projects/exchange/latency.webp" alt="Matching engine latency: cancel 34 ns, add 61 ns, limit match 118 ns, 5-level sweep 1029 ns, against a 1 microsecond target" width={1600} height={900} loading="lazy" />
                   <p>
@@ -3237,13 +3232,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <div className="detail-list">
                     <div className="detail-row detail-blue">
-                      <p><strong>OpenTelemetry Python</strong> (merged): documentation named an environment variable that didn&apos;t match the one the code actually reads.</p>
+                      <p><strong>OpenTelemetry Python</strong> (merged): documentation named an environment variable that didn&apos;t match the one the code actually reads. <a href="https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4912" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #4912 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>MLX and PyTorch</strong> (bug reports): MLX fixed a floor_divide bug I reported, and three PyTorch reports of silently wrong results are open and triaged.</p>
+                      <p><strong>MLX and PyTorch</strong> (bug reports): MLX fixed a floor_divide bug I reported, and three PyTorch reports of silently wrong results are open and triaged. <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>Supervisor</strong> (open): a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table.</p>
+                      <p><strong>Supervisor</strong> (open): a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table. <a href="https://github.com/Supervisor/supervisor/pull/1721" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1721 ↗</a>, <a href="https://github.com/Supervisor/supervisor/pull/1719" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1719 ↗</a></p>
                     </div>
                   </div>
                   <div className="mt-6 pt-4 border-t border-slate-700">
@@ -3343,6 +3338,24 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
+            {selectedProject === 'egfr-poster' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate</h2>
+                <div className="text-sm text-slate-400 mb-6">Poster • Inaugural Anti-Racism in MedEd Symposium</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <p>
+                    A systematic review with The Warren Alpert Medical School of Brown University and the Institute for Healing and Justice in Medicine. In 2021 a race-free equation for kidney function replaced the old race-based one, but by 2022 only about 30% of surveyed US labs had switched. We reviewed how hospitals and labs that made the switch did it, to give others a playbook.
+                  </p>
+                  <a href="/research/egfr-poster.webp" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="block">
+                    <img className="project-shot" src="/research/egfr-poster.webp" alt="Poster: a systematic review of implementing the race-free CKD-EPI 2021 equation for estimating glomerular filtration rate, with background, objectives, design, a sample timeline from the University of Washington, a PRISMA flow diagram, and recommendations on communication, assays, programming and reporting" width={3024} height={2160} loading="lazy" decoding="async" />
+                  </a>
+                  <div className="pt-2">
+                    <a href="/research/egfr-poster.webp" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200 text-sm">open full size ↗</a>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {selectedProject === 'grow' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Grow – J.P. Morgan Code for Good 2025</h2>

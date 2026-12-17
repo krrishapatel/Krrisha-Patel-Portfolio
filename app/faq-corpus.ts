@@ -575,7 +575,7 @@ export const CORPUS: Entry[] = [
       'quant', 'trading internship', 'did you do quant', 'jane street',
       'quantitative trading', 'hft', 'high frequency trading',
     ],
-    a: 'academy of math and programming, game theory and graph problems pointed at trading decisions, then the electronic trading challenge. six hours, 80+ people. i scrapped my strategy halfway through because it was clearly not working, rebuilt on the spot, finished top 10 by pnl with $9M+ profit.',
+    a: 'academy of math and programming, game theory and graph problems pointed at trading decisions, then the electronic trading challenge. six hours, 80+ people. i scrapped my strategy halfway through because it was clearly not working, rebuilt on the spot, finished top 10 with $9M+ simulated p&l.',
   },
   {
     // A false premise, and the most inviting one in the file: jane street was the
@@ -1127,7 +1127,7 @@ export const CORPUS: Entry[] = [
       'how good is your rust', 'rust experience', 'have you used rust',
       'do you write rust', 'how well do you know rust',
     ],
-    a: 'enough to write plumb in it, about 4,000 lines of rust and metal. still learning.',
+    a: 'enough to write plumb in it, about 3,700 lines of rust and metal. still learning.',
   },
   {
     // "what stack do you use" came back "full-stack development", which is not a
