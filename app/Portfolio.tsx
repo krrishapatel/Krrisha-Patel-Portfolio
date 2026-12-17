@@ -11,6 +11,10 @@ import FaqAsk from './FaqAsk';
 import Subscribe from './Subscribe';
 import { META, SECTIONS } from './sections';
 import Gallery from './Gallery';
+import PlumbBreak from './PlumbBreak';
+import BlobbyPet from './BlobbyPet';
+import PgxAsk from './PgxAsk';
+import ExchangeBook from './ExchangeBook';
 import './studio.css';
 
 // Posts that stay written but are kept off the site for now. Taking a slug
@@ -308,7 +312,6 @@ const ARTWORKS = [
   { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
 
-
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // Each click on the K sends off a paper crane; the ids key them until they fly away.
@@ -426,7 +429,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [introState, setIntroState] = useState<'pending' | 'typing' | 'leaving' | 'done'>('pending');
   const [typedCount, setTypedCount] = useState(0);
   const [showScrollCue, setShowScrollCue] = useState(false);
-
 
   // Show the scroll cue only while the artworks are out of view. It's pinned
   // above the fixed footer rather than sitting in the flow: on a ~776px-tall
@@ -724,7 +726,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   });
 
 
-
   // Custom cursor tracking.
   //
   // Two rules keep this from feeling laggy:
@@ -794,7 +795,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       document.removeEventListener('mouseleave', handleLeave);
     };
   }, []);
-
 
   return (
     <div className={`min-h-screen bg-slate-900 text-white relative theme-studio${lightMode ? ' theme-light' : ''}`}>
@@ -2271,14 +2271,12 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   )}
 
 
-
                   <BlogArt id={selectedBlog} />
                 </div>
               </div>
             )}
             
             <div className="space-y-8">
-
 
 
 
@@ -2396,7 +2394,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
 
 
-
             </div>
           </div>
         )}
@@ -2438,16 +2435,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   challenge both logic and creativity. i've designed several escape rooms for friends, and the best part is 
                   watching people's faces when they finally solve a particularly tricky puzzle. it's like watching someone 
                   discover a new superpower.
-                </p>
-              </div>
-
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">what's something you think is weird but actually makes perfect sense?</h3>
-                <p className="body-text leading-relaxed">
-                  the fact that we spend 8 hours a day staring at screens, then come home and immediately grab our phones 
-                  to scroll through more screens. it's like we're training ourselves to be digital creatures. but then i realize 
-                  that's exactly what's happening - we're evolving to process information differently. our brains are literally 
-                  rewiring to handle the digital world. so maybe it's not weird at all, just evolution in real-time.
                 </p>
               </div>
 
@@ -2549,7 +2536,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
           </div>
         )}
       </main>
-
 
       {/* Work Modal */}
       {selectedWork && (
@@ -2962,6 +2948,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     On the GPU, generating text runs at 73 to 89% of llama.cpp&apos;s speed at matched settings, and about 60 to 65% of MLX&apos;s. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
                   </p>
                   <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second. bf16: plumb 32.9, llama.cpp 38.9, MLX 51.1. int8: 42.4, 47.8, 66.0. int4: 49.9, 67.9, 81.7" width={1600} height={900} loading="lazy" />
+                  <PlumbBreak />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/Plumb"
@@ -3005,6 +2992,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             )}
             {selectedProject === 'blobby' && (
               <div>
+                <BlobbyPet />
                 <h2 className="section-heading text-3xl mb-4">Blobby</h2>
                 <div className="text-sm text-slate-400 mb-6">Swift • SwiftUI • macOS • AppleScript</div>
                 <div className="body-text leading-relaxed space-y-4">
@@ -3084,6 +3072,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     Of the 1,226 positions in the reference, 208 have no rsID and can never be read from a consumer array. CYP2D6, one of the most important genes for drug response, can&apos;t be resolved from consumer data at all.
                   </p>
                   <p>A late review caught a gene with zero coverage being reported as called. Now a gene only counts as covered once every position it needs is proven present.</p>
+                  <PgxAsk />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/Pharmacogenomic-Record"
@@ -3123,6 +3112,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     and agent PnL live over WebSocket.
                   </p>
                   <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 10 runs: profit 394.6 versus 388.7, average inventory 3.3 versus 8.2 units, peak 13.9 versus 18.8" width={1600} height={900} loading="lazy" />
+                  <ExchangeBook />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://exchange-simulator.vercel.app"
