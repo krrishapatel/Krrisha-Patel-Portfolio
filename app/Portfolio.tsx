@@ -1579,8 +1579,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       &ldquo;Did you see how lean her muscles are?&rdquo; a teammate whispered once,
                       watching another girl on our tennis team stretch before a match. Underneath the
                       trophies, I had been noticing for a while how constant self-comparison was wearing
-                      down people I cared about. One of my closest teammates was dealing with anorexia
-                      and I didn&apos;t know how to help beyond being there.
+                      down people I cared about. One of my closest teammates was struggling with an eating
+                      disorder, and I didn&apos;t know how to help beyond being there.
                     </p>
                     <p>
                       Around the same time I joined Harvard&apos;s STRIPED Initiative, working with
@@ -2766,7 +2766,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Managed a $175M portfolio and conducted due diligence on 15+ startups</p>
                     </div>
                     <div className="detail-row detail-green">
-                      <p>Presented analyses to influence funding decisions and investment strategies</p>
+                      <p>Presented my diligence findings to the investment team ahead of funding decisions</p>
                     </div>
                     <div className="detail-row detail-green">
                       <p>Strengthened deal pipeline by qualifying 10% more leads</p>
@@ -2791,9 +2791,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     </div>
                     <div className="detail-row detail-teal">
                       <p>Analyzing DCF, LBO, and merger models through hands-on projects</p>
-                    </div>
-                    <div className="detail-row detail-teal">
-                      <p>Researched top financial companies and functional areas</p>
                     </div>
                     <div className="detail-row detail-teal">
                       <p>Building relationships with executives and older PF Grads</p>

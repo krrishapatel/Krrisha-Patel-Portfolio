@@ -4483,7 +4483,7 @@ export const CORPUS: Entry[] = [
     // ventures page for more info". What came out is not lost -- the workshops lesson
     // moved to metahealth-lesson below, where it is the answer to its own question
     // rather than a tail on this one.
-    a: "a teammate on my tennis team was dealing w anorexia & i didn't know how to help beyond being there. that, plus working on how diet pills get marketed to teens, is why i started metahealth. check out the ventures page for more info!",
+    a: "watching people on my tennis team wear themselves down comparing bodies, plus working on how diet pills get marketed to teens, is why i started metahealth. check out the ventures page for more info!",
   },
   {
     // Her own two lines, carried over from the end of why-metahealth when that answer
