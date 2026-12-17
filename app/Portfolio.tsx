@@ -1218,10 +1218,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/janestreet.svg" alt="" width={22} height={22} loading="lazy" />Jane Street Capital</h3>
                     <span className="text-sm text-slate-400 bg-blue-900/50 px-3 py-1 rounded-full">Jun 2024 - Aug 2024</span>
                   </div>
-                  <p className="role-line body-text text-sm mb-3">Academy of Math and Programming Intern</p>
+                  <p className="role-line body-text text-sm mb-3">Academy of Math and Programming</p>
                   <p className="body-text mb-3">
-                    game theory and graph problems pointed at trading decisions, then the trading challenges themselves.
-                    finished top 10 of 80+ in a 6-hour trading simulation ($9M+ simulated P&amp;L).
+                    built a market-making algorithm for a 6-hour trading challenge, rewrote most of it mid-run when the market broke an assumption, and finished top 10 of 80+ ($9M+ simulated P&amp;L).
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Algorithm Design</span>
@@ -1423,7 +1422,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/p4m.png" alt="" width={22} height={22} loading="lazy" />Passion4Med</h3>
                     <p className="body-text text-slate-300 mt-2">Founder &amp; CEO</p>
                   </div>
-                  <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full whitespace-nowrap">5.5+ years</span>
+                  <span className="text-sm text-slate-400 bg-pink-900/50 px-3 py-1 rounded-full whitespace-nowrap">6 years</span>
                 </header>
 
                 <p className="body-text text-lg venture-lede">
@@ -1456,7 +1455,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="venture-col">
   <div className="body-text venture-body">
                     <p>
-                      It started during COVID as a Discord server, because my high school was small and
+                      It started during COVID as a Discord server, because my middle school was small and
                       almost nobody there was interested in medicine. Within weeks hundreds of strangers
                       across several continents had joined, all asking the same question: how do you
                       actually get into healthcare? The information exists, but it moves through people.
@@ -1501,8 +1500,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="venture-lesson-label">what I took from it</div>
                   <p>
                     Reach is the easiest metric to grow and the easiest one to overvalue. Nothing
-                    we shipped worked unless a student asked for it first, and the fifty in
-                    one-on-one mentorship got more out of it than the other 4,450 combined.
+                    we shipped worked unless a student asked for it first, and the 50+ in
+                    one-on-one mentorship got more out of it than everyone else combined.
                   </p>
                   {/* Same treatment as the repo link at the foot of a project card:
                       hairline rule, small blue text, bare URL. Inside the lesson
@@ -1703,7 +1702,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports filed against PyTorch, MLX and JAX.
+                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports against PyTorch, MLX and JAX: PyTorch triaged 3 as silent-correctness bugs, and MLX fixed 1.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -2629,25 +2628,25 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   <div className="detail-list">
                     <div className="detail-row detail-blue">
-                      <p>Streamed NASCAR and e-sim race telemetry, about 1.2M events, through GCP Pub/Sub into a real-time race-strategy assistant</p>
+                      <p>Streamed NASCAR and e-sim race telemetry (about 1.2M events) through GCP Pub/Sub into a real-time race-strategy assistant</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Python services keep a rolling state per car (stint length, tire wear, fuel vs laps left, gaps) and trigger on strategic changes like cautions and pit windows</p>
+                      <p>Built Python services that track each car&apos;s state (tire wear, fuel, gaps) and flag strategic moments like cautions and pit windows</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>An LLM turns those moments into short recommendations, checked against a JSON schema and hard rules, with a rule-based fallback when it&apos;s wrong or slow</p>
+                      <p>Had an LLM turn those moments into short recommendations, checked by a JSON schema and hard rules, with a rule-based fallback</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Cut strategists&apos; decision time about 30%, measured by replaying races with and without the assistant</p>
+                      <p>Cut strategists&apos; decision time about 30%, measured on replayed races</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Convinced the team to pause features and rebuild the pipeline midway so it would scale; it held up under load</p>
+                      <p>Convinced the team to pause features and rebuild the pipeline midway so it would scale, and it held up under load</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Sped up Flutter sync by 120ms (about 35%) with scoped rebuilds, parsing off the main isolate, and delta updates, shipped over the air with Shorebird</p>
+                      <p>Sped up Flutter sync 35% (120ms) with scoped rebuilds, off-thread parsing and delta updates, shipped over the air with Shorebird</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Automated a tax firm&apos;s reconciliation and ledger reporting with Python, AWS Lambda and PostgreSQL, saving about $100K a year</p>
+                      <p>Automated a tax firm&apos;s reconciliation and ledger reporting on Lambda and PostgreSQL, saving about $100K a year</p>
                     </div>
                   </div>
                 </div>
@@ -2663,6 +2662,15 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="detail-list">
                     <div className="detail-row detail-purple">
                       <p>Built an LLM tool that reads a blood report and explains what it means in plain language (98.4% accuracy)</p>
+                    </div>
+                    <div className="detail-row detail-purple">
+                      <p>Cleaned and standardized the lab report data the model learned from</p>
+                    </div>
+                    <div className="detail-row detail-purple">
+                      <p>Worked with clinicians to reword the explanations until they matched how doctors describe results</p>
+                    </div>
+                    <div className="detail-row detail-purple">
+                      <p>Helped prioritize features for the tool, weighing clinician trust against model speed</p>
                     </div>
                     <div className="detail-row detail-purple">
                       <p>Built the Node.js and AWS Lambda API behind it, handling 40% more load than the system it replaced</p>
@@ -2698,7 +2706,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             {selectedWork === 'jane-street' && (
               <div>
                 <h2 className="section-heading text-3xl mb-1">Jane Street Capital</h2>
-                <p className="role-line body-text mb-3">Academy of Math and Programming Intern</p>
+                <p className="role-line body-text mb-3">Academy of Math and Programming</p>
                 <div className="text-sm text-slate-400 mb-6">Jun 2024 - Aug 2024</div>
                 <div className="work-photos">
                   <figure className="work-photo">
@@ -2715,7 +2723,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Applied discrete math, number theory, game theory and graph theory to algorithmic trading simulations with traders</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Ranked top 10 out of 80+ in a 6-hour trading simulation, generating $9M+ simulated P&amp;L</p>
+                      <p>Built a market-making algorithm for a 6-hour electronic trading challenge</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Rewrote most of it mid-competition when the market moved in a way the model assumed could not happen</p>
+                    </div>
+                    <div className="detail-row detail-blue">
+                      <p>Ranked top 10 out of 80+, generating $9M+ simulated P&amp;L</p>
                     </div>
                   </div>
                 </div>
@@ -2787,13 +2801,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Chosen for selective 3-year financial services career development program</p>
                     </div>
                     <div className="detail-row detail-teal">
-                      <p>Participate in 9-week immersive program on financial modeling and analysis</p>
+                      <p>Completed 9-week immersive program on financial modeling and analysis</p>
                     </div>
                     <div className="detail-row detail-teal">
-                      <p>Analyzing DCF, LBO, and merger models through hands-on projects</p>
+                      <p>Analyzed DCF, LBO and merger models in hands-on projects</p>
                     </div>
                     <div className="detail-row detail-teal">
-                      <p>Building relationships with executives and older PF Grads</p>
+                      <p>Building relationships with executives and Phelps Forward alumni</p>
                     </div>
                     <div className="detail-row detail-teal">
                       <p>Developing leadership skills for financial services industry</p>
@@ -2984,12 +2998,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="body-text leading-relaxed space-y-4">
                   <video className="project-shot" src="/projects/arraydiff/demo.mp4" poster="/projects/arraydiff/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="ArrayDiff run on PyTorch: minimum gives a different sign of zero depending on device, memory layout and array length" />
                   <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>a real run against PyTorch on an M4.</p>
-                  <p>
-                    Most numerical test suites compare a library against NumPy with a loose tolerance. ArrayDiff leans on a stronger kind of check that needs no reference at all: if the same operation on the same values gives a different answer depending on how the array is laid out in memory, how long it is, or which device it runs on, the library is disagreeing with itself, and that is a bug no matter what NumPy says.
-                  </p>
-                  <p>
-                    The rest is about not crying wolf. Accuracy budgets scale with how sensitive each function is, errors are measured in the precision actually being used, every special value is tried against every other, and known or deliberately-decided behavior is tracked so it never gets reported twice.
-                  </p>
+                  <p>Most numerical test suites compare a library against NumPy with a loose tolerance. ArrayDiff also checks the library against itself: if the same operation on the same values gives a different answer depending on memory layout, array length or device, that is a bug no matter what NumPy says.</p>
+                  <p>The rest is about not crying wolf: accuracy budgets scale with each function&apos;s sensitivity, errors are measured in the precision actually used, and known behavior is tracked so it is never reported twice.</p>
                   <img className="project-shot" src="/projects/arraydiff/findings.webp" alt="One sweep per library: MLX 42 new and 252 tracked, PyTorch 18 new and 122 tracked, TensorFlow 0 new and 130 tracked, JAX 0 new and 40 tracked" width={1600} height={900} loading="lazy" />
                   <p>
                     It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. CI keeps re-running them, so the day one gets fixed upstream, the build goes red.
@@ -3084,15 +3094,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>
                     Your genes change how you process certain drugs. CPIC publishes guidelines for specific drug-gene pairs, and consumer DNA kits contain some of the markers they depend on. This tool connects the two, and most of the engineering is in what it refuses to say.
                   </p>
-                  <p>
-                    It keeps three answers apart: there is guidance for this pair, there is no guidance, and this gene could not be assessed. The third one is the dangerous case. A 23andMe export covers only some of the positions a gene needs, and the calling software assumes the normal version wherever it can&apos;t see. So a gene with 1 of 40 positions measured still comes back as a confident normal result, which is why partial coverage gets reported as indeterminate.
-                  </p>
+                  <p>It keeps three answers apart: there is guidance for this pair, there is no guidance, and this gene could not be assessed. The third is the dangerous one. A 23andMe export covers only some of the positions a gene needs, and the calling software assumes the normal version wherever it can&apos;t see, so partial coverage gets reported as indeterminate.</p>
                   <p>
                     Of the 1,226 positions in the reference, 208 have no rsID and can never be read from a consumer array. CYP2D6, one of the most important genes for drug response, can&apos;t be resolved from consumer data at all.
                   </p>
-                  <p>
-                    A late review caught a gene with zero coverage evidence being reported as called, because coverage was decided by omission. Now a gene only counts as covered once every position it needs is proven to be there.
-                  </p>
+                  <p>A late review caught a gene with zero coverage being reported as called. Now a gene only counts as covered once every position it needs is proven present.</p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/Pharmacogenomic-Record"
@@ -3133,6 +3139,15 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 10 runs: profit 394.6 versus 388.7, average inventory 3.3 versus 8.2 units, peak 13.9 versus 18.8" width={1600} height={900} loading="lazy" />
                   <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://exchange-simulator.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm mr-6"
+                    >
+                      recorded run ↗
+                    </a>
                     <a
                       href="https://github.com/krrishapatel/Exchange-Simulator"
                       target="_blank"
@@ -3409,17 +3424,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="text-sm text-slate-400 mb-6">Python • PyTorch • ONNX Runtime</div>
                 <div className="body-text leading-relaxed space-y-4">
                   <img className="project-shot" src="/projects/llm-optimizer.webp" alt="DistilBERT shrinking 48 percent from 253 MB to 132 MB with dynamic int8; at 32 tokens the speed change is inside the noise, and at 128 tokens int8 is 1.5x slower" width={1600} height={1000} loading="lazy" />
-                  <p>
-                    Quantization is easy to apply and easy to report as a win, because the size drop is real and immediate. Whether latency improved is a separate question, and on a lot of hardware the answer is no. This tool prints both numbers and flags when a latency difference is inside the run-to-run noise.
-                  </p>
+                  <p>Quantization almost always makes a model smaller. Whether it also makes it faster is a separate question, and on a lot of hardware the answer is no. This tool prints both numbers and flags when a latency difference is inside the run-to-run noise.</p>
                   <video className="project-shot" src="/projects/llm-optimizer/demo.mp4" poster="/projects/llm-optimizer/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="LLM optimizer run on bert-base-uncased: 58.6 percent smaller after dynamic int8, but 0.57x as fast at 32 tokens" />
                   <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>a fresh run on bert-base on an M4: smaller again, and slower again. model loading is cut short.</p>
-                  <p>
-                    It counts how much of a model is quantizable, applies dynamic INT8, static INT8 or FP16, measures size from the serialized weights, and times both models with warmup and device sync. It also exports to ONNX, reports what ONNX Runtime&apos;s graph optimizer changed, and writes a SageMaker deployment package.
-                  </p>
-                  <p>
-                    On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. At 32 tokens the speedup was inside the noise. At 128 tokens it ran at 0.67x (20 ms to 30 ms), a real, reproducible slowdown. That result is the point: smaller is not the same as faster.
-                  </p>
+                  <p>It applies dynamic INT8, static INT8 or FP16, measures size from the serialized weights, and times both models with warmup and device sync. It can also export to ONNX and write a SageMaker deployment package.</p>
+                  <p>On distilbert-base-uncased on Apple Silicon, dynamic int8 took the model from 253 MB to 132 MB, 48% smaller. At 128 tokens it ran at 0.67x (20 ms to 30 ms), a real, reproducible slowdown.</p>
                   <p>
                     Decoding is where int8 pays off. On DistilGPT-2, ONNX Runtime int8 cut per-token latency 63% (95% CI 60–66%), and the model went from 482 MB to 121 MB. It also cost quality: perplexity rose from 93.7 to 118.9, about 27% worse.
                   </p>
