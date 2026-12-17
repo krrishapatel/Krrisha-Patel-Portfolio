@@ -1164,7 +1164,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">Software Developer Intern</p>
                   <p className="body-text mb-3">
                     a malware scanner for the files vendors upload to AWS&apos;s data center procurement tool, 70K+ payloads, so every quote
-                    and contract is checked before anyone opens it. trimming unused AWS SDK modules and shading dependencies took the deploy artifact from 287MB to 159MB.
+                    and contract is checked before anyone opens it. trimming unused AWS SDK modules and shading dependencies took the deploy artifact from 287MB to 159MB. also cut 90-min queue backlogs and raised throughput 4x.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">Java</span>
@@ -1202,7 +1202,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
                   <p className="body-text mb-3">
-                    an LLM that reads a blood report and explains what it means, at 98.4% accuracy. the Node.js and Lambda
+                    an LLM that reads a blood report, explains what it means and flagged out-of-range results with 98.4% accuracy. the Node.js and Lambda
                     API behind it takes 40% more load than what it replaced.
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -2634,13 +2634,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Built Python services that track each car&apos;s state (tire wear, fuel, gaps) and flag strategic moments like cautions and pit windows</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Had an LLM turn those moments into short recommendations, checked by a JSON schema and hard rules, with a rule-based fallback</p>
+                      <p>Used an LLM to turn those moments into short recommendations, checked by a JSON schema and hard rules, with a rule-based fallback</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Cut strategists&apos; decision time about 30%, measured on replayed races</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Convinced the team to pause features and rebuild the pipeline midway so it would scale, and it held up under load</p>
+                      <p>Convinced the team to pause features and rebuild the pipeline midway so it would scale</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Sped up Flutter sync 35% (120ms) with scoped rebuilds, off-thread parsing and delta updates, shipped over the air with Shorebird</p>
@@ -2661,7 +2661,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   <div className="detail-list">
                     <div className="detail-row detail-purple">
-                      <p>Built an LLM tool that reads a blood report and explains what it means in plain language (98.4% accuracy)</p>
+                      <p>Built an LLM tool that reads a blood report and explains what it means in plain language, and flagged out-of-range results with 98.4% accuracy</p>
                     </div>
                     <div className="detail-row detail-purple">
                       <p>Cleaned and standardized the lab report data the model learned from</p>
@@ -2827,7 +2827,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </section>
                   <section className="case-section">
                     <div className="venture-lesson-label">who it was for</div>
-                    <p>It was for kids like me, at schools where nobody else wanted to go into medicine and often the first in their family to try. They came from five continents, and almost all of them opened with the same question: how do you actually get in?</p>
+                    <p>It was for kids like me, at schools where nobody else wanted to go into medicine and often the first in their family to try. They came from several continents, and almost all of them opened with the same question: how do you actually get in?</p>
                   </section>
                   <section className="case-section">
                     <div className="venture-lesson-label">the first version</div>
@@ -3002,7 +3002,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>The rest is about not crying wolf: accuracy budgets scale with each function&apos;s sensitivity, errors are measured in the precision actually used, and known behavior is tracked so it is never reported twice.</p>
                   <img className="project-shot" src="/projects/arraydiff/findings.webp" alt="One sweep per library: MLX 42 new and 252 tracked, PyTorch 18 new and 122 tracked, TensorFlow 0 new and 130 tracked, JAX 0 new and 40 tracked" width={1600} height={900} loading="lazy" />
                   <p>
-                    It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. CI keeps re-running them, so the day one gets fixed upstream, the build goes red.
+                    It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. PyTorch triaged three as silent-correctness bugs and MLX fixed one. CI keeps re-running them, so the day another gets fixed upstream, the build goes red.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3124,7 +3124,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
                     matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
                     latency numbers where they are: ~61ns to add an order, ~34ns to cancel, ~118ns for a limit match,
-                    8.5M matches/sec. Everything stays under the 1μs target, and 80 GoogleTest tests cover the engine.
+                    8.5M matches/sec. Everything except the 5-level market sweep (~1μs) stays under the 1μs target, and 80 GoogleTest tests cover the engine.
                   </p>
                   <img className="project-shot" src="/projects/exchange/latency.webp" alt="Matching engine latency: cancel 34 ns, add 61 ns, limit match 118 ns, 5-level sweep 1029 ns, against a 1 microsecond target" width={1600} height={900} loading="lazy" />
                   <p>
