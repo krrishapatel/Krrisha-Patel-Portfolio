@@ -11,6 +11,7 @@ import FaqAsk from './FaqAsk';
 import Subscribe from './Subscribe';
 import { META, SECTIONS } from './sections';
 import Gallery from './Gallery';
+import Feed from './Feed';
 import PlumbBreak from './PlumbBreak';
 import BlobbyPet from './BlobbyPet';
 import PgxAsk from './PgxAsk';
@@ -306,10 +307,10 @@ const sectionFromPath = (path: string): string => {
 // quietly normalised away.
 // The back of each print: what it is and what it was for. Short on purpose.
 const ARTWORKS = [
-  { id: 'drawing1', file: 'drawing1', title: "after michelangelo's pietà", medium: 'drawing on toned paper', note: 'a study in making marble look soft: folds of stone that read as fabric.' },
-  { id: 'drawing2', file: 'drawing2', title: 'self-portrait', medium: 'graphite', note: 'all about values. get the darks right and the face shows up on its own.' },
-  { id: 'painting1', file: 'painting1', title: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
-  { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
+  { id: 'drawing1', file: 'drawing1', title: "after michelangelo's pietà", label: 'pietà', medium: 'drawing on toned paper', note: 'a study in making marble look soft: folds of stone that read as fabric.' },
+  { id: 'drawing2', file: 'drawing2', title: 'self-portrait', label: 'self-portrait', medium: 'graphite', note: 'all about values. get the darks right and the face shows up on its own.' },
+  { id: 'painting1', file: 'painting1', title: 'krishna & radha', label: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
+  { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", label: 'virgin of the rocks', medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
@@ -385,6 +386,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   }, []);
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const [photoView, setPhotoView] = useState<'photos' | 'feed'>('photos');
   // Escape closes whichever modal is open, the way a dialog is expected to.
   useEffect(() => {
     if (!selectedBlog && !selectedWork && !selectedProject) return;
@@ -1065,7 +1067,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </span>
             </div>
             <div className="studio-wall">
-              {ARTWORKS.map(({ id, file, title, medium, note }, i) => (
+              {ARTWORKS.map(({ id, file, title, label, medium, note }, i) => (
                 <figure
                   key={id}
                   ref={(el) => {
@@ -1113,7 +1115,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         setFlippedArt(flippedArt === id ? null : id);
                       }}
                     >
-                      {file.startsWith('painting') ? 'oil' : 'drawing'} <span aria-hidden="true">↻</span>
+                      {label} <span aria-hidden="true">↻</span>
                     </button>
                   </figcaption>
                 </figure>
@@ -1770,7 +1772,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Doc to API</h3>
                 </div>
                 <p className="body-text mb-3">
-                  upload any document and get a typed REST API back. it figures out the schema from one sample PDF, so you don&apos;t have to hand-write templates or regex that break the second a layout changes.
+                  upload a PDF, a scan or a photo of a document and get a typed REST API back. it figures out the schema from one sample, so you don&apos;t have to hand-write templates or regex that break the second a layout changes.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1852,7 +1854,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Order Book Market Impact</h3>
                 </div>
                 <p className="body-text mb-3">
-                  I modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then I set up the math for splitting a big order across a trading day.
+                  i modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then i set up the math for splitting a big order across a trading day.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1902,7 +1904,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Grow – J.P. Morgan Code for Good 2025</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a one-login platform for International Girls Academy, built as a team at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard for events, learning and progress. I built the student dashboard, events page and sign-up flow.
+                  a one-login platform for International Girls Academy, built as a team at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard for events, learning and progress. i built the student dashboard, events page and sign-up flow.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">React</span>
@@ -1932,10 +1934,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {/* Awards Section */}
             <div className="mt-24">
-              <h3 id="awards-heading" className="section-heading text-2xl mb-8 text-center">Awards &amp; Recognition</h3>
+              <h3 id="awards-heading" className="section-heading text-2xl mb-8 text-center">awards &amp; recognition</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="interactive-card p-6">
-                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Academic</h4>
+                  <h4 className="font-semibold text-lg mb-3 text-slate-200">academic</h4>
                   <div className="detail-list detail-list-static text-sm">
                     <div className="detail-row detail-amber">
                       <p>FS-ISAC Women in Cybersecurity Scholarship ($10,000)</p>
@@ -1968,7 +1970,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 
                 <div className="interactive-card p-6">
-                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Research &amp; Writing</h4>
+                  <h4 className="font-semibold text-lg mb-3 text-slate-200">research &amp; writing</h4>
                   <div className="detail-list detail-list-static text-sm">
                     <div className="detail-row detail-blue poster-row" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>
                       <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see">see poster →</span></p>
@@ -1984,11 +1986,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {/* Technical Skills */}
             <div className="mt-24">
-              <h3 id="skills-heading" className="section-heading text-2xl mb-8 text-center">Technical Skills</h3>
+              <h3 id="skills-heading" className="section-heading text-2xl mb-8 text-center">technical skills</h3>
               <div className="interactive-card p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   <div>
-                    <h4 className="font-semibold text-lg mb-3 text-slate-200">Languages</h4>
+                    <h4 className="font-semibold text-lg mb-3 text-slate-200">languages</h4>
                     <div className="flex flex-wrap gap-2 skill-tone skill-ochre">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">Python</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Java</span>
@@ -2006,7 +2008,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     </div>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-lg mb-3 text-slate-200">Frameworks & Tools</h4>
+                    <h4 className="font-semibold text-lg mb-3 text-slate-200">frameworks &amp; tools</h4>
                     <div className="flex flex-wrap gap-2 skill-tone skill-leaf">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">React</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Node.js</span>
@@ -2029,7 +2031,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     </div>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-lg mb-3 text-slate-200">Databases & Storage</h4>
+                    <h4 className="font-semibold text-lg mb-3 text-slate-200">databases &amp; storage</h4>
                     <div className="flex flex-wrap gap-2 skill-tone skill-clay">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">MongoDB</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">PostgreSQL</span>
@@ -2048,7 +2050,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="lg:col-span-3 lg:flex lg:justify-center">
                     <div className="lg:grid lg:grid-cols-[2fr_1fr] lg:gap-8 lg:w-full">
                       <div>
-                        <h4 className="font-semibold text-lg mb-3 text-slate-200">Data Science & ML</h4>
+                        <h4 className="font-semibold text-lg mb-3 text-slate-200">data science &amp; ML</h4>
                         <div className="flex flex-wrap gap-2 skill-tone skill-sand">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">NumPy</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Pandas</span>
@@ -2071,7 +2073,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         </div>
                       </div>
                       <div>
-                        <h4 className="font-semibold text-lg mb-3 text-slate-200">Cloud & Concepts</h4>
+                        <h4 className="font-semibold text-lg mb-3 text-slate-200">cloud &amp; concepts</h4>
                         <div className="flex flex-wrap gap-2 skill-tone skill-sage">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">AWS</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Azure</span>
@@ -2403,9 +2405,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
           <div className="section-scope section-scope-photos max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
               <h1 className="section-heading section-head-title text-5xl">PHOTOS</h1>
-              <p className="body-text section-head-sub">through my lens</p>
+              <p className="body-text section-head-sub">{photoView === 'feed' ? 'things i find beautiful' : 'through my lens'}</p>
             </header>
-            <Gallery />
+            <div className="work-tabs">
+              <button type="button" className={`work-tab${photoView === 'photos' ? ' active' : ''}`} aria-pressed={photoView === 'photos'} onClick={() => setPhotoView('photos')}>Photos</button>
+              <button type="button" className={`work-tab${photoView === 'feed' ? ' active' : ''}`} aria-pressed={photoView === 'feed'} onClick={() => setPhotoView('feed')}>Feed</button>
+            </div>
+            {photoView === 'feed' ? <Feed /> : <Gallery />}
           </div>
         )}
 
@@ -2419,22 +2425,23 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             
             <div className="space-y-8">
               <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">how do you stay creative in such a technical field?</h3>
+                <h3 className="section-heading text-2xl mb-4">cs, finance &amp; stats: isn&apos;t that just indecision with extra steps?</h3>
                 <p className="body-text leading-relaxed">
-                  i think the best engineers are secretly artists. every algorithm is a composition, every system architecture 
-                  is a sculpture. i stay creative by constantly asking "what if?" and "why not?" sometimes the most innovative 
-                  solutions come from combining completely unrelated ideas. like using game theory for trading algorithms or 
-                  applying medical AI concepts to financial modeling.
+                  it looks like i couldn't pick one, and honestly for a while i couldn't. but the three keep answering
+                  each other's questions. stats tells you whether the thing you built actually works or you just got
+                  lucky on one dataset. finance is where i learned someone actually pays for every millisecond of
+                  latency. cs is how any of it gets built. most of the problems i've enjoyed needed at least
+                  two of the three.
                 </p>
               </div>
 
               <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">what's something you're passionate about that might surprise people?</h3>
+                <h3 className="section-heading text-2xl mb-4">what's the hardest part of building for healthcare specifically?</h3>
                 <p className="body-text leading-relaxed">
-                  i'm absolutely obsessed with escape room design. there's something fascinating about creating puzzles that 
-                  challenge both logic and creativity. i've designed several escape rooms for friends, and the best part is 
-                  watching people's faces when they finally solve a particularly tricky puzzle. it's like watching someone 
-                  discover a new superpower.
+                  that you can't move fast and break things when the thing is a person. in most software a bad edge
+                  case is a bug report. here it's someone's health. so you spend more time on what happens
+                  when the data is missing or wrong than on the happy path, and you have to accept that the right
+                  answer is sometimes "i don't know, ask a human." i actually like that constraint. it's the rare case where being careful is also the fast path.
                 </p>
               </div>
 
@@ -2449,52 +2456,41 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
 
               <div className="interactive-card p-6">
+                <h3 className="section-heading text-2xl mb-4">how do you stay creative in such a technical field?</h3>
+                <p className="body-text leading-relaxed">
+                  i think the best engineers are secretly artists. i stay creative by asking "what if?" and "why not?" and
+                  by borrowing from things that have nothing to do with code. my favorite is biomimicry, which i got
+                  hooked on in a middle school stem class. japan&apos;s bullet train got quieter by copying the jagged
+                  edge of an owl&apos;s feather. mercedes built a whole car shaped like a boxfish. i still go looking for
+                  new ones. the weirder the animal, the better.
+                </p>
+              </div>
+
+              <div className="interactive-card p-6">
                 <h3 className="section-heading text-2xl mb-4">what books have shaped your thinking?</h3>
                 <p className="body-text leading-relaxed mb-6">
-                  i'm a voracious reader who believes in the power of diverse perspectives. some recent favorites that have 
-                  completely changed how i think about the world:
+                  i read a little of everything. some recent favorites that changed how i think about the world:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <h4 className="font-semibold text-slate-200 mb-2">Academic & Professional</h4>
+                    <h4 className="font-semibold text-slate-200 mb-2">academic &amp; professional</h4>
                     <ul className="text-sm text-slate-400 space-y-1">
-                      <li>• "The Psychology of Money" - Morgan Housel</li>
-                      <li>• "Zero to One" - Peter Thiel</li>
-                      <li>• "Poor Charlie's Almanack" - Charlie Munger</li>
-                      <li>• "The Unpublished David Ogilvy" - David Ogilvy</li>
+                      <li>• "the psychology of money" - morgan housel</li>
+                      <li>• "zero to one" - peter thiel</li>
+                      <li>• "poor charlie's almanack" - charlie munger</li>
+                      <li>• "the unpublished david ogilvy" - david ogilvy</li>
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-200 mb-2">Creative & Personal</h4>
+                    <h4 className="font-semibold text-slate-200 mb-2">creative &amp; personal</h4>
                     <ul className="text-sm text-slate-400 space-y-1">
-                      <li>• "Let My People Go Surfing" - Yvon Chouinard</li>
-                      <li>• "The Fish That Ate the Whale" - Rich Cohen</li>
-                      <li>• "Stranger in a Strange Land" - Robert Heinlein</li>
-                      <li>• "Foundation Series" - Isaac Asimov</li>
+                      <li>• "let my people go surfing" - yvon chouinard</li>
+                      <li>• "the fish that ate the whale" - rich cohen</li>
+                      <li>• "stranger in a strange land" - robert heinlein</li>
+                      <li>• "foundation series" - isaac asimov</li>
                     </ul>
                   </div>
                 </div>
-              </div>
-
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">cs, finance &amp; stats: isn&apos;t that just indecision with extra steps?</h3>
-                <p className="body-text leading-relaxed">
-                  it looks like i couldn't pick one, and honestly for a while i couldn't. but the three keep answering
-                  each other's questions. stats tells you whether the thing you built actually works or you just got
-                  lucky on one dataset. finance is where i learned someone actually pays for every millisecond of
-                  latency. cs is how any of it gets built. most of the problems i've actually enjoyed needed at least
-                  two of the three.
-                </p>
-              </div>
-
-              <div className="interactive-card p-6">
-                <h3 className="section-heading text-2xl mb-4">what's the hardest part of building for healthcare specifically?</h3>
-                <p className="body-text leading-relaxed">
-                  that you can't move fast and break things when the thing is a person. in most software a bad edge
-                  case is a bug report. here it's someone's drug interaction. so you spend more time on what happens
-                  when the data is missing or wrong than on the happy path, and you have to accept that the right
-                  answer is sometimes "i don't know, ask a human." i actually like that constraint. it's the rare case where being careful is also the fast path.
-                </p>
               </div>
             </div>
 
@@ -2948,6 +2944,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <img className="project-shot" src="/projects/plumb/accuracy.webp" alt="Line chart of error at all 219 steps of a forward pass: Plumb's error sits at or below PyTorch float32's almost everywhere, and all 219 steps pass" width={1600} height={900} loading="lazy" />
                   <p>
+                    I pointed the same check at llama.cpp. With float32 weights, Plumb stays near PyTorch&apos;s error at every prompt length. llama.cpp on Metal jumps about 11 times, from 9e-4 to 1e-2, once a prompt passes 16 tokens, because it rounds activations to float16 before multiplying. Its tokenizer also skips the Unicode normalization Qwen expects, so 537 of 4,040 fuzzed strings split differently from Hugging Face&apos;s. Plumb does that step and matches Hugging Face on its tokenizer tests.
+                  </p>
+                  <p>
                     On an M4 GPU, int4 generation runs at about 50 tokens a second, 73 to 89% of llama.cpp&apos;s speed at matched settings, and about 60 to 65% of MLX&apos;s. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
                   </p>
                   <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second. bf16: plumb 32.9, llama.cpp 38.9, MLX 51.1. int8: 42.4, 47.8, 66.0. int4: 49.9, 67.9, 81.7" width={1600} height={900} loading="lazy" />
@@ -3193,6 +3192,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     It infers the schema from the document first, then extracts against it. That order is what lets the
                     same endpoint
                     handle invoices, contracts, resumes, and medical forms without per-format configuration.
+                  </p>
+                  <p>
+                    Scanned PDFs and photos (PNG, JPEG, TIFF) are read with OCR first, page by page, so a mixed document
+                    only pays for OCR on its scanned pages.
                   </p>
                   <p>
                     In the demo it reads an invoice, infers an 11-field schema, saves it as a template and extracts all 11

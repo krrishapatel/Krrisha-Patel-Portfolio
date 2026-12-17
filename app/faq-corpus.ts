@@ -1350,9 +1350,9 @@ export const CORPUS: Entry[] = [
     q: 'how do you stay creative in a technical field?',
     alt: [
       'creativity', 'art and engineering', 'creative side',
-      'how are you creative',
+      'how are you creative', 'biomimicry',
     ],
-    a: 'i think the best engineers are secretly artists. every algorithm is a composition, every system architecture is a sculpture. i stay creative by constantly asking "what if?" and "why not?" sometimes the most innovative solutions come from combining completely unrelated ideas, game theory for trading algorithms, medical ai concepts for financial modeling.',
+    a: 'i think the best engineers are secretly artists. i stay creative by asking "what if?" and "why not?" and by borrowing from things that have nothing to do with code. my favorite is biomimicry, which i got hooked on in a middle school stem class. japan\'s bullet train got quieter by copying the jagged edge of an owl\'s feather. mercedes built a whole car shaped like a boxfish. i still go looking for new ones. the weirder the animal, the better.',
   },
   {
     id: 'surprising',
@@ -1377,7 +1377,7 @@ export const CORPUS: Entry[] = [
       'healthcare difficulty', 'hard about healthcare software',
       'healthcare software', 'medical software',
     ],
-    a: 'you can\'t move fast and break things when the thing is a person. in most software a bad edge case is a bug report. here it\'s someone\'s drug interaction. so you spend more time on what happens when the data is missing or wrong than on the happy path, and you have to accept the right answer is sometimes "i don\'t know, ask a human." i find that constraint clarifying rather than annoying, it\'s the rare case where being careful is also the fast path.',
+    a: 'you can\'t move fast and break things when the thing is a person. in most software a bad edge case is a bug report. here it\'s someone\'s health. so you spend more time on what happens when the data is missing or wrong than on the happy path, and you have to accept the right answer is sometimes "i don\'t know, ask a human." i find that constraint clarifying rather than annoying, it\'s the rare case where being careful is also the fast path.',
   },
   {
     id: 'awards',
