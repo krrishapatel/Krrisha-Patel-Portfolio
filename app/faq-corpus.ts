@@ -607,7 +607,7 @@ export const CORPUS: Entry[] = [
       'prosthetics', 'hardware project', 'arduino project', 'prosthetix',
       'embedded', 'hardware experience',
     ],
-    a: 'myoelectric prosthetics on arduino and raspberry pi pico, built around one constraint: cheap enough to actually reach someone. half the production cost, about 30% better grip precision, 20% better mobility in clinical simulations.',
+    a: 'myoelectric prosthetics on arduino and raspberry pi pico, built around one constraint: cheap enough to actually reach someone. half the production cost and 20% better mobility in clinical simulations.',
   },
   {
     id: 'ipmd',
@@ -1255,7 +1255,6 @@ export const CORPUS: Entry[] = [
       // Baking is a thing she does; food is a thing she eats.
       // 'desserts' moved to fav-dessert above for the same reason: baking is a
       // thing she does, a dessert is a thing she eats.
-      'do you bake', 'baking', 'do you cook', 'cooking',
       // "whats ur fav hooby" scored nothing and went to the model, which answered
       // with the bead-collecting fact from `surprising`. That is the weird one, not
       // a hobby. 'weird hobby' stays on `surprising`: the longer phrase wins.
@@ -1263,7 +1262,7 @@ export const CORPUS: Entry[] = [
       'fav hobbies', 'favorite hobbies', 'hobby', 'main hobby',
       'whats your hobby', 'do you have any hobbies', 'do you have hobbies',
     ],
-    a: 'origami, oil painting and sketching, tennis, baking (red velvet macarons are the current project), climbing, board game design, and a running habit of building tiny dioramas.',
+    a: 'origami engineering, oil painting and sketching, tennis, swimming, reading, climbing, board games, and building tiny dioramas.',
   },
   {
     // Asked her favourite artwork the model described "a still life of a vase
