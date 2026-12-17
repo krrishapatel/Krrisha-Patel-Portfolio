@@ -18,12 +18,15 @@ export default function ExchangeBook() {
   const timer = useRef<number | null>(null);
 
   const levels = side === 'buy' ? ASKS : BIDS;
+  // Cap the size at what the shown levels hold, so a market order always fills.
+  const depth = levels.reduce((a, l) => a + l[1], 0);
+  const size = Math.min(qty, depth);
   const reset = () => { if (timer.current) window.clearInterval(timer.current); setTaken([]); setStep(-1); };
   useEffect(() => reset, []);
 
   const send = () => {
     reset();
-    let left = qty; const plan: number[] = [];
+    let left = size; const plan: number[] = [];
     for (const [, q] of levels) { const t = Math.min(q, left); plan.push(t); left -= t; if (!left) break; }
     let k = 0;
     timer.current = window.setInterval(() => {
@@ -35,7 +38,7 @@ export default function ExchangeBook() {
   const filled = taken.reduce((a, b) => a + b, 0);
   const cost = taken.reduce((a, t, k) => a + t * levels[k][0], 0);
   const avg = filled ? cost / filled : 0;
-  const done = step >= 0 && (filled >= qty || step === levels.length - 1);
+  const done = step >= 0 && filled >= size;
   const slip = filled ? Math.abs(avg - levels[0][0]) / 10000 : 0;
 
   const row = (p: number, q: number, k: number, mine: boolean) => {
@@ -60,8 +63,8 @@ export default function ExchangeBook() {
           ))}
         </div>
         <label className="xb-qty">
-          <input type="range" min={1} max={110} value={qty} onChange={(e) => { setQty(+e.target.value); reset(); }} />
-          <span>{qty} shares</span>
+          <input type="range" min={1} max={depth} value={size} onChange={(e) => { setQty(+e.target.value); reset(); }} />
+          <span>{size} shares</span>
         </label>
         <button type="button" className="xb-send" onClick={send}>send market order</button>
       </div>
@@ -72,7 +75,9 @@ export default function ExchangeBook() {
       <p className="pb-foot">
         {step < 0
           ? 'A real snapshot of the engine’s book from a recorded run. Your order fills at the best price first, then walks to the next level.'
-          : `Filled ${filled} of ${qty} across ${taken.filter(Boolean).length} level${taken.filter(Boolean).length > 1 ? 's' : ''}, average ${px(avg)}${done && filled ? `, ${slip.toFixed(4)} away from the best price` : ''}${done && filled < qty ? `. The other ${qty - filled} would go past the 8 levels shown` : ''}.`}
+          : !done
+            ? `Filling… ${filled} so far, best price first.`
+            : `Filled all ${size} across ${taken.filter(Boolean).length} level${taken.filter(Boolean).length > 1 ? 's' : ''}, average ${px(avg)}, ${slip.toFixed(4)} away from the best price.`}
       </p>
     </div>
   );
