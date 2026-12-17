@@ -2591,10 +2591,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   <div className="detail-list">
                     <div className="detail-row detail-orange">
-                      <p>Built a Java/TypeScript service that scans every vendor upload (quotes, contracts) with Amazon GuardDuty before procurement teams can open it, then watermarks clean PDFs with PDFBox</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Secured 70K+ global data center procurement payloads uploaded by vendors</p>
+                      <p>Built a Java/TypeScript service that scans every vendor upload (70K+ payloads) with Amazon GuardDuty before procurement teams open it</p>
                     </div>
                     <div className="detail-row detail-orange">
                       <p>Routed uploads by size: files up to 100MB through SQS to Lambda, larger ones to Fargate</p>
@@ -2609,10 +2606,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Optimized JVM artifacts, cutting package size 45% from 287MB to 159MB and cold starts by 320ms</p>
                     </div>
                     <div className="detail-row detail-orange">
-                      <p>Eliminated 90-minute queue backlogs and raised throughput 4x by redesigning asynchronous SQS workflows</p>
-                    </div>
-                    <div className="detail-row detail-orange">
-                      <p>Restored CloudWatch monitoring and alarms across the scanning service</p>
+                      <p>Eliminated 90-minute queue backlogs and raised throughput 4x by redesigning asynchronous SQS workflows, with CloudWatch alarms</p>
                     </div>
                   </div>
                 </div>
@@ -2664,16 +2658,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Built an LLM tool that reads a blood report and explains what it means in plain language, and flagged out-of-range results with 98.4% accuracy</p>
                     </div>
                     <div className="detail-row detail-purple">
-                      <p>Cleaned and standardized the lab report data the model learned from</p>
-                    </div>
-                    <div className="detail-row detail-purple">
                       <p>Worked with clinicians to reword the explanations until they matched how doctors describe results</p>
                     </div>
                     <div className="detail-row detail-purple">
-                      <p>Helped prioritize features for the tool, weighing clinician trust against model speed</p>
-                    </div>
-                    <div className="detail-row detail-purple">
-                      <p>Built the Node.js and AWS Lambda API behind it, handling 40% more load than the system it replaced</p>
+                      <p>Wrote the Node.js and AWS Lambda API behind it, handling 40% more load than the system it replaced</p>
                     </div>
                   </div>
                 </div>
@@ -2688,10 +2676,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   
                   <div className="detail-list">
                     <div className="detail-row detail-pink">
-                      <p>Led integration of facial and emotional AI for telemedicine platform</p>
+                      <p>Integrated facial and emotion AI into a telemedicine platform</p>
                     </div>
                     <div className="detail-row detail-pink">
-                      <p>Raised emotion-recognition accuracy from 68% to 88% in TensorFlow by adding face detection and alignment, cleaning and expanding the labeled data, and rebalancing underrepresented emotions with augmentation</p>
+                      <p>Raised emotion-recognition accuracy from 68% to 88% in TensorFlow with face alignment, cleaner and rebalanced data, and augmentation</p>
                     </div>
                     <div className="detail-row detail-pink">
                       <p>Cut model training time 20% (5h → 4h) over 100K+ images by moving the training pipeline to PyTorch with S3 data loading</p>
@@ -2723,10 +2711,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Applied discrete math, number theory, game theory and graph theory to algorithmic trading simulations with traders</p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p>Built a market-making algorithm for a 6-hour electronic trading challenge</p>
-                    </div>
-                    <div className="detail-row detail-blue">
-                      <p>Rewrote most of it mid-competition when the market moved in a way the model assumed could not happen</p>
+                      <p>Built a market-making algorithm for a 6-hour trading challenge, then rewrote most of it mid-competition when the market broke the model&apos;s assumptions</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Ranked top 10 out of 80+, generating $9M+ simulated P&amp;L</p>
@@ -2753,10 +2738,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Improved mobility by 20% in clinical simulations and testing</p>
                     </div>
                     <div className="detail-row detail-amber">
-                      <p>Led usability testing and presented designs to rehabilitation centers</p>
-                    </div>
-                    <div className="detail-row detail-amber">
-                      <p>Developed testing protocols for clinical validation</p>
+                      <p>Led usability testing and clinical validation protocols, and presented designs to rehabilitation centers</p>
                     </div>
                   </div>
                 </div>
@@ -2970,7 +2952,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     Plumb runs Qwen2.5-0.5B-Instruct on the CPU or on an Apple GPU through Metal, with no ML framework underneath. The tokenizer, sampling, KV cache, int8 and int4 quantization, and every kernel are written by hand, in about 3,700 lines of Rust and Metal.
                   </p>
                   <p>
-                    The point of it is checking. A right answer proves very little: I planted four bugs in the engine, and two of them still predicted the right next word. So a harness compares all 219 intermediate tensors of a forward pass against PyTorch in float64, layer by layer, and a step passes only if Plumb is about as accurate as PyTorch itself. It caught all four planted bugs and named the exact step each one lived in. It also found a real one: my RMSNorm was up to 14 times less accurate than PyTorch&apos;s, because it added up 896 squares in a single float32 sum.
+                    The point of it is checking. A right answer proves very little: I planted four bugs in the engine, and two of them still predicted the right next word. So a harness compares all 219 intermediate tensors of a forward pass against PyTorch in float64, layer by layer, and a step passes only if Plumb is about as accurate as PyTorch itself.
+                  </p>
+                  <p>
+                    It caught all four planted bugs and named the exact step each one lived in. It also found a real one: my RMSNorm was up to 14 times less accurate than PyTorch&apos;s, because it added up 896 squares in a single float32 sum.
                   </p>
                   <img className="project-shot" src="/projects/plumb/accuracy.webp" alt="Line chart of error at all 219 steps of a forward pass: Plumb's error sits at or below PyTorch float32's almost everywhere, and all 219 steps pass" width={1600} height={900} loading="lazy" />
                   <p>
@@ -3216,6 +3201,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     same endpoint
                     handle invoices, contracts, resumes, and medical forms without per-format configuration.
                   </p>
+                  <p>
+                    In the demo it reads an invoice, infers an 11-field schema, saves it as a template and extracts all 11
+                    fields. Usage is metered per Stripe tier (50, 1,000 or 10,000 extractions a month), and a failed
+                    extraction is never counted.
+                  </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/Doc-To-API"
@@ -3247,7 +3237,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p><strong>OpenTelemetry Python</strong> (merged): documentation named an environment variable that didn&apos;t match the one the code actually reads. <a href="https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4912" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #4912 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>MLX and PyTorch</strong> (bug reports): MLX fixed a floor_divide bug I reported, and three PyTorch reports of silently wrong results are open and triaged. <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a></p>
+                      <p><strong>MLX and PyTorch</strong> (bug reports): PyTorch triaged three as silent-correctness bugs and MLX fixed one. <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p><strong>Supervisor</strong> (open): a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table. <a href="https://github.com/Supervisor/supervisor/pull/1721" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1721 ↗</a>, <a href="https://github.com/Supervisor/supervisor/pull/1719" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1719 ↗</a></p>
@@ -3276,7 +3266,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <video className="project-shot" src="/projects/ragchat/demo.mp4" poster="/projects/ragchat/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="Ingesting a three-page sample handbook into 3 chunks, then asking how many days a week you can work remotely. The answer says up to three, with written approval for more, citing page 2, and the three retrieved passages show beside it" />
                   <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>real speed, with llama3.2 running locally.</p>
                   <p>
-                    Upload a PDF, ask it a question, and get an answer that cites the passages it came from. Each document is split into chunks, embedded and stored in ChromaDB. A question is embedded the same way, matched against the closest chunks, and handed to a local LLM to write a cited answer.
+                    Upload a PDF, ask it a question, and get an answer that cites the passages it came from. Each document is split into chunks, embedded and stored in ChromaDB. A question is embedded the same way, matched against the closest chunks, and handed to a local LLM to write a cited answer. In the demo, a handbook asked how many days a week you can work remotely answers up to three, with written approval for more, and cites page 2.
                   </p>
                   <p>
                     Everything runs locally through Ollama, with llama3.2 writing the answers and nomic-embed-text doing the embeddings, and nothing quietly falls back to a hosted model. There is a FastAPI server, a CLI for ingesting, querying and forgetting documents, and a Docker setup that runs Ollama alongside the API.
