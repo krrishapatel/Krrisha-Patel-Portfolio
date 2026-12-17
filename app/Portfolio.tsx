@@ -1686,7 +1686,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an LLM inference engine written from scratch in Rust, running Qwen2.5 on the CPU or an Apple GPU. all 219 steps of a forward pass are checked against PyTorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right.
+                  an LLM inference engine written from scratch in Rust, running Qwen2.5 on the CPU or an Apple GPU. all 219 steps of a forward pass are checked against PyTorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right. it caught a real RMSNorm summation bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1721,7 +1721,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a simulated stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it, and a live React dashboard streams the order book.
+                  a simulated stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second, with 80 GoogleTest tests. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it, and a live React dashboard streams the order book.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -3343,12 +3343,12 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate</h2>
                 <div className="text-sm text-slate-400 mb-6">Poster • Inaugural Anti-Racism in MedEd Symposium</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <p>
-                    A systematic review with The Warren Alpert Medical School of Brown University and the Institute for Healing and Justice in Medicine. In 2021 a race-free equation for kidney function replaced the old race-based one, but by 2022 only about 30% of surveyed US labs had switched. We reviewed how hospitals and labs that made the switch did it, to give others a playbook.
-                  </p>
                   <a href="/research/egfr-poster.webp" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="block">
                     <img className="project-shot" src="/research/egfr-poster.webp" alt="Poster: a systematic review of implementing the race-free CKD-EPI 2021 equation for estimating glomerular filtration rate, with background, objectives, design, a sample timeline from the University of Washington, a PRISMA flow diagram, and recommendations on communication, assays, programming and reporting" width={3024} height={2160} loading="lazy" decoding="async" />
                   </a>
+                  <p>
+                    A systematic review with The Warren Alpert Medical School of Brown University and the Institute for Healing and Justice in Medicine. In 2021 a race-free equation for kidney function replaced the old race-based one, but by 2022 only about 30% of surveyed US labs had switched. We reviewed how hospitals and labs that made the switch did it, to give others a playbook.
+                  </p>
                   <div className="pt-2">
                     <a href="/research/egfr-poster.webp" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200 text-sm">open full size ↗</a>
                   </div>
