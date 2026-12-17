@@ -607,7 +607,7 @@ export const CORPUS: Entry[] = [
       'prosthetics', 'hardware project', 'arduino project', 'prosthetix',
       'embedded', 'hardware experience',
     ],
-    a: 'myoelectric prosthetics on arduino and raspberry pi pico, built around one constraint: under $500 when the commercial versions run $50,000. about 30% better grip precision, 20% better mobility in clinical simulations.',
+    a: 'myoelectric prosthetics on arduino and raspberry pi pico, built around one constraint: cheap enough to actually reach someone. half the production cost, about 30% better grip precision, 20% better mobility in clinical simulations.',
   },
   {
     id: 'ipmd',
@@ -653,7 +653,7 @@ export const CORPUS: Entry[] = [
       'clubs', 'organizations', 'girls into vc',
       'wharton clubs', 'product space', 'are you in any clubs',
     ],
-    a: "co-founded girls into vc's penn chapter, first one here. also on wharton healthcare club's incubator team, wharton entrepreneurship club's pitch team, and product space @ penn's product team.",
+    a: "co-founded girls into vc's penn chapter, first one here. i'm also events lead on claude builder club @ penn's exec board, and on wharton healthcare club's incubator team, wharton entrepreneurship club's pitch team, and product space @ penn's product team.",
   },
   {
     // Asked her favourite club she got the full list, which answers "what clubs
@@ -879,7 +879,7 @@ export const CORPUS: Entry[] = [
     category: 'projects',
     q: 'what is song stuck in my head?',
     alt: ['song stuck in my head', 'music finder', 'find a song', 'song finder', 'hum a song'],
-    a: 'a little site for finding a song you cant name. you search by a line of lyrics or just describe it, across 170 songs including bollywood. hum mode records you, but the matching is simulated for now, real audio matching is next.',
+    a: 'a site for finding a song you cant name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud, across 96 songs including bollywood, each with a 30-second preview. singing works off the words you sing, so humming wont match yet.',
   },
   {
     id: 'market-impact',
@@ -902,7 +902,7 @@ export const CORPUS: Entry[] = [
     // The list, then the page, at her instruction: "shuold also say for more info
     // check out the projects page". Ten names is a lot to read and none of them say
     // what the thing does, so the pointer is doing the real work here.
-    a: 'plumb, arraydiff, exchange simulator, open source contributions, pharmacogenomic record, doc-to-api, excel workbook diff, llm runtime optimizer, blobby, imc prosperity 2026, ragchat, order book market impact, heart disease ai platform, song stuck in my head. check out the projects page for more info!',
+    a: 'plumb, arraydiff, exchange simulator, open source contributions, pharmacogenomic record, doc-to-api, excel workbook diff, llm runtime optimizer, blobby, ragchat, order book market impact, heart disease ai platform, imc prosperity 2026, grow (j.p. morgan code for good 2025), song stuck in my head. check out the projects page for more info!',
   },
   {
     // Split off `this-site`, which is the stack and owned every phrasing with
@@ -1127,7 +1127,7 @@ export const CORPUS: Entry[] = [
       'how good is your rust', 'rust experience', 'have you used rust',
       'do you write rust', 'how well do you know rust',
     ],
-    a: 'not that much ngl.',
+    a: 'enough to write plumb in it, about 4,000 lines of rust and metal. still learning.',
   },
   {
     // "what stack do you use" came back "full-stack development", which is not a
@@ -1401,7 +1401,7 @@ export const CORPUS: Entry[] = [
       'papers', 'publications', 'research experience', 'published',
       'research',
     ],
-    a: 'co-authored "a systematic review of implementing the race glomerular filtration rate," accepted at the inaugural anti-racism in meded symposium. also co-authored "the future is stem", a #1 release.',
+    a: 'co-authored a poster, "a systematic review of implementing the race-free equations for estimating glomerular filtration rate," accepted at the inaugural anti-racism in meded symposium. also co-authored "the future is stem", a #1 release.',
   },
   {
     id: 'contact',
@@ -1759,7 +1759,7 @@ export const CORPUS: Entry[] = [
     ],
     // "j" spelled out and the department named, at her instruction: "dont include j
     // - say just - like not everyone knows wat that is also say penn math department".
-    a: 'probably math 1410 (calc part ii) just cuz how terrible the penn math department is.',
+    a: 'probably math 1410 (calc part ii).',
     verbatim: true,
   },
   {
@@ -1845,7 +1845,7 @@ export const CORPUS: Entry[] = [
       'what do you hate the most about penn',
       'what do you hate about college', 'what annoys you about penn',
     ],
-    a: 'terrible dining hall food, & the ib/consulting culture is a bit too pre professional for me.',
+    a: 'terrible dining hall food.',
   },
   {
     // Named a PERSON she hates, which is not a question she answers about anybody.
@@ -4148,7 +4148,7 @@ export const CORPUS: Entry[] = [
       'do you do open source', 'open source work', 'what open source',
       'do you contribute to open source projects',
     ],
-    a: 'yea! mostly pytorch & mlx, plus a few smaller ones. its all on my github.',
+    a: 'a merged fix in opentelemetry python, bug reports in pytorch & mlx (mlx fixed one), open prs in supervisor.',
   },
   {
     // "tell me abt risingwave" came back "i was a lead researcher at prosthetix, and

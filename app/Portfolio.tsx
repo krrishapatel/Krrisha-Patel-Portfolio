@@ -1221,7 +1221,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">Academy of Math and Programming Intern</p>
                   <p className="body-text mb-3">
                     game theory and graph problems pointed at trading decisions, then the trading challenges themselves.
-                    finished top 10 by PnL, $9M+ in profit.
+                    finished top 10 of 80+ in a 6-hour trading simulation ($9M+ simulated P&amp;L).
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Algorithm Design</span>
@@ -1738,7 +1738,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a merged fix in OpenTelemetry Python, a bug report MLX fixed, and open pull requests in Supervisor for a multi-byte decode crash and missing real-time signals. mostly practice at reading huge codebases I didn&apos;t write, well enough to fix one small thing without breaking anything else.
+                  a merged fix in OpenTelemetry Python, a bug report MLX fixed, and open pull requests in Supervisor for a multi-byte decode crash and missing real-time signals. the work is reading huge codebases I didn&apos;t write, well enough to fix the bug without breaking anything else.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1830,22 +1830,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
-                <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
-                </div>
-                <p className="body-text mb-3">
-                  my trading algorithms for IMC&apos;s Prosperity challenge, tuned round by round against the competition data. a test suite checks every trader against the upload rules before it goes in.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">pytest</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Backtesting</span>
-                </div>
-                <div className="card-more" aria-hidden="true">→</div>
-              </div>
-
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('medical-llm')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/ragchat.webp" data-src="/projects/ragchat/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="ragchat answering with a page citation" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1897,6 +1881,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
+                <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
+                </div>
+                <p className="body-text mb-3">
+                  my trading algorithms for IMC&apos;s Prosperity challenge, tuned round by round against the competition data. a test suite checks every trader against the upload rules before it goes in.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">pytest</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Backtesting</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('grow')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/grow.webp" data-src="/projects/grow/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="grow student dashboard with upcoming events" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1920,7 +1920,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a small site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, Bollywood included, each with a 30-second preview.
+                  a site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, Bollywood included, each with a 30-second preview.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
@@ -1969,13 +1969,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 
                 <div className="interactive-card p-6">
-                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Research & Publications</h4>
+                  <h4 className="font-semibold text-lg mb-3 text-slate-200">Research &amp; Writing</h4>
                   <div className="detail-list detail-list-static text-sm">
                     <div className="detail-row detail-blue">
-                      <p>Co-authored "A Systematic Review of Implementing the Race Glomerular Filtration Rate"</p>
-                    </div>
-                    <div className="detail-row detail-blue">
-                      <p>Accepted in Inaugural Anti-Racism in MedEd Symposium</p>
+                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium</p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Co-authored "The Future Is STEM" Book (#1 Release)</p>
@@ -2140,7 +2137,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>turns out not knowing your own preferences is extremely normal. in 1977, richard nisbett and timothy wilson set up a table in a store with four pairs of nylon stockings in a row and asked shoppers which pair was best. all four pairs were identical. people still picked, and they chose the pair on the far right almost four times as often as the far left. when asked why, they talked about the knit and the quality. nobody mentioned where it sat on the table, and when researchers asked directly, almost everyone said position had nothing to do with it. they had a real preference, and they had no idea where it came from.</p>
                         <p>so maybe that&apos;s what&apos;s happening at the menu. my preferences are real. they&apos;re just running somewhere i can&apos;t see, and i only find out what they are when something lands wrong.</p>
                         <p>but some of the hiding is on purpose. for a long time, the people who confused me most were the ones who agreed with everything. i&apos;d share an opinion and they&apos;d nod. i&apos;d share the opposite and they&apos;d nod again. i liked them, and they were always kind, but i could never tell what they actually thought, and i wanted to know.</p>
-                        <p>then i got to penn and understood them a lot better, because i started doing it too. new student orientation was a week of meeting hundreds of people at once. what&apos;s your name? where are you from? what&apos;s your major? i must have answered those three questions a thousand times, everyone trying to find their people as fast as possible. then came coffee chats with upperclassmen for clubs, which were mostly about networking, and they taught me something i hadn&apos;t fully noticed before: how much of college, and probably everything after it, runs on people simply liking you. nobody was doing anything wrong. that&apos;s just what happens when everyone is new at the same time. but somewhere in there, being liked started to feel like the goal, and the easiest way to be liked is to agree. so without really deciding to, i started agreeing a little faster. laughing a little sooner. at one point i was nodding along about a show i had never watched, trading opinions on episodes i&apos;d never seen. &quot;i don&apos;t care, you pick&quot; stopped being about dinner. it became how i moved through rooms. and i realized most people who do this aren&apos;t being fake at all. they just care a lot about everyone being comfortable, sometimes more than they care about being heard.</p>
+                        <p>then i got to penn and understood them a lot better, because i started doing it too. new student orientation was a week of meeting hundreds of people at once. what&apos;s your name? where are you from? what&apos;s your major? i must have answered those three questions a thousand times, everyone trying to find their people as fast as possible. then came coffee chats with upperclassmen for clubs, which were mostly about networking, and they taught me something i hadn&apos;t fully noticed before: how much of college, and probably everything after it, runs on people simply liking you. nobody was doing anything wrong. that&apos;s just what happens when everyone is new at the same time. but somewhere in there, being liked started to feel like the goal, and the easiest way to be liked is to agree. so without really deciding to, i started agreeing a little faster. laughing a little sooner. &quot;i don&apos;t care, you pick&quot; stopped being about dinner. it became how i moved through rooms. and i realized most people who do this aren&apos;t being fake at all. they just care a lot about everyone being comfortable, sometimes more than they care about being heard.</p>
                         <p>that&apos;s a nice instinct. it just might be based on a wrong guess. in 2018, erica boothby and her colleagues paired up strangers for five-minute conversations, then asked each person two things: how much did you like your partner, and how much do you think they liked you? almost everyone underestimated how much the other person liked them. they followed real college roommates through their first year and found the same gap, lasting for months. they called it the liking gap. we walk out of every conversation thinking we did worse than we did.</p>
                         <p>so a lot of that agreeing was protecting something that was never at risk. people already liked me more than i thought. and the conversations i remember most are the ones where someone said &quot;hm, i actually see it differently,&quot; and the whole thing got more interesting.</p>
                         <p>i can hear the habit in how i talk. &quot;idk.&quot; &quot;kind of.&quot; &quot;i guess.&quot; &quot;i mean, whatever you want.&quot; i soften every opinion before it lands, so nobody can hold me to it. if i never fully commit to a preference, i can never be wrong about myself.</p>
@@ -2499,7 +2496,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   each other's questions. stats tells you whether the thing you built actually works or you just got
                   lucky on one dataset. finance is where i learned someone actually pays for every millisecond of
                   latency. cs is how any of it gets built. most of the problems i've actually enjoyed needed at least
-                  two of the three, and the people who only had one kept getting surprised.
+                  two of the three.
                 </p>
               </div>
 
@@ -3234,7 +3231,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="body-text leading-relaxed space-y-4">
                   <img className="project-shot" src="/projects/supervisor-diff.webp" alt="Diff of the Supervisor fix: decoding with errors set to replace, so a multi-byte character split in a log no longer crashes the read" width={1606} height={674} loading="lazy" />
                   <p>
-                    Fixing narrow bugs in large codebases I didn&apos;t write. The work is mostly reading: finding
+                    Fixing bugs in large codebases I didn&apos;t write. The work is mostly reading: finding
                     where a project&apos;s own conventions say the fix belongs, then making the smallest change that closes
                     the gap without disturbing anything around it.
                   </p>
