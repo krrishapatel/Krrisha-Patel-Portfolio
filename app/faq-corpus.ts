@@ -73,6 +73,13 @@ export function schoolYear(now: Date = new Date()): string {
   return rising ? `rising ${name}` : name;
 }
 
+// The year she is in right now, never "rising": over the summer it stays the
+// year just finished until fall term starts. Used where "rising" reads wrong.
+export function currentYear(now: Date = new Date()): string {
+  const y = schoolYear(now);
+  return y.startsWith('rising ') ? schoolYear(new Date(now.getFullYear(), 3, 1)) : y;
+}
+
 // Answers are written with {age} and {year} placeholders rather than literal
 // values, and resolved on read. Substituting at module load would freeze whatever
 // the values were when the server booted, which for a long-lived process is the
@@ -478,7 +485,7 @@ export const CORPUS: Entry[] = [
       'work history', 'what companies', 'summarize your experience',
       'overview of your work',
     ],
-    a: 'aws (software developer intern, 2026), very good ventures (swe intern, 2025), richmond quantitative advisors (ml intern), advanced health academy (swe intern, 2024), ipmd (ai/ml dev intern, 2021–2024), jane street (academy of math and programming, 2024), prosthetix (lead researcher, 2023–2024). finance side: goahead ventures (vc analyst, 2024), phelps forward (scholar, 2025–present).',
+    a: 'aws (software developer intern), very good ventures (swe intern), richmond quantitative advisors (quantitative research intern), advanced health academy (swe intern), ipmd (ai/ml dev intern), jane street (academy of math and programming), prosthetix (lead researcher). finance side: goahead ventures (vc analyst), phelps forward (scholar).',
   },
   {
     // "wat else do i needa know abt u besides stuff on resume" had no entry, so it
@@ -555,7 +562,7 @@ export const CORPUS: Entry[] = [
     category: 'work',
     q: 'tell me about very good ventures',
     alt: ['vgv', 'nascar project', 'race strategy', 'nascar'],
-    a: 'built a race strategy assistant for nascar analysts, an llm reads live race state and suggests calls, cut decision time 30%. telemetry streams through gcp pub/sub, about 1.2M events across live and e-sim races. i also made the flutter sync 35% faster. also automated a tax firm workflow there that saved them $100K+ a year.',
+    a: 'built a race strategy assistant for nascar analysts, an llm reads live race state and suggests calls, cut decision time 30%. telemetry streams through gcp pub/sub, about 1.2M events across live and e-sim races. i also made the flutter sync 35% faster. also automated a tax firm workflow there that saved them about $100K a year.',
   },
   {
     id: 'richmond',
@@ -616,12 +623,8 @@ export const CORPUS: Entry[] = [
     alt: [
       'facial recognition', 'emotion recognition', 'computer vision work',
       'ipmd', 'telemedicine', 'cv work',
-      // The bias finding is the part of this entry worth telling, and it was
-      // the only way in that the phrasings did not cover.
-      'model bias', 'bias', 'demographic bias', 'biased model',
-      'fairness issues', 'training data bias',
     ],
-    a: 'facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal about how the patient is actually doing. the part worth telling: the model was reading pain and distress differently across patient demographics, because it had been trained mostly on western expression data. rebuilt the training set and retrained, 88% to 96% across all populations.',
+    a: 'facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal about how the patient is actually doing. raised accuracy from 68% to 88% with face alignment, cleaner and bigger training data, rebalancing and augmentation, then moved training to pytorch and cut it from 5h to 4h.',
   },
   {
     id: 'aha',
@@ -686,14 +689,14 @@ export const CORPUS: Entry[] = [
       'what have you started', 'what did you start', 'thing you started',
     ],
     // Numbers are her ventures page's, which is the published set: 200+ resources
-    // rather than 1,000+, "several continents" rather than five, 5.5+ years rather
+    // rather than 1,000+, "several continents" rather than five, 6 years rather
     // than a 2019-to-2024 range.
     //
     // The origin no longer lives here. It was a second, different version of the
     // one on the why entry below -- one said "at 14, six people on a zoom call",
     // the other a discord server during covid -- and with both in the corpus the
     // model picked whichever read better. It belongs on the why question.
-    a: "a global community connecting students interested in healthcare with the professionals, resources, & mentorship most of them have no way to reach. ran it 5.5+ years & grew it to 4,500+ members across several continents, 200+ resources, eight student-run departments, 85+ interns, & a podcast on spotify. check out the ventures page for more info!",
+    a: "a global community connecting students interested in healthcare with the professionals, resources, & mentorship most of them have no way to reach. ran it 6 years & grew it to 4,500+ members across several continents, 200+ resources, eight student-run departments, 85+ interns, & a podcast on spotify. check out the ventures page for more info!",
   },
   {
     // Every "why" phrasing for this returned none, so it fell through to the
@@ -773,7 +776,7 @@ export const CORPUS: Entry[] = [
       'biggest lesson', 'what would you do differently',
       'hardest part of the nonprofit', 'lessons learned',
     ],
-    a: 'reach is the easiest metric to grow and the easiest one to overvalue. nothing we shipped worked unless a student asked for it first, and the fifty in one-on-one mentorship got more out of it than the other 4,450 combined. also learned a volunteer team falls apart quietly when nobody feels ownership of anything.',
+    a: 'reach is the easiest metric to grow and the easiest one to overvalue. nothing we shipped worked unless a student asked for it first, and the 50+ in one-on-one mentorship got more out of it than everyone else combined. also learned a volunteer team falls apart quietly when nobody feels ownership of anything.',
   },
   {
     id: 'metahealth',
@@ -980,7 +983,7 @@ export const CORPUS: Entry[] = [
       'programming languages', 'what do you code in', 'tech stack',
       'what languages', 'which languages', 'coding languages',
     ],
-    a: 'python, java, c/c++, javascript, typescript, sql, kotlin, rust, swift, html/css. most at home in python and typescript.',
+    a: 'python, java, c/c++, javascript, typescript, sql, kotlin, rust, go, swift, html/css. most at home in python and typescript.',
   },
   {
     // "hows ur rust experience" came back "none, the facts don't mention rust." --
@@ -2282,7 +2285,7 @@ export const CORPUS: Entry[] = [
       // No 'best quality' or 'worst trait' on this pair. fav-trait owns the first
       // and toxic-trait the second, and taking them broke both.
     ],
-    a: 'i notice when smth technically works but is quietly wrong. caught a model of mine reading pain differently across patient demographics while the overall accuracy looked fine.',
+    a: 'i notice when smth technically works but is quietly wrong. plumb, my llm engine, still gave the right answer with bugs planted in it, so i built a harness that checks every layer against pytorch, and it caught a real one.',
   },
   {
     // Kept for the question that really does ask for both.
@@ -2293,7 +2296,7 @@ export const CORPUS: Entry[] = [
       'strengths and weaknesses', 'strength and weakness',
       'your strengths and weaknesses', 'strengths n weaknesses',
     ],
-    a: "strength: i notice when something technically works but is quietly wrong, caught a model of mine reading pain differently across patient demographics while the overall accuracy looked fine. weakness: i assume i understand what someone needs before asking. learned that building my mom a booking site in english only.",
+    a: "strength: i notice when something technically works but is quietly wrong. plumb, my llm engine, still gave the right answer with bugs planted in it, so i built a harness that checks every layer against pytorch, and it caught a real one. weakness: i assume i understand what someone needs before asking. learned that building my mom a booking site in english only.",
   },
   {
     id: 'failure',
@@ -2468,7 +2471,7 @@ export const CORPUS: Entry[] = [
       'coursework', 'what classes have you taken', 'class schedule',
       'what classes this semester', 'classes this semester', 'this semester',
     ],
-    a: 'right now: intro to computer systems, algorithms, engineering ethics, strategic cost analysis, monetary economics, management of technology. before that the usual cs core, automata, linear algebra, probability, plus accounting, corporate finance and negotiations on the wharton side.',
+    a: 'right now: operating systems (grad), databases (grad), statistical inference, derivatives and my senior project. before that the usual cs core, automata, linear algebra, probability, plus accounting, corporate finance and negotiations on the wharton side.',
   },
   {
     id: 'fav-sport',
@@ -2798,26 +2801,7 @@ export const CORPUS: Entry[] = [
       'how do you use both', 'where do the two overlap',
     ],
     supersedes: ['career-trajectory', 'vc'],
-    a: 'the exchange simulator i built in c++. the engineering is the matching engine keeping up with thousands of ticks a second, the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
-  },
-  {
-    // The fall is spent off campus, and that is the whole answer. A reason was written here, approved, and then
-    // cut: "its self explanatory ill be taking the fall semseter off bruh no need
-    // for crazy explanations". The question reads as an accusation only if the
-    // answer acts like one, so it states the plan and stops.
-    id: 'leave-of-absence',
-    category: 'work',
-    q: 'why are you taking a leave of absence?',
-    alt: [
-      'leave of absence', 'loa', 'taking a leave', 'why leave campus',
-      'stepping away from campus', 'why step away from campus',
-      'why are you leaving campus', 'taking a term off', 'semester off',
-      'why are you off campus this fall',
-      'what are you doing this fall', 'fall internship', 'next internship',
-      'where are you interning next', 'what are your fall plans',
-    ],
-    a: 'im taking the fall semester off.',
-    verbatim: true,
+    a: 'the exchange simulator i built in c++. the engineering is the matching engine, which matches an order in about 118ns, 8.5M matches a second, the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
   },
   {
     // The engineering half of eng-and-finance above, and asked about on its own.

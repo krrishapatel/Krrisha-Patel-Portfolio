@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { FALLBACK, resolve } from './faq-corpus';
+import { FALLBACK, resolve, currentYear } from './faq-corpus';
 import { ask, splitQuestions, type Result } from './faq-match';
 
 // The same copy the branches below render, as a plain string. Needed because a
@@ -77,7 +77,7 @@ function localText(r: Result): string {
     // Praise with the wrong year in it. Her line: "rising junior actually, but
     // thanks!" -- the correction, then the thanks, and nothing else.
     case 'wrongyear':
-      return 'rising junior actually, but thanks!';
+      return `${currentYear()} actually, but thanks!`;
     case 'mean':
       return "that's not very nice :(";
     // A review of the site, not an insult about her, so she argues back instead of

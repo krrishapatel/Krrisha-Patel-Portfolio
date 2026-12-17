@@ -1,4 +1,4 @@
-import { CORPUS, type Entry } from './faq-corpus';
+import { CORPUS, currentYear, type Entry } from './faq-corpus';
 
 // Function words and interrogatives, dropped before scoring.
 //
@@ -2377,16 +2377,19 @@ export function ask(asking: string): Result {
       ? (true as const)
       : undefined;
   // The year inside the compliment, when it is not the year she is in. "not bad for
-  // a sophomore" was thanked for as written, and the year in it is wrong: she is a
-  // rising junior, graduating may 2028. 'junior' is deliberately absent -- said
-  // right, there is nothing to correct and the hedged line above is the answer.
+  // a sophomore" was thanked for as written, and the year in it was wrong. The year
+  // is computed (currentYear), so said right there is nothing to correct and the
+  // hedged line above is the answer.
   //
   // Only read on a compliment or a reaction, never on its own, so "is 1410 hard for
   // a freshman" is still a real question.
+  const saidYear = joined.match(
+    /\bfor a (freshman|freshmen|frosh|sophomore|sophmore|sophomor|soph|junior|senior|highschooler|high schooler|hs student|grad student|phd student|masters student)\b/,
+  )?.[1];
+  const canon = (w: string) =>
+    /^(?:freshm|frosh)/.test(w) ? 'freshman' : /^soph/.test(w) ? 'sophomore' : w;
   const wrongYear =
-    /\bfor a (?:freshman|freshmen|frosh|sophomore|sophmore|sophomor|soph|senior|highschooler|high schooler|hs student|grad student|phd student|masters student)\b/.test(
-      joined,
-    );
+    !!saidYear && canon(saidYear) !== currentYear();
   // Fired here, not only inside the praise branches below, because the compliment
   // it hides in is often not one the lists recognise: "pretty good for a sophomore"
   // is refused ('pretty' is a REFUSE token) long before it reaches them. The year
