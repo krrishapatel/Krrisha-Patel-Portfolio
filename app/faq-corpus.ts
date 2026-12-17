@@ -38,23 +38,17 @@ export const FALLBACK =
 // is worse than one that says nothing. Computed at request time from fixed dates
 // so they are right every year without anyone remembering to edit them.
 //
-// Birth date lives here as month and day only. The exact date of birth is one of
-// the most useful fields there is for identity theft and account recovery, so the
-// public answer is an age; the day never leaves this file.
+// No date of birth in this file: the code ships to every browser and the repo is
+// public. Only the birth year is here, and the age ticks over on 1 august, which
+// gives away nothing past the month the bot already says out loud ("in july").
 const BIRTH_YEAR = 2006;
-const BIRTH_MONTH = 7;
-const BIRTH_DAY = 26;
 // Penn graduation: May 2028.
 const GRAD_YEAR = 2028;
 const GRAD_MONTH = 5;
 
 export function currentAge(now: Date = new Date()): number {
-  let age = now.getFullYear() - BIRTH_YEAR;
-  const month = now.getMonth() + 1;
-  if (month < BIRTH_MONTH || (month === BIRTH_MONTH && now.getDate() < BIRTH_DAY)) {
-    age -= 1;
-  }
-  return age;
+  const turnedThisYear = now >= new Date(now.getFullYear(), 7, 1);
+  return now.getFullYear() - BIRTH_YEAR - (turnedThisYear ? 0 : 1);
 }
 
 // "rising junior" over the summer, "junior" during term. Counted back from the
@@ -88,7 +82,7 @@ export function currentYear(now: Date = new Date()): string {
 // would still be saying "currently" in october, so the tense is resolved at read
 // time the same way her age is.
 function awsTense(now: Date): string {
-  return now < new Date(2026, 8, 1) ? 'currently an' : 'was an';
+  return now < new Date(2026, 8, 1) ? 'currently a' : 'was a';
 }
 
 export function resolve(text: string, now: Date = new Date()): string {
@@ -582,7 +576,7 @@ export const CORPUS: Entry[] = [
       'quant', 'trading internship', 'did you do quant', 'jane street',
       'quantitative trading', 'hft', 'high frequency trading',
     ],
-    a: 'academy of math and programming, game theory and graph problems pointed at trading decisions, then the electronic trading challenge. six hours, 80+ people. i scrapped my strategy halfway through because it was clearly not working, rebuilt on the spot, finished top 10 with $9M+ simulated p&l.',
+    a: 'academy of math and programming. built a market-making algorithm for a 6-hour trading challenge, rewrote most of it mid-run when the market did something my model said couldn\'t happen, & finished top 10 of 80+ with $9M+ simulated p&l.',
   },
   {
     // A false premise, and the most inviting one in the file: jane street was the
@@ -633,7 +627,7 @@ export const CORPUS: Entry[] = [
     alt: [
       'aha', 'blood report', 'lab report llm', 'advanced health academy',
     ],
-    a: 'an llm that reads a blood report and explains what it means, at 98.4% accuracy. the node.js and lambda api behind it takes 40% more load than what it replaced.',
+    a: 'an llm that reads a blood report, explains what it means and flagged out-of-range results with 98.4% accuracy. the node.js and lambda api behind it takes 40% more load than what it replaced.',
   },
   {
     id: 'vc',
@@ -868,7 +862,7 @@ export const CORPUS: Entry[] = [
     category: 'projects',
     q: 'what is arraydiff?',
     alt: ['arraydiff', 'array diff', 'fuzzer', 'bugs in pytorch', 'pytorch bugs', 'numerical testing'],
-    a: 'a fuzzer for array libraries that catches them disagreeing with themselves, like the same values giving a different answer just because the array is laid out differently in memory. it led to 7 bug reports filed against pytorch, mlx and jax.',
+    a: 'a fuzzer for array libraries that catches them disagreeing with themselves, like the same values giving a different answer just because the array is laid out differently in memory. it led to 7 bug reports against pytorch, mlx and jax. pytorch triaged three as silent-correctness bugs and mlx fixed one.',
   },
   {
     id: 'blobby',
@@ -1186,7 +1180,7 @@ export const CORPUS: Entry[] = [
       'pytorch', 'tensorflow', 'pytorch experience', 'scikit learn',
       'hugging face', 'langchain',
     ],
-    a: 'pytorch, tensorflow, scikit-learn, hugging face, langchain. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports at 98.4% accuracy), and vgv (llm race strategy). also projects like ragchat and the heart disease ai platform.',
+    a: 'pytorch, tensorflow, scikit-learn, hugging face, langchain. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports, flagged out-of-range results with 98.4% accuracy), and vgv (llm race strategy). also projects like ragchat and the heart disease ai platform.',
   },
   {
     id: 'learning-now',
@@ -2285,7 +2279,7 @@ export const CORPUS: Entry[] = [
       // No 'best quality' or 'worst trait' on this pair. fav-trait owns the first
       // and toxic-trait the second, and taking them broke both.
     ],
-    a: 'i notice when smth technically works but is quietly wrong. plumb, my llm engine, still gave the right answer with bugs planted in it, so i built a harness that checks every layer against pytorch, and it caught a real one.',
+    a: 'i notice when smth technically works but is quietly wrong. plumb, my llm engine, could give the right answer with a bug in it, so i built a harness that checks every layer against pytorch. it caught a real rmsnorm bug.',
   },
   {
     // Kept for the question that really does ask for both.
@@ -2296,7 +2290,7 @@ export const CORPUS: Entry[] = [
       'strengths and weaknesses', 'strength and weakness',
       'your strengths and weaknesses', 'strengths n weaknesses',
     ],
-    a: "strength: i notice when something technically works but is quietly wrong. plumb, my llm engine, still gave the right answer with bugs planted in it, so i built a harness that checks every layer against pytorch, and it caught a real one. weakness: i assume i understand what someone needs before asking. learned that building my mom a booking site in english only.",
+    a: "strength: i notice when something technically works but is quietly wrong. plumb, my llm engine, could give the right answer with a bug in it, so i built a harness that checks every layer against pytorch. it caught a real rmsnorm bug. weakness: i assume i understand what someone needs before asking. learned that building my mom a booking site in english only.",
   },
   {
     id: 'failure',
@@ -2313,7 +2307,7 @@ export const CORPUS: Entry[] = [
       'toughest challenge', 'hardest thing youve done', 'what challenged you',
       'hardest problem', 'biggest obstacle',
     ],
-    a: "led research at prosthetix and spent three months on a prototype that worked in the lab and kept failing on actual users. figured out the whole sensor placement approach was wrong two weeks before demo. team thought i was out of my mind for scrapping it. rebuilt in 72 hours. worked.",
+    a: "led research at prosthetix and spent three months on a prototype that worked in the lab and kept failing on actual users. figured out the whole sensor placement approach was wrong two weeks before demo. team thought i was out of my mind for scrapping it. rebuilt it before demo. worked.",
   },
   {
     // "fav holiday" was answering with a school break, and before that with the
@@ -2801,7 +2795,7 @@ export const CORPUS: Entry[] = [
       'how do you use both', 'where do the two overlap',
     ],
     supersedes: ['career-trajectory', 'vc'],
-    a: 'the exchange simulator i built in c++. the engineering is the matching engine, which matches an order in about 118ns, 8.5M matches a second, the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
+    a: 'the exchange simulator i built in c++. the engineering is the matching engine (about 118ns a match, 8.5M matches a second). the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
   },
   {
     // The engineering half of eng-and-finance above, and asked about on its own.
