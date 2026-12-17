@@ -1685,7 +1685,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an LLM inference engine written from scratch in Rust, running Qwen2.5 on the CPU or an Apple GPU at about 50 tokens a second (int4 on an M4), 73 to 89% of llama.cpp&apos;s speed. all 219 steps of a forward pass are checked against PyTorch, so a bug shows up at the exact layer it lives in, even when the answer still looks right. it caught a real RMSNorm summation bug with 14x PyTorch&apos;s error.
+                  an LLM inference engine written from scratch in Rust, running Qwen2.5 at about 50 tokens a second on an M4 GPU, 73 to 89% of llama.cpp&apos;s speed. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1720,7 +1720,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a simulated stock exchange with a C++ matching engine that never allocates memory on the hot path: ~61ns to add an order, ~118ns to match one, 8.5M matches a second, with 8 order types, auctions and 80 GoogleTest tests. it&apos;s wrapped with pybind11 so reinforcement learning agents can train against it (a PPO agent learned inventory skew on its own), and a live React dashboard streams the order book.
+                  a simulated stock exchange with a C++ matching engine that matches an order in ~118ns (8.5M a second), with 8 order types, auctions and 80 GoogleTest tests. reinforcement learning agents train against it through pybind11, and a PPO agent learned inventory skew on its own.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
