@@ -1687,7 +1687,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an LLM inference engine written from scratch in Rust, running Qwen2.5 at about 50 tokens a second on an M4 GPU, 73 to 89% of llama.cpp&apos;s speed. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
+                  an LLM inference engine written from scratch in Rust, running Qwen2.5 at about 61 tokens a second on an M4 GPU, matching llama.cpp&apos;s speed. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1722,7 +1722,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a simulated stock exchange with a C++ matching engine that matches an order in ~118ns (8.5M a second), with 8 order types, auctions and 80 GoogleTest tests. reinforcement learning agents train against it through pybind11, and a PPO agent learned inventory skew on its own.
+                  a simulated stock exchange with a C++ matching engine tested on a full day of real Nasdaq orders: 23.8M events at about 14M a second, picking the same order as Nasdaq in all 679,389 trades checked. trading agents, including reinforcement learning ones, train against it through pybind11.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -1750,9 +1750,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('pgx-record')}>
-                <video className="project-thumb thumb-video" poster="/projects/thumbs/pgx-record.webp" data-src="/projects/pgx-record/demo.mp4#t=1" muted loop playsInline preload="none" role="img" aria-label="terminal output of the pharmacogenomic record tool" width={720} height={450} />
+                <video className="project-thumb thumb-video" poster="/projects/thumbs/pgx-record.webp" data-src="/projects/pgx-record/demo.mp4#t=1" muted loop playsInline preload="none" role="img" aria-label="terminal output of GeneMeds" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Pharmacogenomic Record</h3>
+                  <h3 className="section-heading text-2xl">GeneMeds</h3>
                 </div>
                 <p className="body-text mb-3">
                   a drug-gene interaction checker built on CPIC guidelines that refuses to guess. if it can&apos;t read a gene, it says so instead of reporting no interaction, because missing data isn&apos;t the same as no risk. 460 tests back it up.
@@ -1901,7 +1901,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('grow')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/grow.webp" data-src="/projects/grow/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="grow student dashboard with upcoming events" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Grow – J.P. Morgan Code for Good 2025</h3>
+                  <h3 className="section-heading text-2xl">Grow – J.P. Morgan Code for Good</h3>
                 </div>
                 <p className="body-text mb-3">
                   a one-login platform for International Girls Academy, built as a team at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard for events, learning and progress. i built the student dashboard, events page and sign-up flow.
@@ -2934,10 +2934,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     two real runs on an M4 at real speed: writing an answer, then the checking harness. model loading is cut out.
                   </p>
                   <p>
-                    Plumb runs Qwen2.5-0.5B-Instruct on the CPU or on an Apple GPU through Metal, with no ML framework underneath. The tokenizer, sampling, KV cache, int8 and int4 quantization, and every kernel are written by hand, in about 3,700 lines of Rust and Metal.
+                    Plumb runs two models, Qwen2.5-0.5B and SmolLM2-135M, on the CPU or on an Apple GPU through Metal, with no ML framework underneath. The tokenizer, sampling, KV cache, int8 and int4 quantization, and every kernel are written by hand, in about 5,000 lines of Rust and Metal.
                   </p>
                   <p>
-                    The point of it is checking. A right answer proves very little: I planted four bugs in the engine, and two of them still predicted the right next word. So a harness compares all 219 intermediate tensors of a forward pass against PyTorch in float64, layer by layer, and a step passes only if Plumb is about as accurate as PyTorch itself.
+                    It also runs as a server that answers many people at once by sharing each GPU pass between them. With 32 people asking together, that is 2.9 times faster than taking turns, and the longest wait for a first word drops from 27.5 seconds to 4.4.
+                  </p>
+                  <p>
+                    The point of it is checking. A right answer proves very little: I planted four bugs in the engine, and two of them still predicted the right next word. So a harness compares all 219 intermediate tensors of a Qwen forward pass against PyTorch in float64, layer by layer, and a step passes only if Plumb is about as accurate as PyTorch itself.
                   </p>
                   <p>
                     It caught all four planted bugs and named the exact step each one lived in. It also found a real one: my RMSNorm was up to 14 times less accurate than PyTorch&apos;s, because it added up 896 squares in a single float32 sum.
@@ -2947,9 +2950,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     I pointed the same check at llama.cpp. With float32 weights, Plumb stays near PyTorch&apos;s error at every prompt length. llama.cpp on Metal jumps about 11 times, from 9e-4 to 1e-2, once a prompt passes 16 tokens, because it rounds activations to float16 before multiplying. Its tokenizer also skips the Unicode normalization Qwen expects, so 537 of 4,040 fuzzed strings split differently from Hugging Face&apos;s. Plumb does that step and matches Hugging Face on its tokenizer tests.
                   </p>
                   <p>
-                    On an M4 GPU, int4 generation runs at about 50 tokens a second, 73 to 89% of llama.cpp&apos;s speed at matched settings, and about 60 to 65% of MLX&apos;s. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
+                    On an M4 GPU, int4 generation now runs at about 61 tokens a second, up from 41, which matches llama.cpp at the same settings. Most of the speedup came from having the GPU work through attention in parallel instead of one step at a time. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
                   </p>
-                  <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second. bf16: plumb 32.9, llama.cpp 38.9, MLX 51.1. int8: 42.4, 47.8, 66.0. int4: 49.9, 67.9, 81.7" width={1600} height={900} loading="lazy" />
+                  <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second after a 512-token prompt, same session. bf16: plumb before 31.7, plumb now 36.3, llama.cpp 36.0. int8: 41.7, 46.5, 42.7. int4: 41.1, 61.3, 58.9" width={1600} height={900} loading="lazy" />
                   <PlumbBreak />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3061,7 +3064,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {selectedProject === 'pgx-record' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Pharmacogenomic Record</h2>
+                <h2 className="section-heading text-3xl mb-4">GeneMeds</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • SQLite • PharmCAT • 460 tests</div>
                 <div className="body-text leading-relaxed space-y-4">
                   <video className="project-shot" src="/projects/pgx-record/demo.mp4" poster="/projects/pgx-record/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="Ingesting a synthetic 23andMe file through PharmCAT: two genes fully covered, twenty with no coverage. Then clopidogrel and warfarin both come back cannot assess, because the genes they depend on could not be read, even though VKORC1 itself has guidance" />
@@ -3077,7 +3080,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <PgxAsk />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
-                      href="https://github.com/krrishapatel/Pharmacogenomic-Record"
+                      href="https://github.com/krrishapatel/GeneMeds"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
@@ -3098,11 +3101,12 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1440} height={900} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
-                    matching engine is C++ with price-time priority and a zero-allocation hot path, which is what keeps the
-                    latency numbers where they are: ~61ns to add an order, ~34ns to cancel, ~118ns for a limit match,
-                    8.5M matches/sec. Everything except the 5-level market sweep (~1μs) stays under the 1μs target, and 80 GoogleTest tests cover the engine.
+                    matching engine is C++ with price-time priority and a zero-allocation hot path, covered by 83 GoogleTest tests.
                   </p>
-                  <img className="project-shot" src="/projects/exchange/latency.webp" alt="Matching engine latency: cancel 34 ns, add 61 ns, limit match 118 ns, 5-level sweep 1029 ns, against a 1 microsecond target" width={1600} height={900} loading="lazy" />
+                  <p>
+                    I replayed a full day of real Nasdaq orders through it: 23.8 million events across 7,497 stocks. A typical event takes 83ns, 99% finish within 375ns, and the engine handles about 14 million a second. In all 679,389 trades I could check, it picked the same order Nasdaq did.
+                  </p>
+                  <img className="project-shot" src="/projects/exchange/latency.webp" alt="Time per order event on a real Nasdaq day, typical and slowest 1%: cancel 83 and 458 ns, add 83 and 334, fill 84 and 500, replace 125 and 375, all events 83 and 375" width={1600} height={900} loading="lazy" />
                   <p>
                     It supports 8 order types (GTC, IOC, FOK, market, iceberg, stop, stop-limit and pegged), plus opening and
                     closing auctions.
@@ -3110,10 +3114,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>
                     Above the engine: pybind11 bindings expose the full API to Python, a Gymnasium-compliant environment
                     lets you train agents with PPO or SAC, and synthetic order flow is generated with Hawkes processes so
-                    you can replay calm, volatile, and flash-crash scenarios. A PPO agent trained on it learned to skew its quotes against its inventory on its own, and matched a hand-written inventory rule over 400 held-out seeds (17.5 ± 0.4 vs 17.9 ± 0.5). A React dashboard streams the book, trades,
+                    you can replay calm, volatile, and flash-crash scenarios. A PPO agent trained on it went from heavy losses to about break-even over 400 held-out seeds, learning only from its reward. A React dashboard streams the book, trades,
                     and agent PnL live over WebSocket.
                   </p>
-                  <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 10 runs: profit 394.6 versus 388.7, average inventory 3.3 versus 8.2 units, peak 13.9 versus 18.8" width={1600} height={900} loading="lazy" />
+                  <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 40 runs: profit plus 163 versus minus 102 ticks, average inventory 2.5 versus 6.3 units, peak 9.8 versus 15.1" width={1600} height={900} loading="lazy" />
                   <ExchangeBook />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3356,7 +3360,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
             {selectedProject === 'grow' && (
               <div>
-                <h2 className="section-heading text-3xl mb-4">Grow – J.P. Morgan Code for Good 2025</h2>
+                <h2 className="section-heading text-3xl mb-4">Grow – J.P. Morgan Code for Good</h2>
                 <div className="text-sm text-slate-400 mb-6">React • Spring Boot • PostgreSQL • Firebase</div>
                 <div className="body-text leading-relaxed space-y-4">
                   <video className="project-shot" src="/projects/grow/demo.mp4" poster="/projects/grow/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="The student dashboard with upcoming events and an RSVP, then the events, programs, learning and progress tabs, then the admin dashboard with user growth and course completion charts" />
