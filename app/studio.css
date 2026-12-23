@@ -1109,13 +1109,13 @@ html.theme-switching *::after {
 .dot-crane { height: auto; touch-action: pan-y; }
 #sketchbook { scroll-margin-top: 6.5rem; }
 
-/* Research: the poster line opens the poster; hovering it shows a small preview. */
-.theme-studio .poster-row { cursor: pointer; position: relative; }
-.theme-studio .poster-see { color: var(--ochre); font-size: 0.95rem; white-space: nowrap; }
-.theme-studio .poster-row:hover .poster-see, .theme-studio .poster-row:focus-visible .poster-see { text-decoration: underline; }
+/* Research: the "see poster" link opens the poster; hovering it shows a small preview. */
+.theme-studio .poster-row { position: relative; }
+.theme-studio .poster-see { cursor: pointer; color: var(--ochre); font-size: 0.95rem; white-space: nowrap; }
+.theme-studio .poster-see:hover, .theme-studio .poster-see:focus-visible { text-decoration: underline; }
 .theme-studio .poster-peek { position: absolute; left: 0; top: calc(100% + 0.4rem); width: 300px; height: auto; border: 1px solid rgba(239, 230, 214, 0.18); border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 20; }
 @media (hover: hover) {
-  .theme-studio .poster-row:hover .poster-peek, .theme-studio .poster-row:focus-visible .poster-peek { opacity: 1; transform: none; }
+  .theme-studio .poster-see:hover + .poster-peek, .theme-studio .poster-see:focus-visible + .poster-peek { opacity: 1; transform: none; }
 }
 @media (hover: none) { .theme-studio .poster-peek { display: none; } }
 @media (prefers-reduced-motion: reduce) { .theme-studio .poster-peek { transition: none; } }

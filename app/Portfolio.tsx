@@ -314,6 +314,9 @@ const ARTWORKS = [
   { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", label: 'virgin of the rocks', medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
 
+// Projects kept in the code but not shown on the site. Set to true to show them.
+const SHOW_HIDDEN_PROJECTS = false;
+
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // Each click on the K sends off a paper crane; the ids key them until they fly away.
@@ -1187,7 +1190,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
                   <p className="body-text mb-3">
                     a race strategy assistant for NASCAR analysts: an LLM reads live race state and suggests calls, which cut
-                    decision time by 30%. also reworked the Flutter sync modules and cut sync latency 35% (120ms).
+                    decision time by 30% in replays. also reworked the Flutter sync modules and cut sync latency 35% (120ms).
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1200,7 +1203,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('aha')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aha.png" alt="" width={22} height={22} loading="lazy" />Advanced Health Academy (AHA)</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aha.png" alt="" width={22} height={22} loading="lazy" />Advanced Health Academy</h3>
                     <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Nov 2024 - Dec 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
@@ -1241,7 +1244,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">AI and Machine Learning Developer Intern</p>
                   <p className="body-text mb-3">
                     facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal
-                    about how the patient is actually doing. recognition accuracy went from 68% to 88%, and the PyTorch/TensorFlow pipeline trains 20% faster.
+                    about how the patient is actually doing. recognition accuracy went from 68% to 88%, and the PyTorch/TensorFlow pipeline takes 20% less time to train.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">AI/ML</span>
@@ -1458,8 +1461,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="venture-col">
   <div className="body-text venture-body">
                     <p>
-                      It started during COVID as a Discord server, because my middle school was small and
-                      almost nobody there was interested in medicine. Within weeks hundreds of strangers
+                      It started in 2019 as a Discord server, because my middle school was small and
+                      almost nobody there was interested in medicine. Then it took off during COVID. Within weeks hundreds of strangers
                       across several continents had joined, all asking the same question: how do you
                       actually get into healthcare? The information exists, but it moves through people.
                       If you know a doctor, you know what a competitive application looks like and how to
@@ -1849,6 +1852,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (<>
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('medical-llm')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/ragchat.webp" data-src="/projects/ragchat/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="ragchat answering with a page citation" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1899,6 +1903,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              </>)}
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
                 <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
@@ -1922,7 +1927,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Grow – J.P. Morgan Code for Good</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a one-login platform for International Girls Academy, built with a team at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard. i built the student dashboard, events page and sign-up flow.
+                  a platform for International Girls Academy, made at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard. i built the student dashboard, events page and sign-up flow.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">React</span>
@@ -1933,6 +1938,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('music-finder')}>
                 <img className="project-thumb" src="/projects/thumbs/music-finder.webp" data-anim="/projects/demos/music-finder-demo.webp" alt="song stuck in my head search page" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1948,6 +1954,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              )}
             </div>
 
             {/* Awards Section */}
@@ -1990,9 +1997,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="interactive-card p-6">
                   <h4 className="font-semibold text-lg mb-3 text-slate-200">research &amp; writing</h4>
                   <div className="detail-list detail-list-static text-sm">
-                    <div className="detail-row detail-blue poster-row" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>
-                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see">see poster →</span></p>
-                      <img className="poster-peek" src="/research/egfr-poster-thumb.webp" alt="" aria-hidden="true" width={720} height={514} loading="lazy" decoding="async" />
+                    <div className="detail-row detail-blue poster-row">
+                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>see poster →</span><img className="poster-peek" src="/research/egfr-poster-thumb.webp" alt="" aria-hidden="true" width={720} height={514} loading="lazy" decoding="async" /></p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Co-authored "The Future Is STEM" Book (#1 Release)</p>
@@ -2018,7 +2024,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">SQL</span>
                       <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Bash</span>
                       <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Go</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Kotlin</span>
                       <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">HTML</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">CSS</span>
                       <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Rust</span>
@@ -2031,14 +2036,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">React</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Node.js</span>
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">Linux</span>
-                      <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">Git</span>
                       <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Docker</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Kubernetes</span>
                       <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">Terraform</span>
-                      <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Angular</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Vue</span>
                       <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Flask</span>
-                      <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">Django</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Express.js</span>
                       <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Spring Boot</span>
                       <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">FastAPI</span>
@@ -2053,16 +2054,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <div className="flex flex-wrap gap-2 skill-tone skill-clay">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">MongoDB</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">PostgreSQL</span>
-                      <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">MySQL</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Redis</span>
                       <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Firebase</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Elasticsearch</span>
-                      <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Cassandra</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Snowflake</span>
-                      <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">BigQuery</span>
                       <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">S3</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">SQLite</span>
-                      <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">ChromaDB</span>
                     </div>
                   </div>
                   <div className="lg:col-span-3 lg:flex lg:justify-center">
@@ -2077,14 +2073,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                           <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">TensorFlow</span>
                           <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Scikit-learn</span>
                           <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Matplotlib</span>
-                          <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Seaborn</span>
-                          <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">Plotly</span>
-                          <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Jupyter</span>
                           <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">OpenAI API</span>
                           <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">LangChain</span>
-                          <span className="px-3 py-1 bg-emerald-900/50 text-emerald-300 text-sm rounded-full">Streamlit</span>
-                          <span className="px-3 py-1 bg-amber-900/50 text-amber-300 text-sm rounded-full">MLflow</span>
-                          <span className="px-3 py-1 bg-sky-900/50 text-sky-300 text-sm rounded-full">Weights & Biases</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">ONNX Runtime</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Ollama</span>
                           <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Gymnasium</span>
@@ -2094,13 +2084,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <h4 className="font-semibold text-lg mb-3 text-slate-200">cloud &amp; concepts</h4>
                         <div className="flex flex-wrap gap-2 skill-tone skill-sage">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">AWS</span>
-                          <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Azure</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">GCP Pub/Sub</span>
                           <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">CI/CD</span>
                           <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">WebSockets</span>
-                          <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">GitHub Actions</span>
-                          <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Serverless</span>
-                          <span className="px-3 py-1 bg-emerald-900/50 text-emerald-300 text-sm rounded-full">Docker Compose</span>
                         </div>
                       </div>
                     </div>
@@ -3082,7 +3068,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedProject === 'music-finder' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'music-finder' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
                 <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
@@ -3314,7 +3300,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'medical-llm' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'medical-llm' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Ragchat</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • FastAPI • ChromaDB • Ollama</div>
@@ -3341,7 +3327,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedProject === 'equity-forecaster' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'equity-forecaster' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Order Book Market Impact</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • pandas • SciPy • Matplotlib</div>
@@ -3433,7 +3419,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'healthcare-analytics' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'healthcare-analytics' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Heart Disease AI Platform</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • scikit-learn • SHAP • LIME</div>
