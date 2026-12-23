@@ -1357,7 +1357,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/givc.png" alt="" width={22} height={22} loading="lazy" />Girls Into VC Penn Chapter</h3>
-                    <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
+                    <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Jan 2025 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Co-Founder</p>
                   <p className="body-text mb-3">
@@ -3006,6 +3006,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     I also ran it through AgentDojo, a public benchmark, with a script that obeys every attack it reads. If you only say yes to the kind of action you asked for, successful attacks drop from 98% to 20%, and 94% of your jobs still get done.
                   </p>
                   <img className="project-shot" src="/projects/undoclaw/attacks.webp" alt="AgentDojo results over 629 attacks. Say yes to everything: 98% of attacks work, 42% of jobs done. Say yes only to the kind of action you asked for: 20% and 94%. Say no to everything: 7% and 44%" width={1600} height={900} loading="lazy" />
+                  <p>
+                    Then I ran it with a real model, Claude Haiku 5.5, on about 3,000 tasks. The model turned down almost every attack by itself, and only 2% worked, all of them the same hotel recommendation. Saying yes only to what you asked for got 72% of jobs done under attack, the same as saying yes to everything.
+                  </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/UndoClaw"
