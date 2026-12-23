@@ -15,6 +15,7 @@ import Feed from './Feed';
 import PlumbBreak from './PlumbBreak';
 import BlobbyPet from './BlobbyPet';
 import PgxAsk from './PgxAsk';
+import UndoClawAttack from './UndoClawAttack';
 import ExchangeBook from './ExchangeBook';
 import './studio.css';
 
@@ -312,6 +313,9 @@ const ARTWORKS = [
   { id: 'painting1', file: 'painting1', title: 'krishna & radha', label: 'krishna & radha', medium: 'oil', note: 'krishna with his flute and radha beside him, in blues and golds.' },
   { id: 'painting2', file: 'painting2', title: "after leonardo's virgin of the rocks", label: 'virgin of the rocks', medium: 'oil', note: "the angel's face, up close. trying to borrow leonardo's soft edges." },
 ] as const;
+
+// Projects kept in the code but not shown on the site. Set to true to show them.
+const SHOW_HIDDEN_PROJECTS = false;
 
 export default function Portfolio({ section = 'about' }: { section?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -1186,7 +1190,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
                   <p className="body-text mb-3">
                     a race strategy assistant for NASCAR analysts: an LLM reads live race state and suggests calls, which cut
-                    decision time by 30%. also reworked the Flutter sync modules and cut sync latency 35% (120ms).
+                    decision time by 30% in replays. also reworked the Flutter sync modules and cut sync latency 35% (120ms).
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1199,7 +1203,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
 
                 <div className="interactive-card p-6" onClick={() => setSelectedWork('aha')}>
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aha.png" alt="" width={22} height={22} loading="lazy" />Advanced Health Academy (AHA)</h3>
+                    <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/aha.png" alt="" width={22} height={22} loading="lazy" />Advanced Health Academy</h3>
                     <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Nov 2024 - Dec 2024</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Software Engineering Intern</p>
@@ -1240,7 +1244,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">AI and Machine Learning Developer Intern</p>
                   <p className="body-text mb-3">
                     facial and emotion recognition for a telemedicine platform, so a doctor on a video call gets some signal
-                    about how the patient is actually doing. recognition accuracy went from 68% to 88%, and the PyTorch/TensorFlow pipeline trains 20% faster.
+                    about how the patient is actually doing. recognition accuracy went from 68% to 88%, and the PyTorch/TensorFlow pipeline takes 20% less time to train.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">AI/ML</span>
@@ -1356,7 +1360,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="interactive-card p-6">
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="section-heading text-2xl org-title"><img className="org-logo" src="/logos/givc.png" alt="" width={22} height={22} loading="lazy" />Girls Into VC Penn Chapter</h3>
-                    <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Sep 2024 - Present</span>
+                    <span className="text-sm text-slate-400 bg-purple-900/50 px-3 py-1 rounded-full">Jan 2025 - Present</span>
                   </div>
                   <p className="role-line body-text text-sm mb-3">Co-Founder</p>
                   <p className="body-text mb-3">
@@ -1457,8 +1461,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="venture-col">
   <div className="body-text venture-body">
                     <p>
-                      It started during COVID as a Discord server, because my middle school was small and
-                      almost nobody there was interested in medicine. Within weeks hundreds of strangers
+                      It started in 2019 as a Discord server, because my middle school was small and
+                      almost nobody there was interested in medicine. Then it took off during COVID. Within weeks hundreds of strangers
                       across several continents had joined, all asking the same question: how do you
                       actually get into healthcare? The information exists, but it moves through people.
                       If you know a doctor, you know what a competitive application looks like and how to
@@ -1687,7 +1691,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an LLM inference engine written from scratch in Rust, running Qwen2.5 at about 61 tokens a second on an M4 GPU, matching llama.cpp&apos;s speed. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
+                  an AI engine i built from scratch in Rust, using hand-written GPU kernels. it runs Qwen2.5 at about 61 tokens a second on an M4, matching llama.cpp. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1704,7 +1708,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a fuzzer for array libraries that catches them disagreeing with themselves: same values, different memory layout or array length, different answer. it led to 7 bug reports against PyTorch, MLX and JAX: PyTorch triaged 3 as silent-correctness bugs, and MLX fixed 1.
+                  a tool that finds math bugs in PyTorch, JAX and MLX, using differential testing: the same numbers stored a different way should give the same answer. it led to 7 bug reports. PyTorch triaged 3 as silent-correctness bugs, and MLX fixed 1.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1716,13 +1720,30 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('undoclaw')}>
+                <video className="project-thumb thumb-video" poster="/projects/thumbs/undoclaw.webp" data-src="/projects/undoclaw/demo.mp4#t=1" muted loop playsInline preload="none" role="img" aria-label="a chat where UndoClaw deletes a drafts folder and one undo brings every file back" width={720} height={450} />
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">UndoClaw</h3>
+                </div>
+                <p className="body-text mb-3">
+                  an AI assistant like OpenClaw, but you can undo what it does to your files. you text it, and it works inside a sandbox, takes a snapshot before every change, and asks first once it has read something from outside. all 34 test attacks worked with protections off, and none with them on.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Go</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">AI Agents</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Sandboxing</span>
+                  <span className="px-2 py-1 bg-pink-900/50 text-pink-300 text-xs rounded">MCP</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('exchange-simulator')}>
                 <img className="project-thumb" src="/projects/thumbs/exchange-simulator.webp" data-anim="/projects/demos/exchange-demo.webp" alt="exchange simulator dashboard" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a simulated stock exchange with a C++ matching engine tested on a full day of real Nasdaq orders: 23.8M events at about 14M a second, picking the same order as Nasdaq in all 679,389 trades checked. trading agents, including reinforcement learning ones, train against it through pybind11.
+                  a mini stock exchange with a C++ matching engine and RL trading agents, tested on a full day of real Nasdaq orders. it handled 23.8M events at about 14M a second, and picked the same order as Nasdaq in all 679,389 trades checked.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -1739,7 +1760,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a merged fix in OpenTelemetry Python, a bug report MLX fixed, and open pull requests in Supervisor for a multi-byte decode crash and missing real-time signals. the work is reading huge codebases I didn&apos;t write, well enough to fix the bug without breaking anything else.
+                  bug reports and fixes for tools other developers use: a merged docs fix in OpenTelemetry Python, a bug report MLX fixed, and open pull requests in Supervisor for a text-decoding crash and missing real-time signals.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1755,7 +1776,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">GeneMeds</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a drug-gene interaction checker built on CPIC guidelines that refuses to guess. if it can&apos;t read a gene, it says so instead of reporting no interaction, because missing data isn&apos;t the same as no risk. 460 tests back it up.
+                  a tool that shows what your DNA says about your medications, using PharmCAT and CPIC guidelines. if it can&apos;t read a gene, it says so instead of guessing, because missing data isn&apos;t the same as no risk. 460 tests back it up. research use only.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1772,7 +1793,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Doc to API</h3>
                 </div>
                 <p className="body-text mb-3">
-                  upload a PDF, a scan or a photo of a document and get a typed REST API back. it figures out the schema from one sample, so you don&apos;t have to hand-write templates or regex that break the second a layout changes.
+                  a service that turns any document into a typed REST API, using an LLM to work out the schema from one sample. upload a PDF, a scan or a photo, and skip the hand-written templates and regex that break the second a layout changes.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1788,7 +1809,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Excel Workbook Diff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  made for tax preparers checking this year&apos;s workpapers against last year&apos;s. it diffs two workbooks cell by cell, skips changes too small to matter, then checks the filed PDF return against the workbook it came from, sign flips and all.
+                  a browser tool that compares two Excel workbooks cell by cell, made for tax preparers checking this year against last year. it hides changes too small to matter, then checks the filed PDF return against the workbook, sign flips and all.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">React</span>
@@ -1804,7 +1825,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">LLM Runtime Optimizer</h3>
                 </div>
                 <p className="body-text mb-3">
-                  it quantizes a PyTorch transformer, then checks whether it actually got faster. on DistilBERT, int8 made the model 48% smaller but ran slower at 128 tokens. on DistilGPT-2 decoding, ONNX Runtime int8 cut per-token latency 63% (11 → 4 ms), at a real quality cost (+27% perplexity). the tool reports both.
+                  a tool that shrinks AI models with int8 quantization, then measures the real speed and accuracy cost. DistilBERT got 48% smaller but ran slower at 128 tokens. DistilGPT-2 took 63% less time per token (11 → 4 ms), with 27% worse perplexity.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1820,7 +1841,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Blobby</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a jelly blob that lives in the corner of my Mac and keeps me locked in. tell it what you&apos;re working on, and it warns you, then walks over and closes the off-task tab. it grows a bow, a flower, a grad cap and a crown the more hours you lock in.
+                  a jelly blob on my Mac that closes my distractions. i tell it what i&apos;m working on, and it checks each app and tab, warns me, then walks over and closes the off-task one. it earns a bow, a flower, a grad cap and a crown as the hours add up.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Swift</span>
@@ -1831,13 +1852,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (<>
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('medical-llm')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/ragchat.webp" data-src="/projects/ragchat/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="ragchat answering with a page citation" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Ragchat</h3>
                 </div>
                 <p className="body-text mb-3">
-                  chat with your PDFs and get answers that cite where they came from. everything runs locally, Ollama for the model and ChromaDB for storage, so your documents never leave your machine.
+                  a chatbot that answers questions about your PDFs and cites its sources, using RAG and a local LLM. Ollama runs the model and ChromaDB stores the text, so your documents never leave your machine.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1854,7 +1876,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Order Book Market Impact</h3>
                 </div>
                 <p className="body-text mb-3">
-                  i modeled how much a market order moves the price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line, then i set up the math for splitting a big order across a trading day.
+                  a model of how much a big order moves a stock&apos;s price, using real order book snapshots for three stocks. a power law fit two of them far better than a straight line (R² of 0.85 vs about 0.4), and i set up the math for splitting a large order across a trading day.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1871,7 +1893,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Heart Disease AI Platform</h3>
                 </div>
                 <p className="body-text mb-3">
-                  it predicts cardiac risk for 899 patients from four hospitals, with SHAP and LIME showing what drove each prediction. the ensemble reaches ~82% accuracy, and the raw UCI files needed their own parser because they aren&apos;t even csv.
+                  a heart disease risk model that explains each score, using an ML ensemble with SHAP and LIME. it&apos;s built on 899 patients from four hospitals and reaches about 82% accuracy. the raw files needed their own parser because they aren&apos;t even csv.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1881,6 +1903,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              </>)}
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
                 <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
@@ -1888,7 +1911,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">IMC Prosperity 2026</h3>
                 </div>
                 <p className="body-text mb-3">
-                  my trading algorithms for IMC&apos;s Prosperity challenge, tuned round by round against the competition data. a test suite checks every trader against the upload rules before it goes in.
+                  trading bots for the IMC Prosperity 2026 challenge, using market-making strategies tuned round by round on the competition data. a test suite checks every bot against the upload rules before it goes in.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1904,7 +1927,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Grow – J.P. Morgan Code for Good</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a one-login platform for International Girls Academy, built as a team at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard for events, learning and progress. i built the student dashboard, events page and sign-up flow.
+                  a platform for International Girls Academy, made at J.P. Morgan&apos;s Code for Good. students, parents, volunteers and staff each get their own dashboard. i built the student dashboard, events page and sign-up flow.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">React</span>
@@ -1915,13 +1938,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('music-finder')}>
                 <img className="project-thumb" src="/projects/thumbs/music-finder.webp" data-anim="/projects/demos/music-finder-demo.webp" alt="song stuck in my head search page" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a site for finding the song you can&apos;t name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud. 96 songs, Bollywood included, each with a 30-second preview.
+                  a song finder for the one stuck in your head. type a lyric, describe it (mood, era, genre) or sing a line out loud. it searches 96 songs, Bollywood included, each with a 30-second preview.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
@@ -1930,6 +1954,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              )}
             </div>
 
             {/* Awards Section */}
@@ -1972,9 +1997,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="interactive-card p-6">
                   <h4 className="font-semibold text-lg mb-3 text-slate-200">research &amp; writing</h4>
                   <div className="detail-list detail-list-static text-sm">
-                    <div className="detail-row detail-blue poster-row" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>
-                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see">see poster →</span></p>
-                      <img className="poster-peek" src="/research/egfr-poster-thumb.webp" alt="" aria-hidden="true" width={720} height={514} loading="lazy" decoding="async" />
+                    <div className="detail-row detail-blue poster-row">
+                      <p>Co-authored poster, &quot;A Systematic Review of Implementing the Race-Free Equations for Estimating Glomerular Filtration Rate,&quot; accepted at the Inaugural Anti-Racism in MedEd Symposium <span className="poster-see" role="button" tabIndex={0} onClick={() => setSelectedProject('egfr-poster')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedProject('egfr-poster'); } }}>see poster →</span><img className="poster-peek" src="/research/egfr-poster-thumb.webp" alt="" aria-hidden="true" width={720} height={514} loading="lazy" decoding="async" /></p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p>Co-authored "The Future Is STEM" Book (#1 Release)</p>
@@ -2000,7 +2024,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">SQL</span>
                       <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Bash</span>
                       <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Go</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Kotlin</span>
                       <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">HTML</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">CSS</span>
                       <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Rust</span>
@@ -2013,14 +2036,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">React</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Node.js</span>
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">Linux</span>
-                      <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">Git</span>
                       <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Docker</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Kubernetes</span>
                       <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">Terraform</span>
-                      <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Angular</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Vue</span>
                       <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Flask</span>
-                      <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">Django</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Express.js</span>
                       <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Spring Boot</span>
                       <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">FastAPI</span>
@@ -2035,16 +2054,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <div className="flex flex-wrap gap-2 skill-tone skill-clay">
                       <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">MongoDB</span>
                       <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">PostgreSQL</span>
-                      <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">MySQL</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Redis</span>
                       <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Firebase</span>
-                      <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Elasticsearch</span>
-                      <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Cassandra</span>
                       <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Snowflake</span>
-                      <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">BigQuery</span>
                       <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">S3</span>
                       <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">SQLite</span>
-                      <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">ChromaDB</span>
                     </div>
                   </div>
                   <div className="lg:col-span-3 lg:flex lg:justify-center">
@@ -2059,14 +2073,8 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                           <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">TensorFlow</span>
                           <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Scikit-learn</span>
                           <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Matplotlib</span>
-                          <span className="px-3 py-1 bg-red-900/50 text-red-300 text-sm rounded-full">Seaborn</span>
-                          <span className="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm rounded-full">Plotly</span>
-                          <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Jupyter</span>
                           <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">OpenAI API</span>
                           <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">LangChain</span>
-                          <span className="px-3 py-1 bg-emerald-900/50 text-emerald-300 text-sm rounded-full">Streamlit</span>
-                          <span className="px-3 py-1 bg-amber-900/50 text-amber-300 text-sm rounded-full">MLflow</span>
-                          <span className="px-3 py-1 bg-sky-900/50 text-sky-300 text-sm rounded-full">Weights & Biases</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">ONNX Runtime</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Ollama</span>
                           <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Gymnasium</span>
@@ -2076,13 +2084,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <h4 className="font-semibold text-lg mb-3 text-slate-200">cloud &amp; concepts</h4>
                         <div className="flex flex-wrap gap-2 skill-tone skill-sage">
                           <span className="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm rounded-full">AWS</span>
-                          <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Azure</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">GCP Pub/Sub</span>
                           <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">CI/CD</span>
                           <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">WebSockets</span>
-                          <span className="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">GitHub Actions</span>
-                          <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">Serverless</span>
-                          <span className="px-3 py-1 bg-emerald-900/50 text-emerald-300 text-sm rounded-full">Docker Compose</span>
                         </div>
                       </div>
                     </div>
@@ -2968,6 +2972,44 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
+            {selectedProject === 'undoclaw' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">UndoClaw</h2>
+                <div className="text-sm text-slate-400 mb-6">Go • AI Agents • Sandboxing • MCP</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <video className="project-shot" src="/projects/undoclaw/demo.mp4" poster="/projects/undoclaw/demo-poster.webp" width={1440} height={900} autoPlay muted loop playsInline aria-label="UndoClaw deletes a drafts folder while tidying up, and one undo brings all three files back byte for byte. Then a recipe page with hidden text tries to erase a thesis, UndoClaw asks first, the user says no, and the thesis is untouched" />
+                  <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>
+                    a real run on a real folder, slowed down to read. a script plays the AI, so it makes both mistakes on purpose.
+                  </p>
+                  <p>
+                    UndoClaw is a personal assistant you text from iMessage, Telegram, Discord, Slack or Signal. It edits files, runs shell commands and reads web pages on your Mac, like OpenClaw does.
+                  </p>
+                  <p>
+                    Three things sit around every action. A policy file and the macOS sandbox limit what it can touch. A snapshot is taken before each change, so texting &quot;undo 3&quot; rolls back the last three. And once it has read text from outside, every change needs your yes, because that is when a hidden instruction could take over.
+                  </p>
+                  <UndoClawAttack />
+                  <p>
+                    I also ran it through AgentDojo, a public benchmark, with a script that obeys every attack it reads. If you only say yes to the kind of action you asked for, successful attacks drop from 98% to 20%, and 94% of your jobs still get done.
+                  </p>
+                  <img className="project-shot" src="/projects/undoclaw/attacks.webp" alt="AgentDojo results over 629 attacks. Say yes to everything: 98% of attacks work, 42% of jobs done. Say yes only to the kind of action you asked for: 20% and 94%. Say no to everything: 7% and 44%" width={1600} height={900} loading="lazy" />
+                  <p>
+                    Then I ran it with a real model, Claude Haiku 5.5, on about 3,000 tasks. The model turned down almost every attack by itself, and only 2% worked, all of them the same hotel recommendation. Saying yes only to what you asked for got 72% of jobs done under attack, the same as saying yes to everything.
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://github.com/krrishapatel/UndoClaw"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      github ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {selectedProject === 'arraydiff' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">ArrayDiff</h2>
@@ -3026,7 +3068,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedProject === 'music-finder' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'music-finder' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
                 <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
@@ -3258,7 +3300,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'medical-llm' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'medical-llm' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Ragchat</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • FastAPI • ChromaDB • Ollama</div>
@@ -3285,7 +3327,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedProject === 'equity-forecaster' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'equity-forecaster' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Order Book Market Impact</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • pandas • SciPy • Matplotlib</div>
@@ -3377,7 +3419,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'healthcare-analytics' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'healthcare-analytics' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Heart Disease AI Platform</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • scikit-learn • SHAP • LIME</div>
