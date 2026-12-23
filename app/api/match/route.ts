@@ -1,5 +1,6 @@
 import { ask, splitQuestions, type Result } from '../../faq-match';
 import { localSource, localText } from './local';
+import { storyReply } from './story';
 import type { MatchResponse, PublicResult } from './types';
 
 export const runtime = 'nodejs';
@@ -87,16 +88,17 @@ export async function POST(req: Request) {
 
   const parts = splitQuestions(question.trim().slice(0, MAX_QUESTION)).slice(0, MAX_PARTS);
   const r = ask(parts[0]);
+  const story = storyReply(parts[0], r);
   const body: MatchResponse = {
-    result: toPublic(r),
-    text: localText(r),
+    result: story === null ? toPublic(r) : { kind: r.kind, suggestions: [] },
+    text: story ?? localText(r),
     source: localSource(r.kind),
-    final: isFinal(r),
+    final: story !== null || isFinal(r),
   };
   if (parts.length > 1) {
     body.many = parts.map((q) => {
       const one = ask(q);
-      return { q, a: localText(one), source: localSource(one.kind) };
+      return { q, a: storyReply(q, one) ?? localText(one), source: localSource(one.kind) };
     });
   }
   return Response.json(body);

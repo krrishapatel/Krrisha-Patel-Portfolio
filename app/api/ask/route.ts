@@ -1,4 +1,5 @@
 import { buildSystemPrompt } from './prompt';
+import { storyReply } from '../match/story';
 import { rule, rulesReady } from './rules';
 import { resolve } from '../../faq-corpus';
 import {
@@ -187,6 +188,11 @@ export async function POST(req: Request) {
   const trimmed = question.trim().slice(0, MAX_QUESTION);
 
   const outcome = ask(trimmed);
+  if (outcome.kind === 'refuse') {
+    return Response.json({ answer: "can't disclose, srry!" });
+  }
+  const story = storyReply(trimmed, outcome);
+  if (story !== null) return Response.json({ answer: story });
   const hit = outcome.kind === 'answer' ? outcome.entry : null;
   if (hit?.verbatim === true && hit.a) {
     return Response.json({ answer: resolve(hit.a) });
