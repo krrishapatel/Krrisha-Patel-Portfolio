@@ -602,7 +602,7 @@ export const CORPUS: Entry[] = [
       'side projects', 'what have you made', 'portfolio of work',
       'show me your projects', 'projects', 'what have you built',
     ],
-    a: 'plumb, arraydiff, undoclaw, exchange simulator, open source contributions, genemeds, doc-to-api, excel workbook diff, llm runtime optimizer, blobby, imc prosperity 2026, grow (j.p. morgan code for good). check out the projects page for more info!',
+    a: 'plumb, arraydiff, undoclaw, exchange simulator, genemeds, doc-to-api, excel workbook diff, llm runtime optimizer, blobby, imc prosperity 2026, grow (j.p. morgan code for good). check out the projects page for more info!',
   },
   {
     id: 'who-made-site',

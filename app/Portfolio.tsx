@@ -1048,17 +1048,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               <div>
                 <h3 className="studio-hand">currently obsessed with</h3>
                 <p>
-                  how things work underneath. lately it&apos;s the math inside language models: how to build AI that
-                  understands context well enough to hold a real conversation, and how to make it fast enough to run on
-                  your own device. the more i learn about how models think, the more curious i get about how our own minds learn, remember, and change, and how to make technology feel just as human.
+                  how things work underneath. lately it&apos;s the math inside language models: how it holds a real conversation, and how to make it run fast on your own device. the more i learn about how models think, the more curious i get about how our own minds learn, remember, and change, and how to make technology feel just as human.
                 </p>
               </div>
               <div>
                 <h3 className="studio-hand">what i&apos;m up to</h3>
                 <p>
-                  learning by building first: getting something rough working, then reading the source until i know why it works. my favorite was
-                  an llm inference engine i wrote from scratch and debugged layer by layer. these days i&apos;m trying to understand myself the same way: saying yes more often, asking myself better questions, and reading about why i do what i do. always learning, always
-                  building, always curious.
+                  learning by building first: getting something rough working, then reading the source until i know why it works. my favorite was an llm engine i wrote from scratch and debugged layer by layer. these days i&apos;m trying to understand myself the same way: saying yes more often, asking better questions, and reading about why i do what i do.
                 </p>
               </div>
             </div>
@@ -1641,7 +1637,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
           <div className="section-scope section-scope-projects max-w-6xl mx-auto px-5 md:px-8">
             <header className="section-head">
               <h1 id="projects-heading" className="section-heading section-head-title text-5xl">PROJECTS</h1>
-              <p className="body-text section-head-sub">technical projects &amp; innovations</p>
+              <p className="body-text section-head-sub">things i&apos;ve built</p>
             </header>
             
             {/* Jump links. Inline rather than a fixed side rail: the widened
@@ -1754,6 +1750,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('open-source')}>
                 <img className="project-thumb" style={{ objectFit: 'contain', objectPosition: 'center', background: '#1d1916' }} src="/projects/thumbs/supervisor-diff.webp" alt="diff of an open source fix" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1769,6 +1766,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              )}
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('pgx-record')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/pgx-record.webp" data-src="/projects/pgx-record/demo.mp4#t=1" muted loop playsInline preload="none" role="img" aria-label="terminal output of GeneMeds" width={720} height={450} />
@@ -3023,6 +3021,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>
                     It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. PyTorch triaged three as silent-correctness bugs and MLX fixed one. CI keeps re-running them, so the day another gets fixed upstream, the build goes red.
                   </p>
+                  <p>
+                    The reports: <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a> (fixed), <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a> and <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a> (triaged).
+                  </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
                       href="https://github.com/krrishapatel/ArrayDiff"
@@ -3263,7 +3264,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'open-source' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'open-source' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Open Source Contributions</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • OpenTelemetry • MLX • PyTorch • Supervisor</div>
