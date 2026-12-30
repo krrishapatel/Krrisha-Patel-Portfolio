@@ -1739,7 +1739,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a mini stock exchange with a C++ matching engine and RL trading agents, tested on a full day of real Nasdaq orders. it handled 23.8M events at about 14M a second, and picked the same order as Nasdaq in all 679,389 trades checked.
+                  a mini stock exchange with a C++ matching engine and RL trading agents, tested on a full day of real Nasdaq orders. it handled 23.8M events at about 14M a second, and picked the same order as Nasdaq in all 679,389 trades checked. you can trade against the bots.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -1765,6 +1765,24 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+
+              {SHOW_HIDDEN_PROJECTS && (
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('music-finder')}>
+                <img className="project-thumb" src="/projects/thumbs/music-finder.webp" alt="song stuck in my head naming a song from a hummed tune" loading="lazy" decoding="async" width={720} height={450} />
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
+                </div>
+                <p className="body-text mb-3">
+                  a song finder for the one stuck in your head. hum it in any key and it compares your tune with about 21,000 songs, right in your browser. or type a line, even if you have a word wrong.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Audio Processing</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Web Audio API</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+              )}
 
               {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('open-source')}>
@@ -1956,23 +1974,6 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
-              {SHOW_HIDDEN_PROJECTS && (
-              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('music-finder')}>
-                <img className="project-thumb" src="/projects/thumbs/music-finder.webp" data-anim="/projects/demos/music-finder-demo.webp" alt="song stuck in my head search page" loading="lazy" decoding="async" width={720} height={450} />
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="section-heading text-2xl">Song Stuck in My Head</h3>
-                </div>
-                <p className="body-text mb-3">
-                  a song finder for the one stuck in your head. type a lyric, describe it (mood, era, genre) or sing a line out loud. it searches 96 songs, Bollywood included, each with a 30-second preview.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
-                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">HTML/CSS</span>
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Web Audio API</span>
-                </div>
-                <div className="card-more" aria-hidden="true">→</div>
-              </div>
-              )}
             </div>
 
             {/* Awards Section */}
@@ -2956,7 +2957,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     two real runs on an M4 at real speed: writing an answer, then the checking harness. model loading is cut out.
                   </p>
                   <p>
-                    Plumb runs two models, Qwen2.5-0.5B and SmolLM2-135M, on the CPU or on an Apple GPU through Metal, with no ML framework underneath. The tokenizer, sampling, KV cache, int8 and int4 quantization, and every kernel are written by hand, in about 5,000 lines of Rust and Metal.
+                    Plumb runs two models, Qwen2.5-0.5B and SmolLM2-135M, on the CPU or on an Apple GPU through Metal, with no ML framework underneath. The tokenizer, sampling, KV cache, int8 and int4 quantization, and every kernel are written by hand, in about 5,700 lines of Rust and Metal.
                   </p>
                   <p>
                     It also runs as a server that answers many people at once by sharing each GPU pass between them. With 32 people asking together, that is 2.9 times faster than taking turns, and the longest wait for a first word drops from 27.5 seconds to 4.4.
@@ -2965,14 +2966,14 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     The point of it is checking. A right answer proves very little: I planted four bugs in the engine, and two of them still predicted the right next word. So a harness compares all 219 intermediate tensors of a Qwen forward pass against PyTorch in float64, layer by layer, and a step passes only if Plumb is about as accurate as PyTorch itself.
                   </p>
                   <p>
-                    It caught all four planted bugs and named the exact step each one lived in. It also found a real one: my RMSNorm was up to 14 times less accurate than PyTorch&apos;s, because it added up 896 squares in a single float32 sum.
+                    It caught all four planted bugs and named the exact step each one lived in. It also found a real one: my RMSNorm was 14 times less accurate than PyTorch&apos;s at one step, because it added up 896 squares in a single float32 sum.
                   </p>
                   <img className="project-shot" src="/projects/plumb/accuracy.webp" alt="Line chart of error at all 219 steps of a forward pass: Plumb's error sits at or below PyTorch float32's almost everywhere, and all 219 steps pass" width={1600} height={900} loading="lazy" />
                   <p>
                     I pointed the same check at llama.cpp. With float32 weights, Plumb stays near PyTorch&apos;s error at every prompt length. llama.cpp on Metal jumps about 11 times, from 9e-4 to 1e-2, once a prompt passes 16 tokens, because it rounds activations to float16 before multiplying. Its tokenizer also skips the Unicode normalization Qwen expects, so 537 of 4,040 fuzzed strings split differently from Hugging Face&apos;s. Plumb does that step and matches Hugging Face on its tokenizer tests.
                   </p>
                   <p>
-                    On an M4 GPU, int4 generation now runs at about 61 tokens a second, up from 41, which matches llama.cpp at the same settings. Most of the speedup came from having the GPU work through attention in parallel instead of one step at a time. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings.
+                    On an M4 GPU, int4 generation now runs at about 61 tokens a second, up from 41, which matches llama.cpp at the same settings. Most of the speedup came from having the GPU work through attention in parallel instead of one step at a time. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings. On the CPU, it now reads a prompt about 5.9 times faster with bf16 weights, using the M4&apos;s matrix unit through a kernel written in assembly.
                   </p>
                   <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second after a 512-token prompt, same session. bf16: plumb before 31.7, plumb now 36.3, llama.cpp 36.0. int8: 41.7, 46.5, 42.7. int4: 41.1, 61.3, 58.9" width={1600} height={900} loading="lazy" />
                   <PlumbBreak />
@@ -3040,7 +3041,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>
                     I paint my own versions of old masterpieces, so I built this to help with the colors. Give it a photo of a painting and the tubes you own, and it gives you a recipe for each area, like 8 parts ivory black + 3 parts cadmium yellow + 2 parts ultramarine blue.
                   </p>
-                  <img className="project-shot" src="/projects/oil-paint-mixer/recipes.webp" alt="Oil Paint Mixer splitting Girl with a Pearl Earring into ten numbered areas, with a paint recipe and match percentage for each" width={1860} height={1200} loading="lazy" />
+                  <iframe className="project-shot project-try" src="https://krrishapatel.github.io/Oil-Paint-Mixer/#areas" title="Oil Paint Mixer, ready to use" loading="lazy" allow="fullscreen" />
+                  <a className="project-try-phone" href="https://krrishapatel.github.io/Oil-Paint-Mixer/" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                    <img className="project-shot" src="/projects/oil-paint-mixer/recipes.webp" alt="Oil Paint Mixer splitting Girl with a Pearl Earring into ten numbered areas, with a paint recipe and match percentage for each" width={1860} height={1200} loading="lazy" />
+                  </a>
                   <p>
                     Paint doesn&apos;t mix like colors on a screen, so it models how each paint absorbs and scatters light across 31 wavelengths. Thin strokes let the layer below show through, using the same physics.
                   </p>
@@ -3134,14 +3138,23 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
             {SHOW_HIDDEN_PROJECTS && selectedProject === 'music-finder' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Song Stuck in My Head</h2>
-                <div className="text-sm text-slate-400 mb-6">JavaScript • HTML/CSS • Web Audio API</div>
+                <div className="text-sm text-slate-400 mb-6">JavaScript • Audio Processing • Web Audio API</div>
                 <div className="body-text leading-relaxed space-y-4">
-                  <img className="project-shot" src="/projects/demos/music-finder-demo.webp" alt="Demo: Song Stuck in My Head finding a song by lyric, by description and by singing a line, with preview playback" width={1280} height={800} loading="lazy" />
+                  <iframe className="project-shot project-try" src="https://song-stuck-in-my-head.vercel.app" title="Song Stuck in My Head, ready to use" loading="lazy" allow="microphone; autoplay" />
+                  <a className="project-try-phone" href="https://song-stuck-in-my-head.vercel.app" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                    <img className="project-shot" src="/projects/demos/music-finder.webp" alt="Song Stuck in My Head naming a song from a hummed tune" width={1860} height={1200} loading="lazy" />
+                  </a>
                   <p>
-                    For the song you can hear perfectly in your head and cannot name. You can search by any line of lyrics you remember, or describe it in your own words, like the mood, the era, the genre or the artist, and results are ranked by how well your words match each song.
+                    For the song you can hear perfectly in your head and cannot name. Hum about ten seconds of it, or type any line you remember.
                   </p>
                   <p>
-                    The library is 96 songs across pop, rock, Bollywood, K-pop and more. Sing mode uses the browser&apos;s speech recognition to turn a sung line into words, then runs the same lyric search on them. Play pulls a 30-second preview from the iTunes Search API. Matching a hummed melody with no words is the next step, along with a React rewrite.
+                    Nobody hums in the right key or at the right speed. So it finds the pitch of your voice 100 times a second, splits it into notes, and looks at how the tune moves instead of which notes you hit. It compares that with about 21,000 songs on your own device. Your browser also listens for words, which may send the audio to Google or Apple.
+                  </p>
+                  <p>
+                    I tested it on computer-made hums with a wrong key, a wrong speed, wobbly pitch and missed notes. It put the right song first 85% of the time when it knew that version of the tune, and 23% when the hum came from a different version.
+                  </p>
+                  <p>
+                    Lyrics work differently. It checks your line against about 18,000 Hindi and English songs. It put the right English song first 95% of the time, or 77% when the lyrics were written differently from my copy. For Hindi typed in English letters, it was 80%.
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3203,6 +3216,13 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <h2 className="section-heading text-3xl mb-4">Exchange Simulator</h2>
                 <div className="text-sm text-slate-400 mb-6">C++ • pybind11 • Gymnasium • React</div>
                 <div className="body-text leading-relaxed space-y-4">
+                  <iframe className="project-shot project-try project-try-dark" src="https://krrishapatel.github.io/Exchange-Simulator/web/" title="Trade against the bots, a one-minute game" loading="lazy" />
+                  <a className="project-try-phone" href="https://krrishapatel.github.io/Exchange-Simulator/web/" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                    <img className="project-shot" src="/projects/exchange/game.webp" alt="The trading game mid-round: a rising price chart with buys and sells marked, $833 of profit, and the order book" width={1860} height={1200} loading="lazy" />
+                  </a>
+                  <p>
+                    You have one minute to beat five bots. It runs on the same C++ engine as everything below, compiled to a 32 KB file for the browser.
+                  </p>
                   <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1440} height={900} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
@@ -3226,13 +3246,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <ExchangeBook />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
+                      href="https://krrishapatel.github.io/Exchange-Simulator/web/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm mr-6"
+                    >
+                      play full screen ↗
+                    </a>
+                    <a
                       href="https://exchange-simulator.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="text-blue-300 hover:text-blue-200 text-sm mr-6"
                     >
-                      recorded run ↗
+                      dashboard recording ↗
                     </a>
                     <a
                       href="https://github.com/krrishapatel/Exchange-Simulator"

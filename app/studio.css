@@ -600,6 +600,14 @@ div.theme-studio > .bg-pattern { display: none; }
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
+/* A project you can use inside its popup. Phones get a picture that opens it instead, so scrolling never gets stuck. */
+.theme-studio .project-try { width: 100%; height: min(78vh, 760px); background: #a9a9a7; }
+.project-try-dark { background: #1b1815; }
+.theme-studio .project-try-phone { display: none; }
+@media (max-width: 820px), (hover: none) {
+  .theme-studio .project-try { display: none; }
+  .theme-studio .project-try-phone { display: block; }
+}
 .theme-studio .project-shot-tall { max-height: 440px; object-fit: cover; object-position: top; }
 .theme-studio .project-terminal {
   margin: 0.25rem 0 1.25rem;

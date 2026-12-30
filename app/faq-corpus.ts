@@ -592,7 +592,7 @@ export const CORPUS: Entry[] = [
     category: 'projects',
     q: 'what is song stuck in my head?',
     alt: ['song stuck in my head', 'music finder', 'find a song', 'song finder', 'hum a song'],
-    a: 'a site for finding a song you cant name. search by a line of lyrics, describe it (mood, era, genre), or sing a line out loud, across 96 songs including bollywood, each with a 30-second preview. singing works off the words you sing, so humming wont match yet.',
+    a: 'a site for finding a song you cant name. type or sing a line you remember, and it checks about 18,000 hindi and english songs. or hum the tune, and it compares it with about 21,000 songs.',
   },
   {
     id: 'projects',
@@ -761,7 +761,7 @@ export const CORPUS: Entry[] = [
       'how good is your rust', 'rust experience', 'have you used rust',
       'do you write rust', 'how well do you know rust',
     ],
-    a: 'enough to write plumb in it, about 5,000 lines of rust and metal. still learning.',
+    a: 'enough to write plumb in it, about 5,700 lines of rust and metal. still learning.',
   },
   {
     id: 'stack',
