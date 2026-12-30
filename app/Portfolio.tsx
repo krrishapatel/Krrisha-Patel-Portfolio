@@ -1750,6 +1750,22 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('oil-paint-mixer')}>
+                <video className="project-thumb thumb-video" poster="/projects/thumbs/oil-paint-mixer.webp" data-src="/projects/oil-paint-mixer/card.mp4" muted loop playsInline preload="none" role="img" aria-label="the starry night being painted stroke by stroke" width={720} height={450} />
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="section-heading text-2xl">Oil Paint Mixer</h3>
+                </div>
+                <p className="body-text mb-3">
+                  a tool that tells you how to mix any painting&apos;s colors from the oil paints you own, using the physics of how paint absorbs light. then you can watch it paint the picture stroke by stroke. across 60 museum paintings, the result is typically a 96% color match.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">JavaScript</span>
+                  <span className="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">Color Science</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Computer Graphics</span>
+                </div>
+                <div className="card-more" aria-hidden="true">→</div>
+              </div>
+
               {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('open-source')}>
                 <img className="project-thumb" style={{ objectFit: 'contain', objectPosition: 'center', background: '#1d1916' }} src="/projects/thumbs/supervisor-diff.webp" alt="diff of an open source fix" loading="lazy" decoding="async" width={720} height={450} />
@@ -1785,6 +1801,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
 
+              {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('doctoapi')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/doc-to-api.webp" data-src="/projects/doc-to-api/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="a pdf turned into an inferred schema" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1800,6 +1817,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              )}
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('excel-diff')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/excel-diff.webp" data-src="/projects/excel-diff/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="two workbooks compared side by side" width={720} height={450} />
@@ -1903,6 +1921,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
               </>)}
 
+              {SHOW_HIDDEN_PROJECTS && (
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('trading-bot')}>
                 <img className="project-thumb" src="/projects/thumbs/imc-prosperity.webp" alt="backtest chart from imc prosperity" loading="lazy" decoding="async" width={720} height={450} />
                 <div className="flex justify-between items-start mb-3">
@@ -1918,6 +1937,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
                 <div className="card-more" aria-hidden="true">→</div>
               </div>
+              )}
 
               <div className="interactive-card p-6 has-thumb" onClick={() => setSelectedProject('grow')}>
                 <video className="project-thumb thumb-video" poster="/projects/thumbs/grow.webp" data-src="/projects/grow/demo.mp4" muted loop playsInline preload="none" role="img" aria-label="grow student dashboard with upcoming events" width={720} height={450} />
@@ -3008,6 +3028,48 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
+            {selectedProject === 'oil-paint-mixer' && (
+              <div>
+                <h2 className="section-heading text-3xl mb-4">Oil Paint Mixer</h2>
+                <div className="text-sm text-slate-400 mb-6">JavaScript • Color Science • Computer Graphics</div>
+                <div className="body-text leading-relaxed space-y-4">
+                  <video className="project-shot" style={{ maxWidth: '440px', marginLeft: 'auto', marginRight: 'auto' }} src="/projects/oil-paint-mixer/demo.mp4" poster="/projects/oil-paint-mixer/demo-poster.webp" width={676} height={800} autoPlay muted loop playsInline aria-label="Girl with a Pearl Earring painted stroke by stroke, from a gray underpainting to the finished face" />
+                  <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>
+                    every stroke is a color that nine starter tubes can really mix. sped up 1.5x.
+                  </p>
+                  <p>
+                    I paint my own versions of old masterpieces, so I built this to help with the colors. Give it a photo of a painting and the tubes you own, and it gives you a recipe for each area, like 8 parts ivory black + 3 parts cadmium yellow + 2 parts ultramarine blue.
+                  </p>
+                  <img className="project-shot" src="/projects/oil-paint-mixer/recipes.webp" alt="Oil Paint Mixer splitting Girl with a Pearl Earring into ten numbered areas, with a paint recipe and match percentage for each" width={1860} height={1200} loading="lazy" />
+                  <p>
+                    Paint doesn&apos;t mix like colors on a screen, so it models how each paint absorbs and scatters light across 31 wavelengths. Thin strokes let the layer below show through, using the same physics.
+                  </p>
+                  <p>
+                    You can also photograph a pile you mixed, and it tells you what to add. Each photo teaches it how your own tubes behave.
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-700">
+                    <a
+                      href="https://krrishapatel.github.io/Oil-Paint-Mixer/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm mr-6"
+                    >
+                      try it live ↗
+                    </a>
+                    <a
+                      href="https://github.com/krrishapatel/Oil-Paint-Mixer"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-300 hover:text-blue-200 text-sm"
+                    >
+                      github ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
             {selectedProject === 'arraydiff' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">ArrayDiff</h2>
@@ -3223,7 +3285,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
               </div>
             )}
 
-            {selectedProject === 'doctoapi' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'doctoapi' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">Doc to API</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • FastAPI • LLMs</div>
@@ -3357,7 +3419,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                 </div>
               </div>
             )}
-            {selectedProject === 'trading-bot' && (
+            {SHOW_HIDDEN_PROJECTS && selectedProject === 'trading-bot' && (
               <div>
                 <h2 className="section-heading text-3xl mb-4">IMC Prosperity 2026</h2>
                 <div className="text-sm text-slate-400 mb-6">Python • pytest • Backtesting</div>
