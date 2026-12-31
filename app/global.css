@@ -538,7 +538,7 @@ a:focus-visible {
      fractional `bottom`. 75.5px computes as 75.5 and the box lands at 612.5,
      but the composited result is byte-identical to 75px at both 1x and 2x —
      measured, not assumed. 1px is the smallest step that shows up. */
-  bottom: 76px;
+  bottom: 68px;
   z-index: 40;
   transform: translateX(-50%);
   display: flex;
@@ -572,12 +572,12 @@ a:focus-visible {
   border-color: var(--accent-blue);
 }
 
-/* The footer stacks its links on a phone and grows to ~81px, so the cue needs
+/* The footer stacks its links on a phone and grows to ~73px, so the cue needs
    to sit higher to clear it. Tucked to the right margin as well: the cards run
    nearly edge to edge on a phone, and dead centre lands mid-sentence. */
 @media (max-width: 767px) {
   .scroll-cue {
-    bottom: 94px;
+    bottom: 86px;
     left: auto;
     right: 16px;
     transform: none;

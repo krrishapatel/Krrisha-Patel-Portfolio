@@ -417,7 +417,7 @@ export const CORPUS: Entry[] = [
       'vc experience', 'investing', 'goahead', 'venture capital',
       'finance experience', 'have you done finance',
     ],
-    a: 'goahead ventures, sourcing for a $180M fund. 50+ startups evaluated, 300+ founder conversations, outreach that brought applications up 20%. diligence on 15+ companies across a $175M portfolio.',
+    a: 'goahead ventures, sourcing for a $180M fund. 50+ startups evaluated, 300+ founder conversations, outreach that brought applications up 20%. diligence on 15+ companies.',
   },
   {
     id: 'clubs',
@@ -493,7 +493,7 @@ export const CORPUS: Entry[] = [
       'biggest lesson', 'what would you do differently',
       'hardest part of the nonprofit', 'lessons learned',
     ],
-    a: 'reach is the easiest metric to grow and the easiest one to overvalue. nothing we shipped worked unless a student asked for it first, and the 50+ in one-on-one mentorship got more out of it than everyone else combined. also learned a volunteer team falls apart quietly when nobody feels ownership of anything.',
+    a: 'reach is the easiest metric to grow and the easiest one to overvalue. nothing we shipped worked unless a student asked for it first, and the 50+ students in one-on-one mentorship got more out of it than everyone else combined. also learned a volunteer team falls apart quietly when nobody feels ownership of anything.',
   },
   {
     id: 'metahealth',
@@ -571,7 +571,7 @@ export const CORPUS: Entry[] = [
     category: 'projects',
     q: 'what is arraydiff?',
     alt: ['arraydiff', 'array diff', 'fuzzer', 'bugs in pytorch', 'pytorch bugs', 'numerical testing'],
-    a: 'a fuzzer for array libraries that catches them disagreeing with themselves, like the same values giving a different answer just because the array is laid out differently in memory. it led to 7 bug reports against pytorch, mlx and jax. pytorch triaged three as silent-correctness bugs and mlx fixed one.',
+    a: 'a fuzzer for array libraries that catches them disagreeing with themselves, like the same values giving a different answer just because the array is laid out differently in memory. it led to 7 bug reports against pytorch, mlx and jax. pytorch triaged three as silent-correctness bugs.',
   },
   {
     id: 'undoclaw',
@@ -809,7 +809,7 @@ export const CORPUS: Entry[] = [
       'pytorch', 'tensorflow', 'pytorch experience', 'scikit learn',
       'hugging face', 'langchain',
     ],
-    a: 'pytorch, tensorflow, scikit-learn, hugging face, langchain. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports, flagged out-of-range results with 98.4% accuracy), and vgv (llm race strategy). also projects like plumb and the llm runtime optimizer.',
+    a: 'pytorch, scikit-learn, hugging face. applied it at ipmd (facial/emotion recognition), aha (llm reading blood reports, flagged out-of-range results with 98.4% accuracy), and vgv (llm race strategy). also projects like plumb and the llm runtime optimizer.',
   },
   {
     id: 'learning-now',
@@ -3015,7 +3015,7 @@ export const CORPUS: Entry[] = [
       'do you do open source', 'open source work', 'what open source',
       'do you contribute to open source projects',
     ],
-    a: 'a merged fix in opentelemetry python, bug reports in pytorch & mlx (mlx fixed one), open prs in supervisor.',
+    a: 'a merged fix in opentelemetry python, bug reports in pytorch & mlx, open prs in supervisor.',
   },
   {
     id: 'oss-repos',

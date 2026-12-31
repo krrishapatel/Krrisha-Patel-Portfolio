@@ -454,9 +454,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       // the footer. top > 0 means the heading is still below the fold and there
       // is genuinely something down there to go to.
       ([entry]) => setShowScrollCue(!entry.isIntersecting && entry.boundingClientRect.top > 0),
-      // The bottom ~110px are covered by the fixed footer and the cue itself,
+      // The bottom ~100px are covered by the fixed footer and the cue itself,
       // so a heading that far down is on screen but not actually readable.
-      { threshold: 0.15, rootMargin: '0px 0px -110px 0px' }
+      { threshold: 0.15, rootMargin: '0px 0px -102px 0px' }
     );
     observer.observe(target);
     return () => observer.disconnect();
@@ -474,7 +474,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
   //
   // The nav and footer are both fixed, so the usable band is between them, and
   // their heights are read off the DOM rather than hardcoded -- the footer is
-  // 65px today and that is not a number worth pinning here.
+  // 64px today and that is not a number worth pinning here.
   useEffect(() => {
     if (!selectedArtwork) return;
     const timer = setTimeout(() => {
@@ -991,9 +991,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <span className="studio-hand studio-hi"><span className="rotating-word" data-words="dreamer,doer,innovator"></span></span>
                 </h1>
                 <p className="studio-lede mt-8">
-                  <strong>cs, finance &amp; stats @ upenn m&amp;t</strong>, focused on <strong>ai, ml, systems, healthcare, and markets</strong>.
+                  <strong>cs, finance &amp; stats @ upenn m&amp;t</strong>, focused on <strong>ai, ml, low-level systems, and healthcare</strong>.
                   i like building things people actually use, fixing them until they&apos;re right, and knowing why they work. off the screen:{' '}
-                  <button type="button" className="hobby hobby-origami" onClick={() => goTo('sketchbook', 'start')}>origami engineering</button>,{' '}
+                  <span className="hobby-hl">origami engineering</span>,{' '}
                   <button type="button" className="hobby hobby-paint" onClick={() => goTo('sketchbook', 'start')}>oil painting</button>,{' '}
                   <span className="hobby-hl">tennis</span>, swimming, reading.
                 </p>
@@ -1321,7 +1321,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p className="role-line body-text text-sm mb-3">Venture Capital Analyst</p>
                   <p className="body-text mb-3">
                     sourcing for a $180M fund: 50+ startups evaluated, 300+ founder conversations, and outreach that brought
-                    applications up 20%. ran diligence on 15+ companies across a $175M portfolio.
+                    applications up 20%. ran diligence on 15+ companies.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">Due Diligence</span>
@@ -1502,7 +1502,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <div className="venture-lesson-label">what I took from it</div>
                   <p>
                     Reach is the easiest metric to grow and the easiest one to overvalue. Nothing
-                    we shipped worked unless a student asked for it first, and the 50+ in
+                    we shipped worked unless a student asked for it first, and the 50+ students in
                     one-on-one mentorship got more out of it than everyone else combined.
                   </p>
                   {/* Same treatment as the repo link at the foot of a project card:
@@ -1687,7 +1687,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Plumb</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an AI engine i built from scratch in Rust, using hand-written GPU kernels. it runs Qwen2.5 at about 61 tokens a second on an M4, matching llama.cpp. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
+                  an AI engine i built from scratch in Rust, using hand-written GPU kernels. it runs Qwen2.5 at about 86 tokens a second on an M4, close to llama.cpp&apos;s 90. all 219 steps are checked against PyTorch, which caught a real RMSNorm bug with 14x PyTorch&apos;s error.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Rust</span>
@@ -1704,7 +1704,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">ArrayDiff</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a tool that finds math bugs in PyTorch, JAX and MLX, using differential testing: the same numbers stored a different way should give the same answer. it led to 7 bug reports. PyTorch triaged 3 as silent-correctness bugs, and MLX fixed 1.
+                  a tool that finds math bugs in PyTorch, JAX and MLX, using differential testing: the same numbers stored a different way should give the same answer. it led to 7 bug reports. PyTorch triaged 3 as silent-correctness bugs.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -1722,7 +1722,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">UndoClaw</h3>
                 </div>
                 <p className="body-text mb-3">
-                  an AI assistant like OpenClaw, but you can undo what it does to your files. you text it, and it works inside a sandbox, takes a snapshot before every change, and asks first once it has read something from outside. all 34 test attacks worked with protections off, and none with them on.
+                  an AI assistant like OpenClaw, but you can undo what it does to your files. you text it, and it works inside a sandbox, takes a snapshot before every change, and asks first once it has read something from outside. all 34 hand-written attacks worked with protections off, and none with them on.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Go</span>
@@ -1791,7 +1791,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Open Source Contributions</h3>
                 </div>
                 <p className="body-text mb-3">
-                  bug reports and fixes for tools other developers use: a merged docs fix in OpenTelemetry Python, a bug report MLX fixed, and open pull requests in Supervisor for a text-decoding crash and missing real-time signals.
+                  bug reports and fixes for tools other developers use: a merged docs fix in OpenTelemetry Python, bug reports to PyTorch and MLX, and open pull requests in Supervisor for a text-decoding crash and missing real-time signals.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">Python</span>
@@ -2089,11 +2089,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">Pandas</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Hugging Face</span>
                           <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">PyTorch</span>
-                          <span className="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm rounded-full">TensorFlow</span>
                           <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full">Scikit-learn</span>
                           <span className="px-3 py-1 bg-teal-900/50 text-teal-300 text-sm rounded-full">Matplotlib</span>
                           <span className="px-3 py-1 bg-lime-900/50 text-lime-300 text-sm rounded-full">OpenAI API</span>
-                          <span className="px-3 py-1 bg-rose-900/50 text-rose-300 text-sm rounded-full">LangChain</span>
                           <span className="px-3 py-1 bg-purple-900/50 text-purple-300 text-sm rounded-full">ONNX Runtime</span>
                           <span className="px-3 py-1 bg-green-900/50 text-green-300 text-sm rounded-full">Ollama</span>
                           <span className="px-3 py-1 bg-pink-900/50 text-pink-300 text-sm rounded-full">Gymnasium</span>
@@ -2188,7 +2186,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>that&apos;s exactly what happens when i try to update this site. i open the old code and all i can see is the old layout. every idea i have comes out shaped like what&apos;s already there. a blank file is the only way i&apos;ve found to stop staring at the move i already know.</p>
                         <p>the annoying part is that a blank file only works on websites. real life doesn&apos;t come with one. when i mess something up, say the wrong thing, mess up something i prepared for, make a call that looks obviously wrong a week later, my first instinct is the same one i have with code: tear it down and start over. except i can&apos;t. so instead i replay it. what if i&apos;d said it differently. what if i&apos;d known that one thing before i walked in. i would&apos;ve nailed it, obviously.</p>
                         <p>psychologists call this counterfactual thinking, and there&apos;s a study about it i think about constantly. researchers looked at olympic medalists on the podium and found that the bronze medalists looked happier than the silver medalists. silver is objectively better. but the silver medalists were stuck on &quot;i almost won gold,&quot; and the bronze medalists were thinking &quot;i almost got nothing.&quot; same kind of what-if, pointed in opposite directions. most of my what-ifs are the silver medal kind.</p>
-                        <p>and the &quot;if only i&apos;d known&quot; ones are rigged from the start. there&apos;s a well studied bias called hindsight bias: once you know how something turned out, your brain quietly rewrites the past so the ending looks like it was obvious all along. in one of the first studies on it, people who were told how a historical conflict ended rated that ending as far more predictable than people who weren&apos;t told. so when i think &quot;i should&apos;ve known,&quot; i&apos;m judging old me with information old me never had. she didn&apos;t bomb because she was careless. she bombed because she was working with what she had.</p>
+                        <p>and the &quot;if only i&apos;d known&quot; ones are rigged from the start. there&apos;s a well-studied bias called hindsight bias: once you know how something turned out, your brain quietly rewrites the past so the ending looks like it was obvious all along. in one of the first studies on it, people who were told how a historical conflict ended rated that ending as far more predictable than people who weren&apos;t told. so when i think &quot;i should&apos;ve known,&quot; i&apos;m judging old me with information old me never had. she didn&apos;t bomb because she was careless. she bombed because she was working with what she had.</p>
                         <p>i think that&apos;s actually why i rebuild things so aggressively. a website is one of the few places i get a real redo, so i take it every single time. and even then the blank file isn&apos;t really blank. every version of this site was built by someone who knew exactly what went wrong with the last one. maybe that&apos;s the closest real life gets to starting over. you can&apos;t redo the thing. but you do get to do the next thing as someone who knows more.</p>
                         <p>is it efficient? not always. but every rebuild has been better than the patch i would&apos;ve made, and somehow it&apos;s still the version of me that actually finishes things. so if this site looks completely different the next time you visit, nothing broke. i just had a random night.</p>
                       </div>
@@ -2219,7 +2217,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                         <p>my favorite part of anything is the night before it. not the trip, the night before the trip. not the new dessert spot, the night before, when i&apos;ve already read every review, picked my order, picked my backup order, and eaten both twice in my head. i&apos;m a huge night owl, so the night before is basically home turf for me. 1am, lights off, wide awake, walking through a day that hasn&apos;t happened yet.</p>
                         <p>this started way before i had words for it. swim meets were the first version. i swam from elementary all the way through high school, and i honestly couldn&apos;t tell you how most of those races went. what i remember is the night before: bag packed by the door, goggles checked twice, lying in bed replaying the start until i&apos;d already won it a few times. the race itself was over in about a minute. the night before lasted hours, and it was always the better event.</p>
                         <p>turns out my brain is doing exactly what it was built to do. in the 1990s, a neuroscientist named wolfram schultz recorded dopamine neurons in monkeys while they learned that a light meant juice was coming. at first, the neurons fired when the juice arrived. but once the monkeys learned the pattern, the spike moved to the light. by the time the juice actually showed up, the neurons barely reacted. the excitement had already happened. the juice was just confirmation. i&apos;ve never felt so personally seen by a monkey. the light is the confirmation email, and by the time the juice shows up, i&apos;ve already had my moment.</p>
-                        <p>the monkey and i aren&apos;t alone. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty minute line, a sold out flavor, and me, slightly cranky, eating my backup order.</p>
+                        <p>the monkey and i aren&apos;t alone. a dutch study followed over a thousand people and found that vacationers were happier than everyone else in the weeks before their trip, and then, once they got home, no happier than the people who never left. other researchers asked people about trips before, during, and after, and found the same shape: glowing in advance, glowing in hindsight, noticeably less impressed while it was actually happening. which is every trip i&apos;ve ever taken. the plan i made in my notes app at midnight is flawless. the actual day has a forty-minute line, a sold-out flavor, and me, slightly cranky, eating my backup order.</p>
                         <p>my favorite version of this is from 1987. an economist asked people how much they&apos;d pay for a kiss from their favorite movie star, right now, in a few hours, in a day, in three days, in a year. people would pay the most for the kiss three days from now. not right now. they wanted the kiss, but they wanted three days of thinking about it even more. i&apos;d take the three days every time. i&apos;d probably pay extra for them.</p>
                         <p>so here&apos;s my theory. the night before isn&apos;t a waiting room for the real thing. it&apos;s a separate event, and honestly the better-produced one. in my head, the dessert is never sold out, the flight is never delayed, and i never get the bad table. the real version has to deal with weather and lines and the fact that i&apos;m a real person who gets tired.</p>
                         <p>it also explains my worst weeks. they&apos;re never the busy ones. they&apos;re the ones with nothing on the horizon, no trip, no new spot, nothing to lie awake planning. one study found that people get more out of waiting for experiences, a trip, a concert, a dinner, than out of waiting for things they&apos;re going to buy, and that the waiting itself feels better too. so now when a week feels flat, i don&apos;t try to fix the whole week. i give it a night before. something small on friday, so wednesday at 1am has something to do.</p>
@@ -2271,9 +2269,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <div className="text-sm text-slate-400 mb-6">July 5, 2025 • 2 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
                         <p>second grade, show and tell. my classmate pulls out a piece of paper, folds it maybe fifteen times, and suddenly there&apos;s a tractor sitting on his desk. an actual tractor, with wheels and everything, made from one flat square of paper. i remember staring at it like he&apos;d just performed a magic trick.</p>
-                        <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was gone. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents eventually started buying me actual origami paper, mostly in self defense.</p>
+                        <p>i asked him right there if he could teach me. he showed me a few basic folds during recess, and that was it, i was gone. spent the next few weeks folding everything i could get my hands on. napkins, homework pages i wasn&apos;t supposed to touch, gift wrap. my parents eventually started buying me actual origami paper, mostly in self-defense.</p>
                         <p>what got me wasn&apos;t just that it looked cool. it was the math hiding inside it. every fold had to be precise or the whole thing fell apart. i didn&apos;t have the words for it back then, but i was basically doing geometry for fun, angles and symmetry and structural integrity, except it felt like play.</p>
-                        <p>years later i found out that engineers use origami to fit massive structures into tiny rocket compartments and unfold them once they&apos;re in space. there&apos;s a pattern called the miura fold, invented by a japanese astrophysicist, that lets a whole sheet open and close in one smooth pull, and it&apos;s been used for solar panels on a satellite. my brain kind of short circuited. the same moves i&apos;d learned to make a paper tractor were showing up in spacecraft. that&apos;s when origami stopped being a hobby and became the way i think about problems: take something complicated and look for the fold, the exact sequence of steps that makes it collapse into something simple.</p>
+                        <p>years later i found out that engineers use origami to fit massive structures into tiny rocket compartments and unfold them once they&apos;re in space. there&apos;s a pattern called the miura fold, invented by a japanese astrophysicist, that lets a whole sheet open and close in one smooth pull, and it&apos;s been used for solar panels on a satellite. my brain kind of short-circuited. the same moves i&apos;d learned to make a paper tractor were showing up in spacecraft. that&apos;s when origami stopped being a hobby and became the way i think about problems: take something complicated and look for the fold, the exact sequence of steps that makes it collapse into something simple.</p>
                         <p>i still fold when i&apos;m stuck on a hard problem, and for years i assumed that was just a weird habit. turns out it has a name: incubation. when you step away from a problem, your brain keeps chewing on it in the background, and one study found the break works best when you fill it with something easy and undemanding. people who did a simple task during their break came back noticeably more creative than people who did something hard, sat and rested, or never took a break at all. their minds were free to wander back to the problem on their own.</p>
                         <p>which is exactly what folding is for me. it&apos;s precise enough to keep my hands busy, easy enough that my mind can drift, and somewhere around the fortieth crease the answer i was forcing for an hour just shows up. not bad for something i picked up at recess.</p>
                       </div>
@@ -2285,11 +2283,11 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <h2 className="section-heading text-3xl mb-4">what i learned from building 3 businesses before 18</h2>
                       <div className="text-sm text-slate-400 mb-6">June 27, 2025 • 3 min read</div>
                       <div className="body-text leading-relaxed space-y-4">
-                        <p>my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, mini furniture, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just sits there looking cute. five dollars a piece, to kids who thought i was some kind of paper wizard. it taught me something i didn&apos;t appreciate until later: people will pay for things that feel made for them, not just useful.</p>
+                        <p>my first &quot;business&quot; was in elementary school, selling folded school supplies. tiny pencil holders, little boxes, mini furniture, bookmarks shaped like animals. classmates would put in custom orders, a pencil holder shaped like their favorite animal, and i&apos;d spend weekends figuring out how to make something that could actually hold pencils without collapsing, which is way harder than making something that just sits there looking cute. five dollars apiece, to kids who thought i was some kind of paper wizard. it taught me something i didn&apos;t appreciate until later: people will pay for things that feel made for them, not just useful.</p>
                         <p>the second one was in middle school. i built a platform to connect high schoolers with university professors for research. i was convinced this was genius. students needed mentors, professors had knowledge, i&apos;d just connect them. except i completely underestimated how busy professors are and how terrifying it is for a high schooler to message a phd asking for their time. maybe three professors replied out of five hundred messages. the platform mostly just sat there.</p>
                         <p>years later i learned the name for what killed it: the cold start problem. any marketplace with two sides has it. students only show up if there are professors, and professors only bother if there are students worth their time, so on day one, with zero of either, nobody has a reason to go first. apps like uber famously paid drivers to sit around before there were riders, just to fake that first side into existing. my favorite version is actually an insta reel i saw about a founder who couldn&apos;t get his local supermarket chain to carry his product, so he paid seventy people to fill entire carts, wheel them up to the cashier, and ask for it. when the cashier said they didn&apos;t have it, each one said &quot;let me know when you restock, i&apos;ll come back and buy all this,&quot; and walked out, leaving a full cart at the register. eventually the store gave in and stocked it. i find this so funny because if they&apos;d just asked, the cashier probably would&apos;ve pointed them to something similar. a full cart is a lot harder to brush off. it&apos;s a whole cart of sales the store almost made, sitting right there at the register, and someone still has to put every single item back on the shelf.</p>
                         <p>the third one actually made money. i built elaborate escape rooms in my backyard out of cardboard boxes, yarn and whatever toys i could sacrifice, hiding clues under flowerpots and inside shoeboxes. it started as something i did for fun with neighborhood kids and turned into something people paid for, a couple dollars admission per kid, with new puzzles every few weeks so repeat customers had something to solve. the hard part was difficulty. too easy and kids blew through it and got bored, too hard and they gave up and went looking for snacks.</p>
-                        <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix exactly that spot for the next round. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
+                        <p>so i watched. i&apos;d stand at the edge of the yard while each group played and notice exactly where they got stuck, then fix exactly that spot for the next round. i had no idea at the time, but that&apos;s basically usability testing, and there&apos;s a well-known finding that watching just five people use something uncovers most of its problems. five kids in a backyard turned out to be a pretty solid sample size. years later i&apos;d catch the same instinct kicking in while debugging actual software.</p>
                         <p>three completely different scales, and i think i was asking the same question every time without knowing it: can i make something that makes someone else&apos;s day better, and can i tell when it does? the answer always came the same way. you don&apos;t find out what&apos;s valuable by thinking harder about your idea. you find out by putting it in front of real people and watching what they actually do.</p>
                       </div>
                     </div>
@@ -2767,7 +2765,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p>Engaged with 300+ CEOs, increasing founder applications by 20%</p>
                     </div>
                     <div className="detail-row detail-green">
-                      <p>Managed a $175M portfolio and conducted due diligence on 15+ startups</p>
+                      <p>Conducted due diligence on 15+ startups</p>
                     </div>
                     <div className="detail-row detail-green">
                       <p>Presented my diligence findings to the investment team ahead of funding decisions</p>
@@ -2951,7 +2949,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     muted
                     loop
                     playsInline
-                    aria-label="Plumb on an Apple GPU writing three study tips at about 74 tokens a second, then its harness checking every layer against PyTorch and passing all 219 checkpoints"
+                    aria-label="Plumb on an Apple GPU summarizing a page of notes at about 87 tokens a second, then its harness checking every layer against PyTorch and passing all 219 checkpoints"
                   />
                   <p style={{ marginTop: '0.6rem', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--chalk-3)' }}>
                     two real runs on an M4 at real speed: writing an answer, then the checking harness. model loading is cut out.
@@ -2973,9 +2971,9 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     I pointed the same check at llama.cpp. With float32 weights, Plumb stays near PyTorch&apos;s error at every prompt length. llama.cpp on Metal jumps about 11 times, from 9e-4 to 1e-2, once a prompt passes 16 tokens, because it rounds activations to float16 before multiplying. Its tokenizer also skips the Unicode normalization Qwen expects, so 537 of 4,040 fuzzed strings split differently from Hugging Face&apos;s. Plumb does that step and matches Hugging Face on its tokenizer tests.
                   </p>
                   <p>
-                    On an M4 GPU, int4 generation now runs at about 61 tokens a second, up from 41, which matches llama.cpp at the same settings. Most of the speedup came from having the GPU work through attention in parallel instead of one step at a time. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings. On the CPU, it now reads a prompt about 5.9 times faster with bf16 weights, using the M4&apos;s matrix unit through a kernel written in assembly.
+                    On an M4 GPU, int4 generation runs at about 86 tokens a second after a 512-token prompt, close to llama.cpp&apos;s 90 at the same settings. An earlier change made it 1.5 times faster, mostly by having the GPU work through attention in parallel instead of one step at a time. int4 weights take the model to half its bf16 size, and their quality lands within 0.3 perplexity of MLX&apos;s int4 at the same settings. On the CPU, it now reads a prompt about 5.9 times faster with bf16 weights, using the M4&apos;s matrix unit through a kernel written in assembly.
                   </p>
-                  <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second after a 512-token prompt, same session. bf16: plumb before 31.7, plumb now 36.3, llama.cpp 36.0. int8: 41.7, 46.5, 42.7. int4: 41.1, 61.3, 58.9" width={1600} height={900} loading="lazy" />
+                  <img className="project-shot" src="/projects/plumb/speed.webp" alt="Bar chart of generation speed on an Apple M4 GPU in tokens per second after a 512-token prompt, same session. bf16: plumb 50.5, llama.cpp 48.1. int8: 73.9, 62.3. int4: 86.1, 90.0" width={1600} height={1000} loading="lazy" />
                   <PlumbBreak />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3008,7 +3006,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   </p>
                   <UndoClawAttack />
                   <p>
-                    I also ran it through AgentDojo, a public benchmark, with a script that obeys every attack it reads. If you only say yes to the kind of action you asked for, successful attacks drop from 98% to 20%, and 94% of your jobs still get done.
+                    I also ran it through AgentDojo, a public benchmark, on 629 attacks, with a script that obeys every one it reads. If you only say yes to the kind of action you asked for, successful attacks drop from 98% to 20%, and 94% of your jobs still get done.
                   </p>
                   <img className="project-shot" src="/projects/undoclaw/attacks.webp" alt="AgentDojo results over 629 attacks. Say yes to everything: 98% of attacks work, 42% of jobs done. Say yes only to the kind of action you asked for: 20% and 94%. Say no to everything: 7% and 44%" width={1600} height={900} loading="lazy" />
                   <p>
@@ -3085,10 +3083,10 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <p>The rest is about not crying wolf: accuracy budgets scale with each function&apos;s sensitivity, errors are measured in the precision actually used, and known behavior is tracked so it is never reported twice.</p>
                   <img className="project-shot" src="/projects/arraydiff/findings.webp" alt="One sweep per library: MLX 42 new and 252 tracked, PyTorch 18 new and 122 tracked, TensorFlow 0 new and 130 tracked, JAX 0 new and 40 tracked" width={1600} height={900} loading="lazy" />
                   <p>
-                    It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. PyTorch triaged three as silent-correctness bugs and MLX fixed one. CI keeps re-running them, so the day another gets fixed upstream, the build goes red.
+                    It runs against PyTorch, JAX, TensorFlow and MLX. Seven bugs came out of it and were filed upstream: four in PyTorch, two in MLX and one in JAX, mostly zeros coming back with the wrong sign from minimum, remainder and floor division. PyTorch triaged three as silent-correctness bugs. CI keeps re-running them, so the day one gets fixed upstream, the build goes red.
                   </p>
                   <p>
-                    The reports: <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a> (fixed), <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a> and <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a> (triaged).
+                    The reports: <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a> and <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a> (triaged).
                   </p>
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
@@ -3371,7 +3369,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                       <p><strong>OpenTelemetry Python</strong> (merged): documentation named an environment variable that didn&apos;t match the one the code actually reads. <a href="https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4912" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #4912 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
-                      <p><strong>MLX and PyTorch</strong> (bug reports): PyTorch triaged three as silent-correctness bugs and MLX fixed one. <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a></p>
+                      <p><strong>MLX and PyTorch</strong> (bug reports): PyTorch triaged three as silent-correctness bugs. <a href="https://github.com/ml-explore/mlx/issues/4317" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">MLX #4317 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193753" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PyTorch #193753 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193754" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193754 ↗</a>, <a href="https://github.com/pytorch/pytorch/issues/193755" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">#193755 ↗</a></p>
                     </div>
                     <div className="detail-row detail-blue">
                       <p><strong>Supervisor</strong> (open): a multi-byte character split across a buffer boundary crashed decoding; also added the real-time signals (SIGRTMIN..SIGRTMAX) missing from the signal table. <a href="https://github.com/Supervisor/supervisor/pull/1721" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1721 ↗</a>, <a href="https://github.com/Supervisor/supervisor/pull/1719" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-blue-300 hover:text-blue-200">PR #1719 ↗</a></p>
@@ -3589,16 +3587,16 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
       )}
 
       {/* Footer */}
-                  <footer className="fixed bottom-0 left-0 w-full bg-slate-900/80 backdrop-blur-md border-t border-slate-700 py-2">
+                  <footer className="fixed bottom-0 left-0 w-full bg-slate-900/80 backdrop-blur-md border-t border-slate-700 pt-2 pb-[2.5px]">
         <div className="max-w-6xl mx-auto flex justify-end items-center px-5 md:px-8">
           <div className="text-sm text-slate-400">
-            <div className="flex space-x-6 md:space-x-8 mb-2">
+            <div className="flex space-x-6 md:space-x-8 mb-[5.5px]">
               <a href="mailto:krrishapatel26@gmail.com" className="nav-link hover:text-blue-400 transition-colors inline-block py-2 md:py-0">email</a>
               <a href="https://linkedin.com/in/krrishapatel" target="_blank" rel="noopener noreferrer" className="nav-link hover:text-blue-400 transition-colors inline-block py-2 md:py-0">linkedin</a>
               <a href="https://github.com/krrishapatel" target="_blank" rel="noopener noreferrer" className="nav-link hover:text-blue-400 transition-colors inline-block py-2 md:py-0">github</a>
             </div>
             <div className="body-text text-xs text-slate-500">
-              thanks for stopping by! last updated: december 2026
+              thanks for stopping by! last updated: january 2027
             </div>
           </div>
           <span id="dot-crane" className="footer-crane hidden md:block">
