@@ -3226,7 +3226,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1440} height={900} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
-                    matching engine is C++ with price-time priority and a zero-allocation hot path, covered by 83 GoogleTest tests.
+                    matching engine is C++ with price-time priority and a zero-allocation hot path, covered by 93 GoogleTest tests.
                   </p>
                   <p>
                     I replayed a full day of real Nasdaq orders through it: 23.8 million events across 7,497 stocks. A typical event takes 83ns, 99% finish within 375ns, and the engine handles about 14 million a second. In all 679,389 trades I could check, it picked the same order Nasdaq did.
