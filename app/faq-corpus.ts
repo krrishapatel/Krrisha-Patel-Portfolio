@@ -1999,7 +1999,7 @@ export const CORPUS: Entry[] = [
       'how do you use both', 'where do the two overlap',
     ],
     supersedes: ['career-trajectory', 'vc'],
-    a: 'the exchange simulator i built in c++. the engineering is the matching engine (tested on a full day of real nasdaq orders, about 14M events a second). the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
+    a: 'the exchange simulator i built in c++. the engineering is the matching engine (tested on a full day of real nasdaq orders, about 26M events a second). the finance is knowing which strategy is even worth backtesting. check out the projects page for more!',
   },
   {
     id: 'trading-simulator',

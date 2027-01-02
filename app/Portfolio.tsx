@@ -1739,7 +1739,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                   <h3 className="section-heading text-2xl">Exchange Simulator</h3>
                 </div>
                 <p className="body-text mb-3">
-                  a mini stock exchange with a C++ matching engine and RL trading agents, tested on a full day of real Nasdaq orders. it handled 23.8M events at about 14M a second, and picked the same order as Nasdaq in all 679,389 trades checked. you can trade against the bots.
+                  a mini stock exchange with a C++ matching engine and RL trading agents, tested on a full day of real Nasdaq orders. it handled 23.8M events at about 26M a second, and picked the same order as Nasdaq in all 679,389 trades checked. you can trade against the bots.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="px-2 py-1 bg-blue-900/50 text-blue-300 text-xs rounded">C++</span>
@@ -3219,17 +3219,17 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     <img className="project-shot" src="/projects/exchange/game.webp" alt="The trading game mid-round: a rising price chart with buys and sells marked, $833 of profit, and the order book" width={1860} height={1200} loading="lazy" />
                   </a>
                   <p>
-                    You have one minute to beat five bots. It runs on the same C++ engine as everything below, compiled to a 32 KB file for the browser.
+                    You have one minute to beat five bots. It runs on the same C++ engine as everything below, compiled to a 34 KB file for the browser.
                   </p>
                   <img className="project-shot" src="/projects/demos/exchange-demo.webp" alt="Demo: Live exchange dashboard with the order book, mid price chart, trade feed, profit and loss for a market maker and four random agents, and an order latency histogram" width={1440} height={900} loading="lazy" />
                   <p>
                     A full simulated exchange, built so trading agents have something realistic to learn against. The
-                    matching engine is C++ with price-time priority and a zero-allocation hot path, covered by 93 GoogleTest tests.
+                    matching engine is C++ with price-time priority and no memory allocation while matching once space is reserved. It's covered by 117 GoogleTest tests.
                   </p>
                   <p>
-                    I replayed a full day of real Nasdaq orders through it: 23.8 million events across 7,497 stocks. A typical event takes 83ns, 99% finish within 375ns, and the engine handles about 14 million a second. In all 679,389 trades I could check, it picked the same order Nasdaq did.
+                    I replayed a full day of real Nasdaq orders through it: 23.8 million events across 7,497 stocks. 99% of events finish within 167ns, and the engine handles about 26 million a second. In all 679,389 trades I could check, it picked the same order Nasdaq did.
                   </p>
-                  <img className="project-shot" src="/projects/exchange/latency.webp" alt="Time per order event on a real Nasdaq day, typical and slowest 1%: cancel 83 and 458 ns, add 83 and 334, fill 84 and 500, replace 125 and 375, all events 83 and 375" width={1600} height={900} loading="lazy" />
+                  <img className="project-shot" src="/projects/exchange/latency-2.webp" alt="Time per order event on a real Nasdaq day, typical and slowest 1%: cancel 42 and 209 ns, add 42 and 166, fill 42 and 250, replace 83 and 167, all events 42 and 167" width={1600} height={900} loading="lazy" />
                   <p>
                     It supports 8 order types (GTC, IOC, FOK, market, iceberg, stop, stop-limit and pegged), plus opening and
                     closing auctions.
@@ -3240,7 +3240,7 @@ export default function Portfolio({ section = 'about' }: { section?: string }) {
                     you can replay calm, volatile, and flash-crash scenarios. A PPO agent trained on it went from heavy losses to about break-even over 400 held-out seeds, learning only from its reward. A React dashboard streams the book, trades,
                     and agent PnL live over WebSocket.
                   </p>
-                  <img className="project-shot" src="/projects/exchange/risk.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 40 runs: profit plus 163 versus minus 102 ticks, average inventory 2.5 versus 6.3 units, peak 9.8 versus 15.1" width={1600} height={900} loading="lazy" />
+                  <img className="project-shot" src="/projects/exchange/risk-2.webp" alt="Avellaneda-Stoikov market maker versus plain touch-quoting over 200 runs: minus 12 versus minus 109 ticks, average inventory 2.4 versus 6.9 units, peak 9.6 versus 16.2" width={1600} height={900} loading="lazy" />
                   <ExchangeBook />
                   <div className="mt-6 pt-4 border-t border-slate-700">
                     <a
